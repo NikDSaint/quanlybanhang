@@ -2598,18 +2598,24 @@
                         <input type="text" id="payroll-bonus" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú</label>
-                    <input type="text" id="payroll-note" placeholder="VD: thưởng doanh số, phụ cấp xăng..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Thu nhập khác (VNĐ)</label>
+                        <input type="text" inputmode="numeric" id="payroll-other" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú thu nhập khác</label>
+                        <input type="text" id="payroll-note" placeholder="VD: phụ cấp xăng..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
                 </div>
-                <!-- Ứng trước lương -->
+                <!-- Tiền đã nhận trước (ứng lương) -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-bold text-slate-700">Ứng trước lương</label>
-                        <button type="button" onclick="addPayrollAdvance()" class="px-2.5 py-1 rounded-full bg-white border border-rose-200 text-rose-600 font-bold text-[11px]"><i class="fa-solid fa-plus mr-1"></i>Thêm lần ứng</button>
+                        <label class="block text-xs font-bold text-slate-700">Đã nhận</label>
+                        <button type="button" onclick="addPayrollAdvance()" class="px-2.5 py-1 rounded-full bg-white border border-rose-200 text-rose-600 font-bold text-[11px]"><i class="fa-solid fa-plus mr-1"></i>Thêm lần nhận</button>
                     </div>
                     <div id="payroll-advances" class="space-y-1.5"></div>
-                    <p id="payroll-adv-empty" class="text-[11px] text-slate-400 italic">Chưa ứng lần nào trong tháng này.</p>
+                    <p id="payroll-adv-empty" class="text-[11px] text-slate-400 italic">Chưa nhận lần nào trong tháng này.</p>
                 </div>
                 <div id="payroll-summary" class="text-[12px] rounded-xl px-3 py-2 bg-slate-50 space-y-0.5"></div>
                 <p id="payroll-commission-hint" class="hidden"></p>
@@ -3067,6 +3073,7 @@
                             month: x.month || '',
                             salary: Number(x.salary) || 0,
                             bonus: Number(x.bonus) || 0,
+                            other: Number(x.other) || 0,
                             note: x.note || '',
                             advances: Array.isArray(x.advances) ? x.advances.map(a => ({ date: a.date || '', amount: Number(a.amount) || 0, note: a.note || '' })) : []
                         });
@@ -3148,7 +3155,7 @@
             return `<div class="pay-adv flex items-center gap-1.5">
                 <input type="date" class="pay-adv-date w-[42%] px-2 py-1.5 text-xs border border-slate-300 rounded-xl" value="${a?.date || today}">
                 <input type="text" inputmode="numeric" class="pay-adv-amount flex-1 min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl font-bold text-rose-600" placeholder="Số tiền" value="${fmtNum(a?.amount)}" oninput="formatPriceInput(this); updatePayrollTotal()">
-                <button type="button" onclick="this.closest('.pay-adv').remove(); updatePayrollTotal()" class="w-7 h-7 shrink-0 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-rose-600 flex items-center justify-center" title="Xóa lần ứng này"><i class="fa-solid fa-xmark text-[11px]"></i></button>
+                <button type="button" onclick="this.closest('.pay-adv').remove(); updatePayrollTotal()" class="w-7 h-7 shrink-0 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-rose-600 flex items-center justify-center" title="Xóa lần nhận này"><i class="fa-solid fa-xmark text-[11px]"></i></button>
             </div>`;
         }
         window.addPayrollAdvance = function() {
@@ -3177,14 +3184,16 @@
             const st = staffMonthStats(staffId, ym);
             const salary = parseNumberInput(document.getElementById('payroll-salary').value);
             const bonus = parseNumberInput(document.getElementById('payroll-bonus').value);
+            const other = parseNumberInput(document.getElementById('payroll-other').value);
             const adv = readAdvances().reduce((s, a) => s + a.amount, 0);
-            const total = st.comm + salary + bonus;
+            const total = st.comm + salary + bonus + other;
             const row = (k, v, cls) => `<div class="flex justify-between"><span class="text-slate-500">${k}</span><span class="font-bold ${cls || 'text-slate-700'}">${v}</span></div>`;
             document.getElementById('payroll-summary').innerHTML =
                 row('Hoa hồng bán (tự tính)', formatVND(st.comm), 'text-purple-600') +
                 row('Lương cứng + thưởng', formatVND(salary + bonus)) +
+                (other ? row('Thu nhập khác', formatVND(other)) : '') +
                 row('Tổng lương', formatVND(total), 'text-slate-900') +
-                (adv ? row('Đã ứng trước', '−' + formatVND(adv), 'text-rose-600') : '') +
+                (adv ? row('Đã nhận', '−' + formatVND(adv), 'text-rose-600') : '') +
                 `<div class="flex justify-between pt-1 mt-1 border-t border-slate-200"><span class="font-black text-slate-800">Còn phải trả</span><span class="font-black text-emerald-600">${formatVND(total - adv)}</span></div>`;
             document.getElementById('payroll-adv-empty').classList.toggle('hidden', document.querySelectorAll('#payroll-advances .pay-adv').length > 0);
         };
@@ -3209,6 +3218,7 @@
                 document.getElementById('payroll-bonus').value = fmtNum(t.bonus) || '0';
             }
             document.getElementById('payroll-note').value = rec?.note || '';
+            document.getElementById('payroll-other').value = fmtNum(rec?.other) || '';
             document.getElementById('payroll-advances').innerHTML = (rec?.advances || []).map(advanceRow).join('');
             window.updatePayrollTotal();
         };
@@ -3227,6 +3237,7 @@
                 month: ym,
                 salary: parseNumberInput(document.getElementById('payroll-salary').value),
                 bonus: parseNumberInput(document.getElementById('payroll-bonus').value),
+                other: parseNumberInput(document.getElementById('payroll-other').value),
                 note: document.getElementById('payroll-note').value.trim(),
                 advances: readAdvances()
             };
@@ -4413,9 +4424,9 @@
             Object.values(people).forEach(pp => {
                 if (pp.role !== 'staff' || !pp.accId) return;
                 payroll.filter(r => r.staff_id === pp.accId && r.month).forEach(r => {
-                    if (monthInPeriod(r.month, 'comm')) { pp.salary += r.salary; pp.bonus += r.bonus; pp.advance = (pp.advance || 0) + payAdvTotal(r); }
+                    if (monthInPeriod(r.month, 'comm')) { pp.salary += r.salary; pp.bonus += r.bonus; pp.other = (pp.other || 0) + (r.other || 0); pp.advance = (pp.advance || 0) + payAdvTotal(r); }
                     if (monthInPeriod(r.month, 'comm')) {
-                        const row = monthRow(pp, r.month); row.salary += r.salary; row.bonus += r.bonus;
+                        const row = monthRow(pp, r.month); row.salary += r.salary; row.bonus += r.bonus; row.other = (row.other || 0) + (r.other || 0);
                     }
                 });
             });
@@ -4428,16 +4439,16 @@
             Object.values(people).forEach(pp => { pp.sponsorGross = pp.sponsor; pp.staffPay = 0; });
             payroll.forEach(r => {
                 if (!r.month || !monthInPeriod(r.month, 'comm')) return;
-                const pay = (Number(r.salary) || 0) + (Number(r.bonus) || 0);
+                const pay = (Number(r.salary) || 0) + (Number(r.bonus) || 0) + (Number(r.other) || 0);
                 if (!pay) return;
                 const acc = accounts.find(a => a.id === r.staff_id);
                 const sp = people[sponsorNameOf(acc)];
                 if (!sp || sp.accId === r.staff_id) return;
                 sp.sponsor -= pay; sp.staffPay += pay;
                 const row = monthRow(sp, r.month);
-                row.sponsor -= pay; row.pays = row.pays || []; row.pays.push({ name: acc?.full_name || r.staff_name || '--', salary: Number(r.salary) || 0, bonus: Number(r.bonus) || 0 });
+                row.sponsor -= pay; row.pays = row.pays || []; row.pays.push({ name: acc?.full_name || r.staff_name || '--', salary: Number(r.salary) || 0, bonus: Number(r.bonus) || 0, other: Number(r.other) || 0 });
             });
-            const totalIncome = pp => pp.earn + pp.sponsor + pp.salary + pp.bonus;
+            const totalIncome = pp => pp.earn + pp.sponsor + pp.salary + pp.bonus + (pp.other || 0);
 
             const list = Object.values(people).sort((a, b) => (b.name === me) - (a.name === me) || b.sales - a.sales);
             if (list.length === 0) {
@@ -4488,8 +4499,8 @@
                             <div class="text-[9px] font-black uppercase tracking-wider text-rose-700 mb-0.5 mt-2 pt-2 border-t border-dashed border-rose-200"><i class="fa-solid fa-money-check-dollar mr-1"></i>Trừ lương, thưởng NV bảo trợ</div>
                             <div class="divide-y divide-slate-200/70">${d.pays.map(x => `
                                 <div class="flex items-start justify-between gap-2 py-1.5">
-                                    <div class="min-w-0"><div class="font-bold text-slate-800 truncate">${escapeHtml(x.name)}</div><div class="text-[10px] text-slate-500">Lương ${formatVND(x.salary)} · Thưởng ${formatVND(x.bonus)}</div></div>
-                                    <div class="font-black text-rose-600 shrink-0">−${formatVND(x.salary + x.bonus)}</div>
+                                    <div class="min-w-0"><div class="font-bold text-slate-800 truncate">${escapeHtml(x.name)}</div><div class="text-[10px] text-slate-500">Lương ${formatVND(x.salary)} · Thưởng ${formatVND(x.bonus)}${x.other ? ` · Khác ${formatVND(x.other)}` : ''}</div></div>
+                                    <div class="font-black text-rose-600 shrink-0">−${formatVND(x.salary + x.bonus + (x.other || 0))}</div>
                                 </div>`).join('')}</div>` : ''}
                     </div>`;
             };
@@ -4508,10 +4519,11 @@
                 const t = { count: 0, sales: 0, earn: 0, sponsor: 0, salary: 0, bonus: 0 };
                 const earnCell = d => lead
                     ? `<div class="font-bold text-emerald-600">${formatVND(d.earn)}</div>${d.sponsor !== 0 ? `<div class="text-[10px] font-semibold ${d.sponsor > 0 ? 'text-amber-600' : 'text-rose-600'}">${d.sponsor > 0 ? '+' : '−'}${formatVND(Math.abs(d.sponsor))} BT</div>` : ''}`
-                    : `<div class="font-black text-emerald-600">${formatVND(d.earn + d.salary + d.bonus)}</div>
+                    : `<div class="font-black text-emerald-600">${formatVND(d.earn + d.salary + d.bonus + (d.other || 0))}</div>
                        <div class="text-[10px] text-purple-600">HH ${formatVND(d.earn)}</div>
                        ${d.salary ? `<div class="text-[10px] text-slate-500">Lương ${formatVND(d.salary)}</div>` : ''}
-                       ${d.bonus ? `<div class="text-[10px] text-amber-600">Thưởng ${formatVND(d.bonus)}</div>` : ''}`;
+                       ${d.bonus ? `<div class="text-[10px] text-amber-600">Thưởng ${formatVND(d.bonus)}</div>` : ''}
+                       ${d.other ? `<div class="text-[10px] text-slate-500">Khác ${formatVND(d.other)}</div>` : ''}`;
                 const rows = months.map(([ym, d]) => {
                     t.count += d.count; t.sales += d.sales; t.earn += d.earn; t.sponsor += d.sponsor; t.salary += d.salary; t.bonus += d.bonus;
                     const [y, m] = ym.split('-');
@@ -4580,9 +4592,10 @@
                     ${!lead ? `
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Lương tháng:</span><span class="font-bold text-slate-700">${pp.salary ? '+' + formatVND(pp.salary) : '<span class="text-slate-300 font-medium">chưa điền</span>'}</span></div>
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Thưởng:</span><span class="font-bold text-amber-600">${pp.bonus ? '+' + formatVND(pp.bonus) : '<span class="text-slate-300 font-medium">0 ₫</span>'}</span></div>
+                        ${pp.other ? `<div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Thu nhập khác:</span><span class="font-bold text-slate-700">+${formatVND(pp.other)}</span></div>` : ''}
                     ` : ''}
                     ${!lead || pp.sponsorGross > 0 || pp.staffPay > 0 ? `<div class="mt-1 pt-1.5 border-t border-slate-100 flex justify-between text-xs"><span class="text-slate-800 font-black">Tổng thu nhập:</span><span class="font-black text-emerald-600 text-sm">${formatVND(totalIncome(pp))}</span></div>` : ''}
-                    ${!lead && pp.advance ? `<div class="mt-1 flex justify-between text-xs"><span class="text-rose-600 font-bold">Đã ứng trước:</span><span class="font-bold text-rose-600">−${formatVND(pp.advance)}</span></div>
+                    ${!lead && pp.advance ? `<div class="mt-1 flex justify-between text-xs"><span class="text-rose-600 font-bold">Đã nhận:</span><span class="font-bold text-rose-600">−${formatVND(pp.advance)}</span></div>
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-800 font-black">Còn phải trả:</span><span class="font-black text-slate-900">${formatVND(totalIncome(pp) - pp.advance)}</span></div>` : ''}
                     ${canEditPayrollFor(acc) ? `<button onclick="event.stopPropagation(); openPayrollModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-check-dollar"></i> Điền lương & thưởng</button>` : ''}
                     ${open ? monthlyTable(pp, lead) : ''}
@@ -4717,7 +4730,7 @@
                 const acc = accounts.find(a => a.id === r.staff_id);
                 return acc && (acc.manager_id === me.id || (acc.manager_name || '').trim() === (me.full_name || '').trim());
             });
-            const totalPay = payInScope.reduce((s, r) => s + r.salary + r.bonus, 0);
+            const totalPay = payInScope.reduce((s, r) => s + r.salary + r.bonus + (Number(r.other) || 0), 0);
             const staffCost = totalComm + totalPay;
 
             // Chi phí cửa hàng trong kỳ
