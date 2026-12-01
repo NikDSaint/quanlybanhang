@@ -623,6 +623,12 @@
             transform-origin: top center; overscroll-behavior: contain;
         }
         .gsel-menu.up { transform-origin: bottom center; }
+        .period-group { display: flex; align-items: stretch; gap: 6px; flex-wrap: nowrap; }
+        .period-step { width: 38px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 9999px; border: 1px solid rgba(15,23,42,.10); background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,252,243,.7));
+            color: #334155; font-size: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.06), inset 0 1px 0 rgba(255,255,255,.9); transition: background .15s, color .15s; }
+        .period-step:hover:not(:disabled) { background: linear-gradient(180deg, #f0eeeb, #e6e4e0); color: #0f172a; }
+        .period-step:disabled { opacity: .35; cursor: default; }
         @keyframes gselIn { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
         .gsel-opt {
             display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
@@ -1335,21 +1341,21 @@
                             <option value="YEAR">Theo Năm</option>
                         </select>
 
-                        <select id="comm-filter-month" onchange="renderCommissionReport()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
+                        <select id="comm-filter-month" onchange="renderCommissionReport(); updatePeriodStepButtons('comm')" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
                             <option value="1">Tháng 1</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option>
                             <option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option>
                             <option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option>
                             <option value="10" selected>Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option>
                         </select>
 
-                        <select id="comm-filter-quarter" onchange="renderCommissionReport()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium hidden">
+                        <select id="comm-filter-quarter" onchange="renderCommissionReport(); updatePeriodStepButtons('comm')" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium hidden">
                             <option value="1">Quý 1 (T1 - T3)</option>
                             <option value="2">Quý 2 (T4 - T6)</option>
                             <option value="3">Quý 3 (T7 - T9)</option>
                             <option value="4" selected>Quý 4 (T10 - T12)</option>
                         </select>
 
-                        <select id="comm-filter-year" onchange="renderCommissionReport()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
+                        <select id="comm-filter-year" onchange="renderCommissionReport(); updatePeriodStepButtons('comm')" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
                             <option value="2026" selected>Năm 2026</option>
                             <option value="2025">Năm 2025</option>
                             <option value="2024">Năm 2024</option>
@@ -1382,21 +1388,21 @@
                                 <option value="ALL">Toàn Bộ Lịch Sử</option>
                             </select>
 
-                            <select id="profit-filter-month" onchange="renderProfitReport()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
+                            <select id="profit-filter-month" onchange="renderProfitReport(); updatePeriodStepButtons('profit')" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
                                 <option value="1">Tháng 1</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option>
                                 <option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option>
                                 <option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option>
                                 <option value="10" selected>Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option>
                             </select>
 
-                            <select id="profit-filter-quarter" onchange="renderProfitReport()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium hidden">
+                            <select id="profit-filter-quarter" onchange="renderProfitReport(); updatePeriodStepButtons('profit')" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium hidden">
                                 <option value="1">Quý 1 (T1 - T3)</option>
                                 <option value="2">Quý 2 (T4 - T6)</option>
                                 <option value="3">Quý 3 (T7 - T9)</option>
                                 <option value="4" selected>Quý 4 (T10 - T12)</option>
                             </select>
 
-                            <select id="profit-filter-year" onchange="renderProfitReport()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
+                            <select id="profit-filter-year" onchange="renderProfitReport(); updatePeriodStepButtons('profit')" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium">
                                 <option value="2026" selected>Năm 2026</option>
                                 <option value="2025">Năm 2025</option>
                                 <option value="2024">Năm 2024</option>
@@ -2907,8 +2913,67 @@
                 if (mSel) mSel.value = String(now.getMonth() + 1);
                 const qSel = document.getElementById(`${prefix}-filter-quarter`);
                 if (qSel) qSel.value = String(Math.ceil((now.getMonth() + 1) / 3));
+                // Nút ‹ › lùi / tiến nhanh 1 kỳ (tháng, quý hoặc năm)
+                if (mSel && ySel && !document.getElementById(`${prefix}-step-prev`)) {
+                    const mk = (dir) => {
+                        const b = document.createElement('button');
+                        b.type = 'button'; b.id = `${prefix}-step-${dir < 0 ? 'prev' : 'next'}`;
+                        b.className = 'period-step';
+                        b.title = dir < 0 ? 'Kỳ trước' : 'Kỳ sau';
+                        b.setAttribute('aria-label', b.title);
+                        b.innerHTML = `<i class="fa-solid fa-chevron-${dir < 0 ? 'left' : 'right'}"></i>`;
+                        b.onclick = () => window.stepPeriod(prefix, dir);
+                        return b;
+                    };
+                    const grp = document.createElement('div');
+                    grp.className = 'period-group';
+                    mSel.before(grp);
+                    const qS = document.getElementById(`${prefix}-filter-quarter`);
+                    grp.append(mk(-1), mSel, ...(qS ? [qS] : []), ySel, mk(1));
+                }
             });
+            ['comm', 'profit'].forEach(updatePeriodStepButtons);
         }
+
+        function updatePeriodStepButtons(prefix) {
+            const period = document.getElementById(`${prefix}-period-type`)?.value || 'ALL';
+            const prev = document.getElementById(`${prefix}-step-prev`);
+            const next = document.getElementById(`${prefix}-step-next`);
+            if (!prev || !next) return;
+            const hide = period === 'ALL';
+            prev.classList.toggle('hidden', hide); next.classList.toggle('hidden', hide);
+            if (hide) return;
+            const now = new Date(), cy = now.getFullYear();
+            const y = parseInt(document.getElementById(`${prefix}-filter-year`)?.value, 10) || cy;
+            let atNow = y >= cy;
+            if (period === 'MONTH') atNow = y > cy || (y === cy && parseInt(document.getElementById(`${prefix}-filter-month`).value, 10) >= now.getMonth() + 1);
+            if (period === 'QUARTER') atNow = y > cy || (y === cy && parseInt(document.getElementById(`${prefix}-filter-quarter`).value, 10) >= Math.ceil((now.getMonth() + 1) / 3));
+            next.disabled = atNow;
+        }
+
+        window.updatePeriodStepButtons = updatePeriodStepButtons;
+        window.stepPeriod = function(prefix, dir) {
+            const period = document.getElementById(`${prefix}-period-type`)?.value || 'ALL';
+            if (period === 'ALL') return;
+            const ySel = document.getElementById(`${prefix}-filter-year`);
+            let y = parseInt(ySel.value, 10) || new Date().getFullYear();
+            const unitSel = period === 'MONTH' ? document.getElementById(`${prefix}-filter-month`)
+                : period === 'QUARTER' ? document.getElementById(`${prefix}-filter-quarter`) : null;
+            if (unitSel) {
+                const max = period === 'MONTH' ? 12 : 4;
+                let v = parseInt(unitSel.value, 10) + dir;
+                if (v < 1) { v = max; y--; } else if (v > max) { v = 1; y++; }
+                unitSel.value = String(v);
+            } else y += dir;
+            if (![...ySel.options].some(o => o.value === String(y))) {
+                const o = document.createElement('option'); o.value = String(y); o.textContent = `Năm ${y}`;
+                const after = [...ySel.options].find(op => parseInt(op.value, 10) < y);
+                ySel.insertBefore(o, after || null);
+            }
+            ySel.value = String(y);
+            if (prefix === 'comm') window.renderCommissionReport(); else window.renderProfitReport();
+            updatePeriodStepButtons(prefix);
+        };
 
         async function initApp() {
             initPeriodSelects();
@@ -6492,6 +6557,7 @@
             if (quarterSelect) quarterSelect.classList.toggle('hidden', val !== 'QUARTER');
             if (yearSelect) yearSelect.classList.toggle('hidden', val === 'ALL');
 
+            updatePeriodStepButtons(type);
             if (type === 'comm') window.renderCommissionReport();
             else window.renderProfitReport();
         };
