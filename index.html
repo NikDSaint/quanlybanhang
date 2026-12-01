@@ -3277,6 +3277,7 @@
                                 customerName: item.customer_name || item.customerName || '',
                                 customerPhone: item.customer_phone || item.customerPhone || '',
                                 soldAt: item.sold_at || item.soldAt || '',
+                                soldTs: Number(item.sold_ts || item.soldTs) || 0,
                                 importedAt: item.imported_at || item.importedAt || '',
                                 manager: item.manager || '',
                                 managerId: item.manager_id || item.managerId || '',
@@ -3758,10 +3759,12 @@
                 return matchSearch;
             });
 
+            // Cùng ngày bán: đơn bấm bán sau nằm trên (theo thời điểm bán; đơn cũ chưa có thời điểm thì xếp dưới)
+            const soldKey = p => Number(p.soldTs) || 0;
             if (soldSortMode === 'DATE_DESC') {
-                soldList.sort((a, b) => (b.soldAt || '').localeCompare(a.soldAt || ''));
+                soldList.sort((a, b) => (b.soldAt || '').localeCompare(a.soldAt || '') || (soldKey(b) - soldKey(a)));
             } else if (soldSortMode === 'DATE_ASC') {
-                soldList.sort((a, b) => (a.soldAt || '').localeCompare(b.soldAt || ''));
+                soldList.sort((a, b) => (a.soldAt || '').localeCompare(b.soldAt || '') || (soldKey(a) - soldKey(b)));
             } else if (soldSortMode === 'PRICE_DESC') {
                 soldList.sort((a, b) => (b.sellingPrice || 0) - (a.sellingPrice || 0));
             } else if (soldSortMode === 'PRICE_ASC') {
@@ -4970,7 +4973,7 @@
                 p.sellingPrice = restorePrice;
                 p.listedPrice = 0;
                 p.status = 'AVAILABLE';
-                p.soldAt = '';
+                p.soldAt = ''; p.soldTs = 0;
                 p.seller = '';
                 p.customerName = '';
                 p.customerPhone = '';
@@ -4987,6 +4990,7 @@
                         selling_price: restorePrice,
                         listed_price: 0,
                         sold_at: '',
+                        sold_ts: 0,
                         seller: '',
                         customer_name: '',
                         customer_phone: '',
@@ -5561,6 +5565,7 @@
                         sellingPrice: finalPrice,
                         listedPrice: listedPrice,
                         soldAt: soldDate,
+                        soldTs: Date.now(),
                         seller: seller,
                         customerName: custName,
                         customerPhone: custPhone,
@@ -5594,6 +5599,7 @@
                             is_partner_sale_clone: true,
                             listed_price: soldRecord.listedPrice,
                             sold_at: soldRecord.soldAt,
+                            sold_ts: soldRecord.soldTs,
                             seller: soldRecord.seller,
                             customer_name: soldRecord.customerName,
                             customer_phone: soldRecord.customerPhone,
@@ -5610,6 +5616,7 @@
                     p.listedPrice = listedPrice;
                     p.sellingPrice = finalPrice;
                     p.soldAt = soldDate;
+                    p.soldTs = Date.now(); // thời điểm bấm bán, để đơn bán sau trong cùng ngày nằm trên
                     p.seller = seller;
                     p.customerName = custName;
                     p.customerPhone = custPhone;
@@ -5626,6 +5633,7 @@
                             selling_price: p.sellingPrice,
                             listed_price: p.listedPrice,
                             sold_at: p.soldAt,
+                            sold_ts: p.soldTs,
                             seller: p.seller,
                             customer_name: p.customerName,
                             customer_phone: p.customerPhone,
@@ -6133,6 +6141,7 @@
                 status: p.status || 'AVAILABLE',
                 imported_at: p.importedAt || '',
                 sold_at: p.soldAt || '',
+                sold_ts: Number(p.soldTs) || 0,
                 seller: p.seller || '',
                 customer_name: p.customerName || '',
                 customer_phone: p.customerPhone || '',
