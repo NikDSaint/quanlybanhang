@@ -2572,6 +2572,23 @@
     </div>
 
     <!-- MODAL: LƯƠNG & THƯỞNG NHÂN VIÊN -->
+    <!-- Chi tiết ngày nhận thu nhập (xem, không sửa) -->
+    <div id="payinfo-modal" onclick="if(event.target===this)closePayInfoModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-[60] items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
+            <div class="mh-grad bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-sm"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div>
+                        <h4 class="font-extrabold text-sm sm:text-base">Chi tiết thu nhập</h4>
+                        <p class="text-[11px] text-emerald-100" id="payinfo-label">--</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePayInfoModal()" class="text-emerald-100 hover:text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-emerald-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="payinfo-body" class="p-4 space-y-3 overflow-y-auto custom-scrollbar"></div>
+        </div>
+    </div>
+
     <div id="payroll-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-[60] flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
             <div class="mh-grad bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-4 flex justify-between items-center">
@@ -3190,6 +3207,57 @@
             const modal = document.getElementById('payroll-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+        };
+
+        // Xem các lần nhận tiền + thu nhập sửa chữa (theo kỳ đang lọc)
+        let commMonthsByAcc = {};
+        const fmtDMY = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : '—'; };
+        window.openPayInfoModal = function(accId) {
+            const acc = staffAccountsList.find(a => a.id === accId);
+            const recs = payroll.filter(r => r.staff_id === accId && r.month && monthInPeriod(r.month, 'comm'))
+                .sort((a, b) => b.month.localeCompare(a.month));
+            document.getElementById('payinfo-label').textContent = acc?.full_name || '--';
+            const line = (a, cls, sign) => `<div class="flex items-start justify-between gap-3 py-1.5 border-b border-slate-100 last:border-0">
+                    <div class="min-w-0"><div class="text-xs font-bold text-slate-700"><i class="fa-regular fa-calendar text-slate-400 mr-1"></i>${fmtDMY(a.date)}</div>
+                    ${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5 break-words">${escapeHtml(a.note)}</div>` : ''}</div>
+                    <span class="text-xs font-black ${cls} whitespace-nowrap">${sign}${formatVND(Number(a.amount) || 0)}</span></div>`;
+            const section = (title, icon, color, list, cls, sign) => `<div class="mt-2"><div class="text-[10.5px] font-black uppercase tracking-wider ${color} mb-0.5"><i class="fa-solid ${icon} mr-1"></i>${title}</div>
+                    ${list.length ? list.slice().sort((x, y) => (x.date || '').localeCompare(y.date || '')).map(a => line(a, cls, sign)).join('') : '<div class="text-[11px] text-slate-400 italic py-1">Chưa có</div>'}</div>`;
+            // Gồm cả tháng có bán máy nhưng chưa điền lương
+            const monthsMap = commMonthsByAcc[accId] || {};
+            const yms = [...new Set([...recs.map(r => r.month), ...Object.keys(monthsMap).filter(ym => monthInPeriod(ym, 'comm'))])].sort((a, b) => b.localeCompare(a));
+            const kv = (k, v, cls, bold) => `<div class="flex justify-between text-xs py-0.5"><span class="${bold ? 'font-black text-slate-800' : 'text-slate-500 font-semibold'}">${k}</span><span class="${bold ? 'font-black' : 'font-bold'} ${cls || 'text-slate-700'}">${v}</span></div>`;
+            const body = yms.map(ym => {
+                const r = recs.find(x => x.month === ym) || {};
+                const mr = monthsMap[ym] || {};
+                const reps = Array.isArray(r.repairs) && r.repairs.length ? r.repairs : (r.other ? [{ date: ym + '-01', amount: r.other, note: r.note || '' }] : []);
+                const advs = Array.isArray(r.advances) ? r.advances : [];
+                const hh = mr.earn || 0, sal = Number(r.salary) || 0, bon = Number(r.bonus) || 0, oth = Number(r.other) || 0;
+                const income = hh + sal + bon + oth;
+                const got = payAdvTotal(r);
+                const st = staffMonthStats(accId, ym), t = payTierFor(st.count);
+                const [y, m] = ym.split('-');
+                return `<div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-3">
+                    <div class="flex items-center justify-between mb-1"><span class="text-sm font-black text-slate-800">Tháng ${Number(m)}/${y}</span>
+                    <span class="text-[11px] text-slate-500">${mr.count || 0} đơn · ${formatVND(mr.sales || 0)}</span></div>
+                    <div class="text-[11px] text-emerald-800 bg-emerald-50 rounded-lg px-2 py-1 mb-1.5">Bán <b>${st.count} máy</b> → mức <b>${t.label}</b></div>
+                    ${kv('Hoa hồng bán', formatVND(hh), 'text-purple-600')}
+                    ${kv('Lương tháng', r.month ? formatVND(sal) : '<span class="text-slate-300 font-medium">chưa điền</span>')}
+                    ${kv('Thưởng', formatVND(bon), 'text-amber-600')}
+                    ${kv('Thu nhập sửa chữa', formatVND(oth))}
+                    <div class="border-t border-slate-200 mt-1 pt-1">${kv('Tổng thu nhập', formatVND(income), 'text-emerald-600', true)}</div>
+                    ${section('Thu nhập sửa chữa', 'fa-screwdriver-wrench', 'text-slate-600', reps, 'text-emerald-600', '+')}
+                    ${section('Đã nhận', 'fa-hand-holding-dollar', 'text-rose-600', advs, 'text-rose-600', '−')}
+                    <div class="mt-2 pt-1.5 border-t border-slate-200 flex justify-between text-xs"><span class="font-bold text-rose-600">Đã nhận ${formatVND(got)}</span>
+                    <span class="font-black text-slate-900">Còn phải trả ${formatVND(income - got)}</span></div></div>`;
+            }).join('');
+            document.getElementById('payinfo-body').innerHTML = body || '<p class="text-center text-sm text-slate-400 py-6">Chưa có thu nhập nào trong kỳ này.</p>';
+            const modal = document.getElementById('payinfo-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        window.closePayInfoModal = function() {
+            const modal = document.getElementById('payinfo-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
         };
 
         window.closePayrollModal = function() {
@@ -4540,6 +4608,7 @@
                 row.sponsor -= pay; row.pays = row.pays || []; row.pays.push({ name: acc?.full_name || r.staff_name || '--', salary: Number(r.salary) || 0, bonus: Number(r.bonus) || 0, other: Number(r.other) || 0 });
             });
             const totalIncome = pp => pp.earn + pp.sponsor + pp.salary + pp.bonus + (pp.other || 0);
+            commMonthsByAcc = {}; Object.values(people).forEach(pp => { if (pp.accId) commMonthsByAcc[pp.accId] = pp.months; });
 
             const list = Object.values(people).sort((a, b) => (b.name === me) - (a.name === me) || b.sales - a.sales);
             if (list.length === 0) {
@@ -4688,6 +4757,7 @@
                     ${!lead || pp.sponsorGross > 0 || pp.staffPay > 0 ? `<div class="mt-1 pt-1.5 border-t border-slate-100 flex justify-between text-xs"><span class="text-slate-800 font-black">Tổng thu nhập:</span><span class="font-black text-emerald-600 text-sm">${formatVND(totalIncome(pp))}</span></div>` : ''}
                     ${!lead && pp.advance ? `<div class="mt-1 flex justify-between text-xs"><span class="text-rose-600 font-bold">Đã nhận:</span><span class="font-bold text-rose-600">−${formatVND(pp.advance)}</span></div>
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-800 font-black">Còn phải trả:</span><span class="font-black text-slate-900">${formatVND(totalIncome(pp) - pp.advance)}</span></div>` : ''}
+                    ${!lead && acc ? `<button onclick="event.stopPropagation(); openPayInfoModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice-dollar"></i> Xem chi tiết</button>` : ''}
                     ${canEditPayrollFor(acc) ? `<button onclick="event.stopPropagation(); openPayrollModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-check-dollar"></i> Điền lương & thưởng</button>` : ''}
                     ${open ? monthlyTable(pp, lead) : ''}
                 </div>`;
