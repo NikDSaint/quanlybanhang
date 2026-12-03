@@ -28,7 +28,7 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
-        /* ===== A.I STORE 5.0 – hệ giao diện chung ===== */
+        /* ===== A.I STORE 6.0 – hệ giao diện chung ===== */
         .app-bg {
             background-color: #f6f7fb;
             background-image:
@@ -457,12 +457,27 @@
                 box-shadow: inset 0 1.5px 0 #fff, 0 12px 30px -12px rgba(60, 50, 42, 0.45) !important;
             }
             /* Thanh đầu trang điện thoại: cùng màu nền vàng kem phía dưới (không còn dải trắng), vẫn mờ nhẹ khi cuộn nội dung qua */
+            /* Thanh trạng thái + thanh A.I Store + nền phía dưới: cùng một màu kem #fdf4d9, mép dưới tan dần (không thành dải) */
             html body header {
-                background-color: rgba(253, 243, 216, 0.5) !important;
+                background-color: #fdf4d9 !important;
                 background-image: none !important;
                 border-bottom-color: transparent !important;
                 box-shadow: none !important;
-                -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+                -webkit-backdrop-filter: none; backdrop-filter: none;
+            }
+            html body header::after {
+                content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none;
+                background: linear-gradient(180deg, #fdf4d9 0%, rgba(253, 244, 217, 0) 100%);
+            }
+            /* nền: giữ đúng màu kem ở phần đầu màn hình, các vùng vàng / cam mơ bắt đầu từ dưới */
+            html body.app-bg::before {
+                background:
+                    linear-gradient(180deg, #fdf4d9 0px, #fdf4d9 110px, rgba(253, 244, 217, 0) 300px),
+                    radial-gradient(50% 35% at 96% 34%, rgba(254, 226, 140, 0.7) 0%, transparent 70%),
+                    radial-gradient(50% 50% at 84% 88%, rgba(251, 200, 130, 0.5) 0%, transparent 70%),
+                    radial-gradient(45% 45% at 4% 94%, rgba(254, 236, 160, 0.7) 0%, transparent 70%),
+                    radial-gradient(40% 40% at 45% 50%, rgba(254, 232, 160, 0.45) 0%, transparent 70%),
+                    linear-gradient(180deg, #fdf4d9 0%, #fbecc4 55%, #f7e0aa 100%);
             }
         }
 
@@ -496,7 +511,8 @@
             html body main .bg-white .bg-white:not(.absolute):not(.fixed), html body main .bg-white .section-head { background: transparent !important; }
             html body aside { background-color: #fdf6e4 !important; background-image: linear-gradient(180deg, #fffaf0 0%, #fcf3dc 100%) !important; }
             html body aside .bg-slate-50 { background-color: #fdf4dd !important; background-image: linear-gradient(150deg, #fffaf0, #fcf1d6) !important; }
-            html body header, html body #mobile-nav { background-color: #fdf5dd !important; background-image: none !important; }
+            html body header { background-color: #fdf4d9 !important; background-image: none !important; }
+            html body #mobile-nav { background-color: #fdf5dd !important; background-image: none !important; }
             .sw-card { background: linear-gradient(150deg, #fffdf6 0%, #fdf6e5 50%, #fcf3dd 100%) !important; }
         }
 
@@ -756,7 +772,7 @@
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center space-x-1">
                         <h1 class="font-black text-base tracking-tight text-slate-900 truncate">A.I <span class="text-rose-500">Store</span></h1>
-                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">5.0</span>
+                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
                     </div>
                     <p class="text-[10px] text-slate-400 font-medium truncate">Quản lý bán hàng</p>
                 </div>
@@ -874,7 +890,7 @@
         <img src="https://github.com/NikDSaint/aistore/blob/main/Untitled-1.png?raw=true" alt="" class="w-8 h-8 object-contain shrink-0" onerror="this.style.display='none'">
         <div class="flex items-center gap-1.5 flex-1 min-w-0">
             <span class="font-black text-[15px] tracking-tight text-slate-900">A.I <span class="text-rose-500">Store</span></span>
-            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">5.0</span>
+            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
         <button onclick="openNotificationsModal()" class="relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Thông báo">
