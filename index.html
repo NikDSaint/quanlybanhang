@@ -1577,6 +1577,7 @@
                     <div class="mg-actions flex flex-wrap gap-2 justify-between pt-1">
                         <button type="button" onclick="addTierRow('comm')" class="px-3 py-2 rounded-xl bg-white border border-purple-200 text-purple-700 font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>Thêm mức</button>
                         <button type="button" onclick="saveTiers('comm')" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-md"><i class="fa-solid fa-floppy-disk mr-1"></i>Lưu bảng hoa hồng</button>
+                        <button type="button" onclick="applyCommTiers()" class="px-4 py-2 bg-white border border-purple-300 text-purple-700 hover:bg-purple-50 rounded-xl font-bold text-xs shadow-sm"><i class="fa-solid fa-rotate mr-1"></i>Áp bảng mới cho máy trong kho</button>
                     </div>
                     <p class="mg-readonly hidden text-[11px] text-slate-500 italic"><i class="fa-solid fa-lock mr-1"></i>Chỉ Chủ cửa hàng được chỉnh sửa bảng này.</p>
                 </div>
@@ -6030,6 +6031,42 @@
             if (!commTouched) { cm.value = new Intl.NumberFormat('vi-VN').format(c); if (hint) hint.innerHTML = `Tự điền theo bảng: lãi ${formatVND(sell - imp)} → HH <b>${formatVND(c)}</b>`; }
         };
         window.markCommissionTouched = function() { commTouched = true; window.autoFillCommission(); };
+
+        // ===== Áp bảng hoa hồng hiện tại cho các máy CHƯA BÁN =====
+        // Máy đã bán giữ nguyên hoa hồng lúc bán, vì đó là số đã chốt với nhân viên.
+        window.applyCommTiers = async function() {
+            if (!appSettings.commTiers.length) { showToast('Chưa có bảng hoa hồng nào để áp', 'error'); return; }
+            const inStock = products.filter(p => p.status !== 'SOLD' && p.brand !== 'Linh kiện' && Number(p.sellingPrice) > 0);
+            const doi = [], hut = [];
+            inStock.forEach(p => {
+                const lai = Number(p.sellingPrice || 0) - Number(p.importPrice || 0);
+                const c = commTierFor(lai);
+                if (c === null) { hut.push({ p, lai }); return; }
+                if (Number(p.commission || 0) !== c) doi.push({ p, c, cu: Number(p.commission || 0) });
+            });
+            if (!doi.length) {
+                showToast(hut.length
+                    ? `Không máy nào cần sửa. ${hut.length} máy có mức lãi không nằm trong bảng.`
+                    : 'Mọi máy trong kho đã đúng bảng hoa hồng');
+                if (hut.length) console.table(hut.map(x => ({ may: x.p.brand + ' ' + x.p.name, lai: x.lai })));
+                return;
+            }
+            const xem = doi.slice(0, 6).map(x => `• ${x.p.brand} ${x.p.name}: ${formatVND(x.cu)} → ${formatVND(x.c)}`).join('\n');
+            const ok = confirm(`Sửa hoa hồng cho ${doi.length} máy đang trong kho theo bảng mới?\n\n${xem}${doi.length > 6 ? `\n… và ${doi.length - 6} máy nữa` : ''}`
+                + (hut.length ? `\n\nLưu ý: ${hut.length} máy có mức lãi không khớp khoảng nào trong bảng, sẽ giữ nguyên.` : '')
+                + `\n\nMáy đã bán không bị đụng tới.`);
+            if (!ok) return;
+            let loi = 0;
+            for (const x of doi) {
+                x.p.commission = x.c;
+                try { await setDoc(doc(db, 'products', x.p.id), { commission: x.c }, { merge: true }); }
+                catch (e) { loi++; console.warn('Lỗi lưu hoa hồng:', x.p.id, e); }
+            }
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products));
+            if (typeof renderInventoryTable === 'function') renderInventoryTable();
+            if (typeof renderCommissionReport === 'function') renderCommissionReport();
+            showToast(loi ? `Đã sửa ${doi.length - loi}/${doi.length} máy, ${loi} máy chưa lưu được lên Firebase` : `Đã cập nhật hoa hồng cho ${doi.length} máy`, loi ? 'error' : 'success');
+        };
 
         function renderProfilesTable(accounts) {
             const tbody = document.getElementById('mgmt-users-tbody');
