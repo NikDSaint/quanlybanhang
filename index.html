@@ -736,6 +736,43 @@
         .stock-cap { display: flex; align-items: center; gap: 8px; padding: 12px 16px 10px; font-size: 13px; font-weight: 900; color: #0f172a;
                      text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid rgba(0,0,0,.08); }
         .stock-cap-n { font-weight: 700; color: #64748b; text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+/* ===================== THỜI TIẾT 6.0: TẤM KÍNH TRONG SUỐT =====================
+   Bật/tắt bằng class "wx-frost" trên <body>. Ô thời tiết là tấm kính trong: nhìn mờ thấy nền trang phía sau
+   (làm mờ + hạt nhám mịn + viền sáng), biểu tượng có hạt nhám + bóng đổ kiểu 3D. Chữ giữ màu tối như cũ. */
+body.wx-frost .sw-card {
+    position: relative; isolation: isolate; overflow: hidden;
+    border-radius: 26px !important;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.10) 45%, rgba(255, 255, 255, 0.18) 100%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(110%);
+    backdrop-filter: blur(18px) saturate(110%);
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -14px 24px -18px rgba(120, 90, 40, 0.18),
+        0 12px 28px -16px rgba(90, 70, 30, 0.35),
+        0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+body.wx-frost .sw-card::before { display: none !important; }
+/* hạt nhám mịn như kính mờ */
+body.wx-frost .sw-card::after {
+    content: '' !important; display: block !important; position: absolute !important;
+    inset: 0 !important; width: auto !important; height: auto !important; right: 0 !important; bottom: 0 !important;
+    z-index: 0 !important; border-radius: inherit !important; pointer-events: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") !important; background-size: 160px 160px !important;
+    opacity: .35 !important; mix-blend-mode: soft-light;
+}
+body.wx-frost .sw-card .sw-panel { position: relative; z-index: 1; background: transparent !important; }
+body.wx-frost .sw-card .border-slate-200\/70 { border-color: rgba(120, 100, 70, 0.18) !important; }
+/* biểu tượng thời tiết: hạt nhám + bóng đổ (kiểu 3D) */
+body.wx-frost .sw-card .sw-fx-in svg, body.wx-frost .sw-card .sw-fx svg { filter: url(#swGrain); }
+body.wx-frost .sw-card .sw-fx-in { height: .9em; }
+/* máy tắt hiệu ứng trong suốt: kính đặc màu kem */
+@media (prefers-reduced-transparency: reduce) {
+    body.wx-frost .sw-card { background: linear-gradient(150deg, #fffdf6 0%, #fdf6e5 50%, #fcf3dd 100%) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -758,7 +795,21 @@
 })();
 </script>
 </head>
-<body class="app-bg text-slate-800 min-h-screen flex flex-col md:flex-row selection:bg-indigo-500 selection:text-white">
+<body class="app-bg wx-frost text-slate-800 min-h-screen flex flex-col md:flex-row selection:bg-indigo-500 selection:text-white">
+<!-- Bộ lọc hạt nhám + bóng đổ cho biểu tượng thời tiết (kiểu 3D kính mờ) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="swGrain" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.55" result="specks"/>
+        <feComposite in="specks" in2="SourceAlpha" operator="in" result="grain"/>
+        <feComponentTransfer in="grain" result="grainSoft"><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+        <feMerge result="textured"><feMergeNode in="SourceGraphic"/><feMergeNode in="grainSoft"/></feMerge>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blur"/>
+        <feOffset in="blur" dy="2" result="off"/>
+        <feComponentTransfer in="off" result="shadow"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+        <feMerge><feMergeNode in="shadow"/><feMergeNode in="textured"/></feMerge>
+    </filter>
+</svg>
 
     <!-- SIDEBAR -->
     <aside class="hidden md:flex md:w-56 lg:w-60 bg-white/95 backdrop-blur border border-slate-200/80 rounded-3xl overflow-hidden shrink-0 flex-col md:ml-3 md:my-3 h-[calc(100vh-1.5rem)] sticky top-3 z-30 shadow-[0_8px_30px_-12px_rgba(76,29,149,0.18)]">
@@ -7779,6 +7830,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
 
         // Mã thời tiết WMO -> [chữ, kiểu trời, nhóm biểu tượng]
+        // ban đêm không nói "nắng"
+        const descNow = (code, isDay) => (!isDay && code === 1) ? 'Ít mây' : classify(code)[0];
         function classify(code) {
             const c = Number(code);
             if (c === 0) return ['Trời quang', 'clear'];
@@ -7956,7 +8009,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!w) return;
             current = w;
             setAll('temp', Math.round(w.temp) + '<sup>°C</sup>', true);
-            setAll('desc', classify(w.code)[0]);
+            setAll('desc', descNow(w.code, w.isDay));
                         setAll('hilo', (w.max != null && w.min != null) ? Math.round(w.min) + '° - ' + Math.round(w.max) + '°' : '');
             setAll('feel', w.feel != null ? Math.round(w.feel) + '°' : '--');
             const hm = t => (typeof t === 'string' && t.length >= 16) ? t.slice(11, 16) : '--';
@@ -8022,7 +8075,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!w) { $('wx-updated').textContent = 'chưa tải được thời tiết'; $('wx-today-grid').innerHTML = ''; return; }
             const at = new Date(w.at);
             $('wx-updated').textContent = 'cập nhật ' + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0');
-            $('wx-today-desc').innerHTML = wxIcon(w.code, w.isDay, w.wind) + ' ' + classify(w.code)[0] + (w.wind >= 30 ? ' · gió mạnh' : '');
+            $('wx-today-desc').innerHTML = wxIcon(w.code, w.isDay, w.wind) + ' ' + descNow(w.code, w.isDay) + (w.wind >= 30 ? ' · gió mạnh' : '');
             $('wx-today-temp').textContent = Math.round(w.temp) + '°C';
             $('wx-today-hilo').textContent = (w.min != null ? 'Thấp ' + Math.round(w.min) + '°' : '') + (w.max != null ? ' · Cao ' + Math.round(w.max) + '°' : '');
             const hm = x => (typeof x === 'string' && x.length >= 16) ? x.slice(11, 16) : '--';
