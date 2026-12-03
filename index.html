@@ -869,7 +869,7 @@
 
     <!-- MAIN WRAPPER -->
     <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <main class="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 pt-4 pb-28 md:py-6">
+        <main class="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 pt-4 pb-28 md:pt-6 md:pb-24">
             <!-- Ngày giờ + thời tiết Hòa Bình (điện thoại, gọn) -->
             <div class="sw-card md:hidden mb-4 cursor-pointer" data-sky="day" onclick="openWeatherModal()">
                 <div class="sw-panel px-4 py-2.5">
@@ -4923,7 +4923,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
             const roleInfo = r => (r === 'owner' || r === 'admin') ? ['Chủ', 'bg-amber-100 text-amber-800'] : (r === 'manager' ? ['Quản Lý', 'bg-purple-100 text-purple-800'] : ['Nhân Viên', 'bg-blue-100 text-blue-800']);
 
-            grid.innerHTML = summary + list.map(pp => {
+            const cardHtml = pp => {
                 const isMe = pp.name === me;
                 const lead = isLeaderRole(pp.role);
                 const open = expandedCommStaff.has(pp.name);
@@ -4962,7 +4962,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${canEditPayrollFor(acc) ? `<button onclick="event.stopPropagation(); openPayrollModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-check-dollar"></i> Điền lương & thưởng</button>` : ''}
                     ${open ? monthlyTable(pp, lead) : ''}
                 </div>`;
-            }).join('');
+            };
+            // Chủ & Quản lý một hàng trên, Nhân viên phía dưới
+            const rank = r => (r === 'owner' || r === 'admin') ? 0 : (r === 'manager' ? 1 : 2);
+            const leaders = list.filter(pp => isLeaderRole(pp.role)).sort((a, b) => rank(a.role) - rank(b.role) || (b.name === me) - (a.name === me) || b.sales - a.sales);
+            const staffs = list.filter(pp => !isLeaderRole(pp.role));
+            const section = (title, icon, color, arr, cols) => arr.length ? `
+                <div class="col-span-full">
+                    <p class="text-[11px] font-black uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5"><i class="fa-solid ${icon} ${color}"></i>${title} <span class="text-slate-400 font-bold">· ${arr.length}</span></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 ${cols} gap-4 items-start">${arr.map(cardHtml).join('')}</div>
+                </div>` : '';
+            grid.innerHTML = summary
+                + section('Chủ & Quản lý', 'fa-user-shield', 'text-amber-500', leaders, leaders.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')
+                + section('Nhân viên', 'fa-users', 'text-blue-500', staffs, 'lg:grid-cols-3');
         };
 
         function filterItemsByDate(items, prefix) {
