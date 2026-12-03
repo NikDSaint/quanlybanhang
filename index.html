@@ -6035,6 +6035,7 @@
         // ===== Áp bảng hoa hồng hiện tại cho các máy CHƯA BÁN =====
         // Máy đã bán giữ nguyên hoa hồng lúc bán, vì đó là số đã chốt với nhân viên.
         window.applyCommTiers = async function() {
+            if (!getPermissions().isOwner) { showToast('Chỉ Chủ cửa hàng được áp bảng hoa hồng', 'error'); return; }
             if (!appSettings.commTiers.length) { showToast('Chưa có bảng hoa hồng nào để áp', 'error'); return; }
             const inStock = products.filter(p => p.status !== 'SOLD' && p.brand !== 'Linh kiện' && Number(p.sellingPrice) > 0);
             const doi = [], hut = [];
