@@ -430,6 +430,15 @@
             -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
             border-color: rgba(255, 255, 255, 0.8) !important;
         }
+        /* Cột trái: viên kính bo tròn đủ 4 góc, chừa phần đáy bị Taskbar Windows che (--os-bottom do JS đo) */
+        @media (min-width: 768px) {
+            html body aside.sticky {
+                height: calc(100vh - 1.5rem - var(--os-bottom, 0px)) !important;
+                border-radius: 28px !important;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.5), 0 10px 30px -12px rgba(120, 80, 20, .22), 0 2px 6px rgba(15,23,42,.05) !important;
+            }
+            html body main { padding-bottom: calc(6rem + var(--os-bottom, 0px)) !important; }
+        }
         html body aside {
             background-color: rgba(255, 252, 242, 0.42) !important;
             background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
@@ -712,6 +721,26 @@
                      text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid rgba(0,0,0,.08); }
         .stock-cap-n { font-weight: 700; color: #64748b; text-transform: none; letter-spacing: 0; font-size: 12px; }
 </style>
+<script>
+/* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
+(function () {
+    function measure() {
+        var over = 0;
+        try {
+            var sc = window.screen, availBottom = (sc.availTop || 0) + sc.availHeight;
+            var sy = typeof window.screenY === 'number' ? window.screenY : (window.screenTop || 0);
+            var winBottom = sy + window.outerHeight;
+            if (window.innerWidth >= 768 && sc.availHeight && window.outerHeight) over = Math.round(winBottom - availBottom);
+        } catch (e) {}
+        over = over > 16 ? Math.min(120, over) : 0;   // < 16px là viền cửa sổ phóng to, bỏ qua
+        document.documentElement.style.setProperty('--os-bottom', over + 'px');
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    setInterval(measure, 2000);   // kéo cửa sổ sang màn hình khác / bật tắt toàn màn hình
+})();
+</script>
 </head>
 <body class="app-bg text-slate-800 min-h-screen flex flex-col md:flex-row selection:bg-indigo-500 selection:text-white">
 
