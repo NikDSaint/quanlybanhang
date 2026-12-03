@@ -623,6 +623,13 @@
             transform-origin: top center; overscroll-behavior: contain;
         }
         .gsel-menu.up { transform-origin: bottom center; }
+        .mg-subtabs { display: flex; gap: 6px; padding: 4px; border-radius: 9999px; background: rgba(255,255,255,.55); border: 1px solid rgba(15,23,42,.08); width: fit-content; max-width: 100%; overflow-x: auto; }
+        .mg-sub { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 9999px; font-size: 12.5px; font-weight: 700; color: #475569; white-space: nowrap; transition: background .15s, color .15s; }
+        .mg-sub.on { background: linear-gradient(180deg, #f0eeeb, #e6e4e0); color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.9); }
+        .mg-sub i { font-size: 12px; }
+        #mg-sub-staff i { color: #6366f1; } #mg-sub-pay i { color: #10b981; } #mg-sub-comm i { color: #9333ea; }
+        .tier-row input { width: 100%; min-width: 0; padding: 7px 9px; font-size: 12px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; }
+        .tier-row input:disabled { background: rgba(255,255,255,.45); color: #334155; border-color: rgba(15,23,42,.08); }
         .period-group { display: flex; align-items: stretch; gap: 6px; flex-wrap: nowrap; }
         .period-step { width: 38px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
             border-radius: 9999px; border: 1px solid rgba(15,23,42,.10); background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,252,243,.7));
@@ -809,7 +816,7 @@
 
                 <button id="tab-management-btn" onclick="switchTab('management')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold pill-tab-inactive transition-all flex items-center gap-3 text-left">
                     <i class="fa-solid fa-users-gear w-4 text-center text-sm text-amber-500"></i>
-                    <span class="truncate">Quản Lý Tài Khoản</span>
+                    <span class="truncate">Quản Lý</span>
                 </button>
             </div>
 
@@ -840,7 +847,7 @@
         <button id="mnav-sales-history" onclick="switchTab('sales-history')" class="mnav-btn"><i class="fa-solid fa-clock-rotate-left"></i><span>Đã bán</span></button>
         <button id="mnav-commission" onclick="switchTab('commission')" class="mnav-btn"><i class="fa-solid fa-hand-holding-dollar"></i><span>Hoa hồng</span></button>
         <button id="mnav-profit" onclick="switchTab('profit')" class="mnav-btn"><i class="fa-solid fa-chart-pie"></i><span>Báo cáo</span></button>
-        <button id="mnav-management" onclick="switchTab('management')" class="mnav-btn"><i class="fa-solid fa-users-gear"></i><span>Nhân sự</span></button>
+        <button id="mnav-management" onclick="switchTab('management')" class="mnav-btn"><i class="fa-solid fa-users-gear"></i><span>Quản lý</span></button>
     </nav>
 
     <!-- MAIN WRAPPER -->
@@ -1521,16 +1528,60 @@
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="page-icon bg-gradient-to-br from-amber-500 to-orange-500"><i class="fa-solid fa-users-gear"></i></div>
                         <div class="min-w-0">
-                            <h2 class="page-title">Quản Lý Nhân Sự</h2>
-                            <p class="page-sub">Cấp tài khoản đăng nhập & phân người bảo trợ</p>
+                            <h2 class="page-title">Quản Lý</h2>
+                            <p class="page-sub">Nhân viên, tài khoản, mức lương & hoa hồng</p>
                         </div>
                     </div>
-                    <span class="self-start md:self-auto px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                        <i class="fa-solid fa-shield-halved mr-1"></i> Chỉ Chủ cửa hàng
+                    <span id="mgmt-role-badge" class="self-start md:self-auto px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Chủ cửa hàng
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- Các mục con của Quản lý -->
+                <div class="mg-subtabs">
+                    <button type="button" id="mg-sub-staff" onclick="switchMgmtPane('staff')" class="mg-sub"><i class="fa-solid fa-users"></i><span>Nhân viên</span></button>
+                    <button type="button" id="mg-sub-pay" onclick="switchMgmtPane('pay')" class="mg-sub"><i class="fa-solid fa-money-check-dollar"></i><span>Mức lương</span></button>
+                    <button type="button" id="mg-sub-comm" onclick="switchMgmtPane('comm')" class="mg-sub"><i class="fa-solid fa-percent"></i><span>Hoa hồng</span></button>
+                </div>
+
+                <!-- MỨC LƯƠNG CƠ BẢN THEO SỐ MÁY BÁN -->
+                <div id="mgmt-pane-pay" class="hidden max-w-3xl bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="section-title flex items-center gap-2"><span class="section-dot bg-emerald-500"></span><span>Mức Lương Theo Số Máy Bán / Tháng</span></h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Bảng này tự điền Lương tháng + Thưởng khi mở "Điền lương & thưởng" ở tab Hoa Hồng. Để trống ô "Đến" nghĩa là trở lên.</p>
+                    </div>
+                    <div class="tier-head grid grid-cols-[1fr_1fr_1.4fr_1.4fr_28px] gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-slate-400 px-0.5">
+                        <span>Từ</span><span>Đến</span><span>Lương</span><span>Thưởng</span><span></span>
+                    </div>
+                    <div id="mgmt-pay-rows" class="space-y-1.5"></div>
+                    <p id="mgmt-pay-msg" class="text-[11px] font-semibold text-rose-600 hidden"></p>
+                    <div class="mg-actions flex flex-wrap gap-2 justify-between pt-1">
+                        <button type="button" onclick="addTierRow('pay')" class="px-3 py-2 rounded-xl bg-white border border-emerald-200 text-emerald-700 font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>Thêm mức</button>
+                        <button type="button" onclick="saveTiers('pay')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-md"><i class="fa-solid fa-floppy-disk mr-1"></i>Lưu bảng lương</button>
+                    </div>
+                    <p class="mg-readonly hidden text-[11px] text-slate-500 italic"><i class="fa-solid fa-lock mr-1"></i>Chỉ Chủ cửa hàng được chỉnh sửa bảng này.</p>
+                </div>
+
+                <!-- HOA HỒNG NHÂN VIÊN THEO LỢI NHUẬN -->
+                <div id="mgmt-pane-comm" class="hidden max-w-3xl bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="section-title flex items-center gap-2"><span class="section-dot bg-purple-500"></span><span>Hoa Hồng Nhân Viên Theo Lợi Nhuận</span></h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Lợi nhuận = Giá bán niêm yết − Giá nhập. Khi thêm / sửa máy, ô "Hoa Hồng Nhân Viên" tự điền theo bảng này (vẫn sửa tay được). Để trống ô "Đến" nghĩa là trở lên.</p>
+                    </div>
+                    <div class="tier-head grid grid-cols-[1.3fr_1.3fr_1.3fr_28px] gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-slate-400 px-0.5">
+                        <span>Lợi nhuận từ</span><span>Đến</span><span>Hoa hồng NV</span><span></span>
+                    </div>
+                    <div id="mgmt-comm-rows" class="space-y-1.5"></div>
+                    <p id="mgmt-comm-empty" class="hidden text-[11px] text-slate-400 italic">Chưa có mức nào, ô hoa hồng sẽ không tự điền.</p>
+                    <p id="mgmt-comm-msg" class="text-[11px] font-semibold text-rose-600 hidden"></p>
+                    <div class="mg-actions flex flex-wrap gap-2 justify-between pt-1">
+                        <button type="button" onclick="addTierRow('comm')" class="px-3 py-2 rounded-xl bg-white border border-purple-200 text-purple-700 font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>Thêm mức</button>
+                        <button type="button" onclick="saveTiers('comm')" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-md"><i class="fa-solid fa-floppy-disk mr-1"></i>Lưu bảng hoa hồng</button>
+                    </div>
+                    <p class="mg-readonly hidden text-[11px] text-slate-500 italic"><i class="fa-solid fa-lock mr-1"></i>Chỉ Chủ cửa hàng được chỉnh sửa bảng này.</p>
+                </div>
+
+                <div id="mgmt-pane-staff" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <!-- Form: Cấp tài khoản mới -->
                     <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <div class="border-b border-slate-100 pb-3">
@@ -2092,15 +2143,16 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Vốn Nhập (VNĐ)</label>
-                        <input type="text" id="form-import-price" oninput="formatPriceInput(this)" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <input type="text" id="form-import-price" oninput="formatPriceInput(this); autoFillCommission()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Bán Niêm Yết (VNĐ) <span class="text-rose-500">*</span></label>
-                        <input type="text" id="form-selling-price" oninput="formatPriceInput(this)" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <input type="text" id="form-selling-price" oninput="formatPriceInput(this); autoFillCommission()" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Hoa Hồng Nhân Viên (VNĐ)</label>
-                        <input type="text" id="form-commission" oninput="formatPriceInput(this)" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <input type="text" id="form-commission" oninput="formatPriceInput(this); markCommissionTouched()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <p id="form-commission-hint" class="hidden text-[10.5px] text-purple-600 mt-1 leading-snug"></p>
                     </div>
                 </div>
 
@@ -2807,7 +2859,7 @@
                 canViewCosts: isOwner || isManager,
                 canViewProfitTab: isOwner, // Báo Cáo: chỉ Chủ cửa hàng
                 canManageStaff: isOwner,
-                canViewManagementTab: isOwner, // Chỉ Chủ Cửa Hàng mới được thấy và truy cập mục Quản Lý Tài Khoản
+                canViewManagementTab: isOwner || isManager, // Quản lý: Chủ toàn quyền; Quản lý chỉ xem Mức lương & Hoa hồng
                 canAddEditProduct: isOwner || isManager,
                 canSelectSeller: isOwner || isManager
             };
@@ -3044,6 +3096,7 @@
             startRealtimeSync();
             startStaffRealtimeSync();
             startPayrollSync();
+            startSettingsSync();
             startCustomersSync();
             startExpensesSync();
 
@@ -3091,7 +3144,7 @@
                                     updateUserUI();
                                 }
                             }
-                            if (currentTab === 'management') window.loadProfilesList();
+                            if (currentTab === 'management') { window.loadProfilesList(); }
                         }
                     } else {
                         // Nếu trên Firebase Firestore chưa có tài khoản nào, khởi tạo danh sách mặc định lên Firebase
@@ -3249,7 +3302,7 @@
                     ${section('Thu nhập sửa chữa', 'fa-screwdriver-wrench', 'text-slate-600', reps, 'text-emerald-600', '+')}
                     ${section('Đã nhận', 'fa-hand-holding-dollar', 'text-rose-600', advs, 'text-rose-600', '−')}
                     <div class="mt-2 pt-1.5 border-t border-slate-200 flex justify-between text-xs"><span class="font-bold text-rose-600">Đã nhận ${formatVND(got)}</span>
-                    <span class="font-black text-slate-900">Còn phải trả ${formatVND(income - got)}</span></div></div>`;
+                    <span class="font-black text-slate-900">Còn lại ${formatVND(income - got)}</span></div></div>`;
             }).join('');
             document.getElementById('payinfo-body').innerHTML = body || '<p class="text-center text-sm text-slate-400 py-6">Chưa có thu nhập nào trong kỳ này.</p>';
             const modal = document.getElementById('payinfo-modal');
@@ -3265,15 +3318,52 @@
             if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
         };
 
-        // Bảng lương theo số máy bán trong tháng (lương cứng + thưởng KPI)
-        const PAY_TIERS = [
-            { min: 20, salary: 4000000, bonus: 2000000, label: 'Từ 20 máy' },
-            { min: 15, salary: 3000000, bonus: 1000000, label: '15 - 19 máy' },
-            { min: 10, salary: 2500000, bonus: 500000, label: '10 - 14 máy' },
-            { min: 6, salary: 2500000, bonus: 0, label: '6 - 9 máy' },
-            { min: 0, salary: 1000000, bonus: 0, label: 'Dưới 6 máy' }
+        // ===== CÀI ĐẶT CHUNG (Firestore settings/app): bảng lương theo số máy + hoa hồng theo lợi nhuận =====
+        const LOCAL_SETTINGS_KEY = 'aistore_settings_v1';
+        const DEFAULT_PAY_TIERS = [
+            { from: 0, to: 5, salary: 1000000, bonus: 0 },
+            { from: 6, to: 9, salary: 2500000, bonus: 0 },
+            { from: 10, to: 14, salary: 2500000, bonus: 500000 },
+            { from: 15, to: 19, salary: 3000000, bonus: 1000000 },
+            { from: 20, to: null, salary: 4000000, bonus: 2000000 }
         ];
-        const payTierFor = n => PAY_TIERS.find(t => n >= t.min);
+        const cleanTiers = (list, keys) => (Array.isArray(list) ? list : []).map(t => {
+            const o = { from: Number(t.from) || 0, to: (t.to === null || t.to === undefined || t.to === '') ? null : Number(t.to) };
+            keys.forEach(k => o[k] = Number(t[k]) || 0);
+            return o;
+        }).sort((a, b) => a.from - b.from);
+        let appSettings = { payTiers: DEFAULT_PAY_TIERS, commTiers: [] };
+        try {
+            const c = JSON.parse(localStorage.getItem(LOCAL_SETTINGS_KEY) || 'null');
+            if (c) appSettings = { payTiers: c.payTiers?.length ? cleanTiers(c.payTiers, ['salary', 'bonus']) : DEFAULT_PAY_TIERS, commTiers: cleanTiers(c.commTiers, ['commission']) };
+        } catch (e) {}
+        let unsubscribeSettings = null;
+        function startSettingsSync() {
+            if (unsubscribeSettings) unsubscribeSettings();
+            try {
+                unsubscribeSettings = onSnapshot(doc(db, 'settings', 'app'), (snap) => {
+                    const x = snap && typeof snap.data === 'function' ? (snap.data() || {}) : {};
+                    appSettings = {
+                        payTiers: Array.isArray(x.pay_tiers) && x.pay_tiers.length ? cleanTiers(x.pay_tiers, ['salary', 'bonus']) : DEFAULT_PAY_TIERS,
+                        commTiers: cleanTiers(x.commission_tiers, ['commission'])
+                    };
+                    localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(appSettings));
+                    if (currentTab === 'management') window.renderTierEditors();
+                }, (err) => console.warn('Settings sync error:', err));
+            } catch (err) {}
+        }
+        const tierRangeLabel = (t, unit) => t.to === null ? `Từ ${t.from}${unit} trở lên` : (t.from === 0 ? `Dưới ${t.to + 1}${unit}` : `${t.from} - ${t.to}${unit}`);
+        const payTierFor = n => {
+            const list = appSettings.payTiers.length ? appSettings.payTiers : DEFAULT_PAY_TIERS;
+            const t = list.find(t => n >= t.from && (t.to === null || n <= t.to))
+                || [...list].reverse().find(t => n >= t.from) || list[0];
+            return { ...t, label: tierRangeLabel(t, ' máy') };
+        };
+        // Hoa hồng NV theo lợi nhuận (null = chưa đặt bảng / không khớp mức nào)
+        const commTierFor = profit => {
+            const t = appSettings.commTiers.find(t => profit >= t.from && (t.to === null || profit <= t.to));
+            return t ? t.commission : null;
+        };
         function staffMonthStats(staffId, ym) {
             const acc = getStaffAccounts().find(a => a.id === staffId);
             const name = (acc?.full_name || '').trim();
@@ -3349,7 +3439,7 @@
                 (other ? row('Thu nhập sửa chữa', formatVND(other)) : '') +
                 row('Tổng lương', formatVND(total), 'text-slate-900') +
                 (adv ? row('Đã nhận', '−' + formatVND(adv), 'text-rose-600') : '') +
-                `<div class="flex justify-between pt-1 mt-1 border-t border-slate-200"><span class="font-black text-slate-800">Còn phải trả</span><span class="font-black text-emerald-600">${formatVND(total - adv)}</span></div>`;
+                `<div class="flex justify-between pt-1 mt-1 border-t border-slate-200"><span class="font-black text-slate-800">Còn lại</span><span class="font-black text-emerald-600">${formatVND(total - adv)}</span></div>`;
             document.getElementById('payroll-adv-empty').classList.toggle('hidden', document.querySelectorAll('#payroll-advances .pay-adv').length > 0);
             document.getElementById('payroll-rep-empty').classList.toggle('hidden', document.querySelectorAll('#payroll-repairs .pay-rep').length > 0);
         };
@@ -3553,12 +3643,12 @@
                 tabProfitBtn.style.display = perm.canViewProfitTab ? 'flex' : 'none';
             }
             if (tabMgmtBtn) {
-                tabMgmtBtn.style.display = perm.isOwner ? 'flex' : 'none';
+                tabMgmtBtn.style.display = perm.canViewManagementTab ? 'flex' : 'none';
             }
             const mProfit = document.getElementById('mnav-profit');
             if (mProfit) mProfit.style.display = perm.canViewProfitTab ? 'flex' : 'none';
             const mMgmt = document.getElementById('mnav-management');
-            if (mMgmt) mMgmt.style.display = perm.isOwner ? 'flex' : 'none';
+            if (mMgmt) mMgmt.style.display = perm.canViewManagementTab ? 'flex' : 'none';
             const mAvatar = document.getElementById('m-user-avatar');
             if (mAvatar) mAvatar.innerText = displayName.charAt(0).toUpperCase();
             if (btnAddProduct) btnAddProduct.style.display = perm.canAddEditProduct ? 'flex' : 'none';
@@ -3791,7 +3881,7 @@
         window.switchTab = function(tabName) {
             const perm = getPermissions();
             // Nếu không phải Chủ cửa hàng mà bấm vào Quản Lý Tài Khoản thì tự động chuyển về Kho
-            if (tabName === 'management' && !perm.isOwner) {
+            if (tabName === 'management' && !perm.canViewManagementTab) {
                 tabName = 'inventory';
             }
             if (tabName === 'profit' && !perm.canViewProfitTab) {
@@ -3828,6 +3918,7 @@
                 const mbtn = document.getElementById(`mnav-${t}`);
                 if (mbtn) mbtn.classList.toggle('active', t === tabName);
             });
+            if (tabName === 'management' && window.switchMgmtPane) window.switchMgmtPane(perm.isOwner ? mgmtPane : (mgmtPane === 'staff' ? 'pay' : mgmtPane));
             window.scrollTo({ top: 0 });
             window.moveNavThumbs();
 
@@ -4756,7 +4847,7 @@
                     ` : ''}
                     ${!lead || pp.sponsorGross > 0 || pp.staffPay > 0 ? `<div class="mt-1 pt-1.5 border-t border-slate-100 flex justify-between text-xs"><span class="text-slate-800 font-black">Tổng thu nhập:</span><span class="font-black text-emerald-600 text-sm">${formatVND(totalIncome(pp))}</span></div>` : ''}
                     ${!lead && pp.advance ? `<div class="mt-1 flex justify-between text-xs"><span class="text-rose-600 font-bold">Đã nhận:</span><span class="font-bold text-rose-600">−${formatVND(pp.advance)}</span></div>
-                        <div class="mt-1 flex justify-between text-xs"><span class="text-slate-800 font-black">Còn phải trả:</span><span class="font-black text-slate-900">${formatVND(totalIncome(pp) - pp.advance)}</span></div>` : ''}
+                        <div class="mt-1 flex justify-between text-xs"><span class="text-slate-800 font-black">Còn lại:</span><span class="font-black text-slate-900">${formatVND(totalIncome(pp) - pp.advance)}</span></div>` : ''}
                     ${!lead && acc ? `<button onclick="event.stopPropagation(); openPayInfoModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice-dollar"></i> Xem chi tiết</button>` : ''}
                     ${canEditPayrollFor(acc) ? `<button onclick="event.stopPropagation(); openPayrollModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-check-dollar"></i> Điền lương & thưởng</button>` : ''}
                     ${open ? monthlyTable(pp, lead) : ''}
@@ -5254,6 +5345,7 @@
         };
 
         window.openAddModal = function(warehouseType = 'STORE') {
+            commTouched = false; setTimeout(() => window.autoFillCommission && window.autoFillCommission(), 0);
             const title = document.getElementById('modal-title');
             if (title) title.innerText = warehouseType === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho';
             const idInput = document.getElementById('form-product-id');
@@ -5373,6 +5465,9 @@
         };
 
         window.editProduct = function(id) {
+            // máy cũ đã có hoa hồng: giữ nguyên, chỉ gợi ý mức theo bảng
+            commTouched = (Number(products.find(x => x.id === id)?.commission) || 0) > 0;
+            setTimeout(() => window.autoFillCommission && window.autoFillCommission(), 0);
             window.closeDetailModal();
             const p = products.find(prod => prod.id === id);
             if (!p) return;
@@ -5829,6 +5924,112 @@
                 showToast(`Đã xuất bán thành công cho ${seller}!`);
             }
         };
+
+        // ===== Mục Quản lý: tab con + bảng mức lương / hoa hồng =====
+        var mgmtPane = 'staff';
+        window.switchMgmtPane = function(pane) {
+            const perm = getPermissions();
+            if (pane === 'staff' && !perm.isOwner) pane = 'pay';
+            mgmtPane = pane;
+            ['staff', 'pay', 'comm'].forEach(k => {
+                document.getElementById(`mg-sub-${k}`)?.classList.toggle('on', k === pane);
+                document.getElementById(`mgmt-pane-${k}`)?.classList.toggle('hidden', k !== pane);
+            });
+            document.getElementById('mg-sub-staff')?.classList.toggle('hidden', !perm.isOwner);
+            const badge = document.getElementById('mgmt-role-badge');
+            if (badge) badge.innerHTML = perm.isOwner ? '<i class="fa-solid fa-shield-halved mr-1"></i> Chủ cửa hàng' : '<i class="fa-solid fa-eye mr-1"></i> Quản lý · chỉ xem';
+            if (pane !== 'staff') window.renderTierEditors();
+        };
+        const fmtTierNum = v => (v === null || v === undefined || v === '') ? '' : new Intl.NumberFormat('vi-VN').format(v);
+        function tierRowHtml(kind, t, ro) {
+            const dis = ro ? 'disabled' : '';
+            const del = ro ? '<span></span>' : `<button type="button" onclick="this.closest('.tier-row').remove(); updateTierEmpty()" class="w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-rose-600 flex items-center justify-center" title="Xóa mức này"><i class="fa-solid fa-xmark text-[11px]"></i></button>`;
+            if (kind === 'pay') return `<div class="tier-row grid grid-cols-[1fr_1fr_1.4fr_1.4fr_28px] gap-1.5 items-center">
+                <input type="text" inputmode="numeric" class="t-from" value="${t ? t.from : ''}" placeholder="0" ${dis}>
+                <input type="text" inputmode="numeric" class="t-to" value="${t && t.to !== null ? t.to : ''}" placeholder="trở lên" ${dis}>
+                <input type="text" inputmode="numeric" class="t-salary text-emerald-700" value="${fmtTierNum(t?.salary)}" placeholder="0" oninput="formatPriceInput(this)" ${dis}>
+                <input type="text" inputmode="numeric" class="t-bonus text-amber-600" value="${fmtTierNum(t?.bonus)}" placeholder="0" oninput="formatPriceInput(this)" ${dis}>${del}</div>`;
+            return `<div class="tier-row grid grid-cols-[1.3fr_1.3fr_1.3fr_28px] gap-1.5 items-center">
+                <input type="text" inputmode="numeric" class="t-from" value="${fmtTierNum(t?.from)}" placeholder="0" oninput="formatPriceInput(this)" ${dis}>
+                <input type="text" inputmode="numeric" class="t-to" value="${fmtTierNum(t?.to)}" placeholder="trở lên" oninput="formatPriceInput(this)" ${dis}>
+                <input type="text" inputmode="numeric" class="t-comm text-purple-700" value="${fmtTierNum(t?.commission)}" placeholder="0" oninput="formatPriceInput(this)" ${dis}>${del}</div>`;
+        }
+        window.updateTierEmpty = function() {
+            const n = document.querySelectorAll('#mgmt-comm-rows .tier-row').length;
+            document.getElementById('mgmt-comm-empty')?.classList.toggle('hidden', n > 0);
+        };
+        window.renderTierEditors = function() {
+            const ro = !getPermissions().isOwner;
+            const pr = document.getElementById('mgmt-pay-rows'), cr = document.getElementById('mgmt-comm-rows');
+            if (pr) pr.innerHTML = appSettings.payTiers.map(t => tierRowHtml('pay', t, ro)).join('');
+            if (cr) cr.innerHTML = appSettings.commTiers.map(t => tierRowHtml('comm', t, ro)).join('');
+            document.querySelectorAll('#view-management .mg-actions').forEach(el => el.classList.toggle('hidden', ro));
+            document.querySelectorAll('#view-management .mg-readonly').forEach(el => el.classList.toggle('hidden', !ro));
+            ['pay', 'comm'].forEach(k => document.getElementById(`mgmt-${k}-msg`)?.classList.add('hidden'));
+            window.updateTierEmpty();
+        };
+        window.addTierRow = function(kind) {
+            if (!getPermissions().isOwner) return;
+            const box = document.getElementById(`mgmt-${kind}-rows`);
+            const rows = box.querySelectorAll('.tier-row');
+            // gợi ý "Từ" = "Đến" của mức trước + 1
+            const lastTo = rows.length ? parseNumberInput(rows[rows.length - 1].querySelector('.t-to').value) : null;
+            box.insertAdjacentHTML('beforeend', tierRowHtml(kind, lastTo ? { from: lastTo + 1, to: null } : null, false));
+            box.querySelector('.tier-row:last-child .t-' + (lastTo ? 'to' : 'from'))?.focus();
+            window.updateTierEmpty();
+        };
+        window.saveTiers = async function(kind) {
+            if (!getPermissions().isOwner) { showToast('Chỉ Chủ cửa hàng được chỉnh sửa', 'error'); return; }
+            const msg = document.getElementById(`mgmt-${kind}-msg`);
+            const fail = t => { msg.textContent = t; msg.classList.remove('hidden'); };
+            msg.classList.add('hidden');
+            const rows = [...document.querySelectorAll(`#mgmt-${kind}-rows .tier-row`)].map(r => {
+                const toRaw = r.querySelector('.t-to').value.trim();
+                const o = { from: parseNumberInput(r.querySelector('.t-from').value) || 0, to: toRaw === '' ? null : parseNumberInput(toRaw) };
+                if (kind === 'pay') { o.salary = parseNumberInput(r.querySelector('.t-salary').value); o.bonus = parseNumberInput(r.querySelector('.t-bonus').value); }
+                else o.commission = parseNumberInput(r.querySelector('.t-comm').value);
+                return o;
+            }).sort((a, b) => a.from - b.from);
+            if (kind === 'pay' && !rows.length) return fail('Cần ít nhất 1 mức lương.');
+            for (let i = 0; i < rows.length; i++) {
+                const t = rows[i];
+                if (t.to !== null && t.to < t.from) return fail(`Mức ${i + 1}: "Đến" phải lớn hơn hoặc bằng "Từ".`);
+                if (i > 0 && (rows[i - 1].to === null || rows[i - 1].to >= t.from)) return fail(`Mức ${i} và mức ${i + 1} bị chồng nhau, kiểm tra lại các khoảng.`);
+            }
+            if (kind === 'pay') appSettings.payTiers = rows; else appSettings.commTiers = rows;
+            localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(appSettings));
+            window.renderTierEditors();
+            try {
+                await setDoc(doc(db, 'settings', 'app'), kind === 'pay'
+                    ? { pay_tiers: rows, updated_by: currentUserProfile?.full_name || '', updated_at: new Date().toISOString() }
+                    : { commission_tiers: rows, updated_by: currentUserProfile?.full_name || '', updated_at: new Date().toISOString() }, { merge: true });
+                showToast(kind === 'pay' ? 'Đã lưu bảng mức lương' : 'Đã lưu bảng hoa hồng');
+            } catch (err) {
+                console.warn('Settings save error:', err);
+                showToast('Đã lưu trên máy nhưng chưa lưu được lên Firebase (kiểm tra quyền Firestore cho mục "settings")', 'error');
+            }
+        };
+
+        // ===== Ô Hoa hồng NV trong form máy: tự điền theo bảng hoa hồng =====
+        var commTouched = false;
+        window.autoFillCommission = function(force) {
+            const cm = document.getElementById('form-commission');
+            const hint = document.getElementById('form-commission-hint');
+            if (!cm) return;
+            const imp = parseNumberInput(document.getElementById('form-import-price')?.value);
+            const sell = parseNumberInput(document.getElementById('form-selling-price')?.value);
+            const isPart = document.getElementById('form-brand')?.value === 'Linh kiện';
+            const c = (sell > 0 && !isPart) ? commTierFor(sell - imp) : null;
+            if (hint) {
+                hint.classList.toggle('hidden', c === null);
+                if (c !== null) hint.innerHTML = `Theo bảng: lãi ${formatVND(sell - imp)} → HH <b>${formatVND(c)}</b>` +
+                    (commTouched && parseNumberInput(cm.value) !== c ? ` · <button type="button" onclick="autoFillCommission(true)" class="font-bold text-purple-700 underline">Dùng mức này</button>` : '');
+            }
+            if (c === null) return;
+            if (force) commTouched = false;
+            if (!commTouched) { cm.value = new Intl.NumberFormat('vi-VN').format(c); if (hint) hint.innerHTML = `Tự điền theo bảng: lãi ${formatVND(sell - imp)} → HH <b>${formatVND(c)}</b>`; }
+        };
+        window.markCommissionTouched = function() { commTouched = true; window.autoFillCommission(); };
 
         function renderProfilesTable(accounts) {
             const tbody = document.getElementById('mgmt-users-tbody');
