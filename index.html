@@ -2141,7 +2141,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Vốn Nhập (VNĐ)</label>
                         <input type="text" id="form-import-price" oninput="formatPriceInput(this); autoFillCommission()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
@@ -2150,11 +2150,8 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Bán Niêm Yết (VNĐ) <span class="text-rose-500">*</span></label>
                         <input type="text" id="form-selling-price" oninput="formatPriceInput(this); autoFillCommission()" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Hoa Hồng Nhân Viên (VNĐ)</label>
-                        <input type="text" id="form-commission" oninput="formatPriceInput(this); markCommissionTouched()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
-                        <p id="form-commission-hint" class="hidden text-[10.5px] text-purple-600 mt-1 leading-snug"></p>
-                    </div>
+                    <!-- Hoa hồng NV không nhập tay: tự tính theo bảng ở Quản Lý → Hoa hồng -->
+                    <input type="hidden" id="form-commission" value="0">
                 </div>
 
                 <!-- Ô tùy chọn chọn lại người bán (chỉ hiện khi máy đã bán) -->
@@ -5393,7 +5390,7 @@
         };
 
         // Chọn hãng "Linh kiện": chỉ để lại Tên, Tình trạng, Giá nhập, Giá bán (kèm Hãng và Ngày nhập)
-        const PARTS_HIDE_IDS = ['form-warehouse', 'form-imei', 'form-ram', 'form-storage', 'form-battery', 'form-appearance', 'form-color', 'form-accessories', 'form-commission'];
+        const PARTS_HIDE_IDS = ['form-warehouse', 'form-imei', 'form-ram', 'form-storage', 'form-battery', 'form-appearance', 'form-color', 'form-accessories'];
         window.applyPartsMode = function(clearValues) {
             const isPart = document.getElementById('form-brand')?.value === 'Linh kiện';
             PARTS_HIDE_IDS.forEach(id => {
@@ -5467,8 +5464,8 @@
 
         window.editProduct = function(id) {
             // máy cũ đã có hoa hồng: giữ nguyên, chỉ gợi ý mức theo bảng
-            commTouched = (Number(products.find(x => x.id === id)?.commission) || 0) > 0;
-            setTimeout(() => window.autoFillCommission && window.autoFillCommission(), 0);
+            // máy đã bán: giữ hoa hồng đã chốt; máy trong kho: tính lại theo bảng khi đổi giá
+            commTouched = products.find(x => x.id === id)?.status === 'SOLD';
             window.closeDetailModal();
             const p = products.find(prod => prod.id === id);
             if (!p) return;
