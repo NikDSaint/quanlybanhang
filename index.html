@@ -2860,7 +2860,7 @@
                 canViewCosts: isOwner || isManager,
                 canViewProfitTab: isOwner, // Báo Cáo: chỉ Chủ cửa hàng
                 canManageStaff: isOwner,
-                canViewManagementTab: isOwner || isManager, // Quản lý: Chủ toàn quyền; Quản lý chỉ xem Mức lương & Hoa hồng
+                canViewManagementTab: isOwner, // Mục Quản lý: chỉ Chủ cửa hàng (ẩn với Quản lý và Nhân viên)
                 canAddEditProduct: isOwner || isManager,
                 canSelectSeller: isOwner || isManager
             };
