@@ -8066,16 +8066,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!btn || btn.offsetParent === null || !nav.offsetWidth) { thumb.classList.remove('on'); nav.classList.remove('has-thumb'); return; }
             if (first) thumb.classList.add('no-anim');
             const nr = nav.getBoundingClientRect(), br = btn.getBoundingClientRect();
+            const tx = br.left - nr.left - nav.clientLeft, ty = br.top - nr.top - nav.clientTop + nav.scrollTop;
             const prevBtn = thumb.dataset.btn;
-            if (!first && prevBtn && prevBtn !== btn.id) {
-                const cls = navId === 'mobile-nav' ? 'stretch-x' : 'stretch-y';
-                thumb.classList.remove('stretch-x', 'stretch-y'); void thumb.offsetWidth; thumb.classList.add(cls);
-                clearTimeout(thumb._t); thumb._t = setTimeout(() => thumb.classList.remove(cls), 520);
-            }
+            const moving = !first && prevBtn && prevBtn !== btn.id && thumb._x !== undefined;
+            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
             thumb.dataset.btn = btn.id || '';
             thumb.style.width = br.width + 'px';
             thumb.style.height = br.height + 'px';
-            thumb.style.transform = 'translate(' + (br.left - nr.left - nav.clientLeft) + 'px,' + (br.top - nr.top - nav.clientTop + nav.scrollTop) + 'px)';
+            let fx = thumb._x, fy = thumb._y;
+            if (thumb._anim) {
+                // đang chạy dở mà bấm tab khác: đi tiếp từ chỗ đang đứng, không giật
+                try { const m = new DOMMatrix(getComputedStyle(thumb).transform); fx = m.e; fy = m.f; } catch (e) {}
+                thumb._anim.cancel(); thumb._anim = null;
+            }
+            thumb._x = tx; thumb._y = ty;
+            const dest = 'translate(' + tx + 'px,' + ty + 'px)';
+            if (moving && !reduce && thumb.animate) {
+                // Trượt đều tay: đi xa thì lâu hơn chút, độ vọt và độ giãn giới hạn nhỏ, như nhau cho mọi lần đổi tab
+                const dx = tx - fx, dy = ty - fy, dist = Math.hypot(dx, dy) || 1;
+                const horiz = Math.abs(dx) >= Math.abs(dy);
+                const dur = Math.round(Math.min(480, 300 + dist * 0.28));
+                const over = 5;                                   // vọt quá đích 5px rồi trả về
+                const ox = dx / dist * over, oy = dy / dist * over;
+                const k = Math.min(0.12, 0.05 + dist / 3000);     // giãn theo hướng chạy: 5% - 12%
+                const sx = horiz ? 1 + k : 1 - k * 0.4, sy = horiz ? 1 - k * 0.4 : 1 + k;
+                thumb.style.transition = 'width .3s ease, height .3s ease, opacity .2s';
+                thumb.style.transform = dest;
+                thumb._anim = thumb.animate([
+                    { transform: 'translate(' + fx + 'px,' + fy + 'px) scale(1,1)', easing: 'cubic-bezier(.45,0,.3,1)' },
+                    { transform: 'translate(' + (fx + dx * 0.5) + 'px,' + (fy + dy * 0.5) + 'px) scale(' + sx + ',' + sy + ')', offset: 0.45, easing: 'cubic-bezier(.2,.6,.35,1)' },
+                    { transform: 'translate(' + (tx + ox) + 'px,' + (ty + oy) + 'px) scale(1,1)', offset: 0.8, easing: 'ease-in-out' },
+                    { transform: dest + ' scale(1,1)' }
+                ], { duration: dur });
+                thumb._anim.onfinish = () => { thumb._anim = null; };
+            } else {
+                thumb.style.transition = first ? 'none' : (moving ? '' : 'width .3s ease, height .3s ease, opacity .2s');
+                thumb.style.transform = dest;
+            }
             thumb.classList.add('on');
             nav.classList.add('has-thumb');
             if (first) { void thumb.offsetWidth; thumb.classList.remove('no-anim'); }
