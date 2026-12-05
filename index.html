@@ -6,7 +6,7 @@
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#fdf4d9">
+    <meta name="theme-color" content="#efede8">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
 (function () {
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme-mode', m);
         root.style.colorScheme = dark ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#fdf4d9');
+        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#efede8');
         var icon = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' }[m] || 'fa-circle-half-stroke';
         document.querySelectorAll('.theme-btn i').forEach(function (i) { i.className = 'fa-solid ' + icon; });
         document.querySelectorAll('.theme-btn').forEach(function (b) {
@@ -1231,6 +1231,133 @@ html body main .stock-cap { background: rgba(252, 236, 196, 0.38); border-top-le
 html:not(.dark) body main table thead { background: rgba(252, 236, 196, 0.38) !important; }
 html:not(.dark) body main table thead tr, html:not(.dark) body main table thead th { background: transparent !important; }
 html.dark body main .stock-cap { background: rgba(255, 255, 255, 0.04); }
+
+/* =====================================================================
+   PHONG CÁCH "CLEAN SAAS": nền xám ấm trung tính, màu nhấn xanh cổ vịt (teal),
+   viền xám mảnh, bóng đổ nhẹ nhiều tầng. Chỉ áp cho chế độ sáng.
+   ===================================================================== */
+:root {
+    --tl: #0f4c52; --tl-h: #16626a; --tl-a: #0b3a3f; --tl-text: #0f5157;
+    --tl-soft: rgba(15, 76, 82, 0.08); --tl-soft2: rgba(15, 76, 82, 0.14); --tl-line: rgba(15, 76, 82, 0.26);
+    --ns-bg: #efede8; --ns-surface: #f8f7f3; --ns-surface2: #f1efea; --ns-hover: #ebe8e2;
+    --ns-border: #e0ddd6; --ns-border2: #d3cfc6; --ns-ink: #1c1c1c; --ns-muted: #6f6b65;
+    --ns-e1: 0 1px 2px rgba(28, 25, 20, 0.06), 0 2px 6px -2px rgba(28, 25, 20, 0.06);
+    --ns-e2: 0 1px 2px rgba(28, 25, 20, 0.06), 0 6px 16px -6px rgba(28, 25, 20, 0.12);
+    --ns-e3: 0 2px 4px rgba(28, 25, 20, 0.06), 0 18px 40px -14px rgba(28, 25, 20, 0.28);
+}
+/* --- nền trang --- */
+html:not(.dark) body.app-bg, html:not(.dark) body { background: var(--ns-bg) !important; color: var(--ns-ink); }
+html:not(.dark) body.app-bg::before { background: var(--ns-bg) !important; }
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before { background: var(--ns-bg) !important; }
+    html:not(.dark) body header { background-color: var(--ns-bg) !important; }
+    html:not(.dark) body header::after { background: linear-gradient(180deg, var(--ns-bg) 0%, rgba(239, 237, 232, 0) 100%) !important; }
+}
+/* --- thẻ / khung trong trang --- */
+html:not(.dark) body main .bg-white:not(.absolute):not(.fixed),
+html:not(.dark) body main .section-head {
+    background-color: var(--ns-surface) !important; background-image: none !important;
+    border: 1px solid var(--ns-border) !important;
+}
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute), html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute), html:not(.dark) body main .bg-white.rounded-xl:not(.absolute) {
+    box-shadow: var(--ns-e2) !important;
+}
+html:not(.dark) body main .bg-white .bg-white:not(.absolute):not(.fixed), html:not(.dark) body main .bg-white .section-head { background-color: transparent !important; border-color: var(--ns-border) !important; box-shadow: none !important; }
+html:not(.dark) body main :is(.bg-slate-50, [class*="bg-slate-50/"], [class*="bg-slate-100/"]):not(button) { background-color: var(--ns-surface2) !important; background-image: none !important; }
+html:not(.dark) body main :is(.border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-200\/70) { border-color: var(--ns-border) !important; }
+html:not(.dark) body main .stock-cap { background: var(--ns-surface2) !important; border-bottom: 1px solid var(--ns-border) !important; color: var(--ns-ink) !important; }
+html:not(.dark) body main table thead { background: var(--ns-surface2) !important; }
+html:not(.dark) body main table thead th { color: var(--ns-muted) !important; }
+html:not(.dark) body main table tbody tr { border-color: var(--ns-border) !important; }
+html:not(.dark) body main table tbody tr:hover { background-color: var(--ns-surface2) !important; }
+html:not(.dark) body :is(.page-title, .section-title) { color: var(--ns-ink) !important; }
+html:not(.dark) body .page-icon { background: var(--tl) !important; background-image: none !important; box-shadow: 0 4px 10px -4px rgba(15, 76, 82, 0.5) !important; }
+/* --- cột trái, thanh dưới --- */
+html:not(.dark) body aside {
+    background-color: var(--ns-surface) !important; background-image: none !important;
+    border: 1px solid var(--ns-border) !important; box-shadow: var(--ns-e2) !important;
+}
+@media (min-width: 768px) { html:not(.dark) body aside.sticky { box-shadow: var(--ns-e2) !important; } }
+html:not(.dark) body aside .border-slate-100 { border-color: var(--ns-border) !important; }
+html:not(.dark) body aside .bg-slate-50 { background-color: var(--ns-surface2) !important; background-image: none !important; border: 1px solid var(--ns-border) !important; box-shadow: none !important; }
+html:not(.dark) body #mobile-nav { background-color: rgba(248, 247, 243, 0.94) !important; background-image: none !important; border: 1px solid var(--ns-border) !important; box-shadow: var(--ns-e3) !important; }
+html:not(.dark) body .nav-thumb { background: var(--ns-hover) !important; border: 1px solid var(--ns-border2) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important; }
+html:not(.dark) body .pill-tab-active:not(#side-nav.has-thumb > *) { background: var(--ns-hover) !important; border-color: var(--ns-border2) !important; box-shadow: none !important; }
+html:not(.dark) body :is(.pill-tab-active, #side-nav.has-thumb > button.pill-tab-active) { color: var(--ns-ink) !important; }
+html:not(.dark) body .pill-tab-inactive { color: #4a4741 !important; }
+html:not(.dark) body .pill-tab-inactive:hover { background: var(--ns-surface2) !important; }
+html:not(.dark) body #side-nav button i { color: #7a766f !important; }
+html:not(.dark) body #side-nav button.pill-tab-active i { color: var(--tl) !important; }
+html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn { color: #7a766f; }
+html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn i { color: #7a766f !important; }
+html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn.active, html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn.active i { color: var(--tl) !important; }
+/* --- ô thời tiết --- */
+html:not(.dark) body.wx-frost .sw-card { background: var(--ns-surface) !important; border: 1px solid var(--ns-border) !important; box-shadow: var(--ns-e1) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(.dark) body.wx-frost .sw-card::after { display: none !important; }
+html:not(.dark) body .sw-card .sw-lunar { color: var(--tl-text) !important; }
+html:not(.dark) body .sw-card .sw-val i { color: var(--tl) !important; }
+/* --- ô nhập / ô chọn --- */
+html:not(.dark) :where(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden]), select, textarea) {
+    background-color: #fbfaf8 !important; background-image: none !important;
+    border: 1px solid var(--ns-border2) !important; color: var(--ns-ink) !important;
+    box-shadow: inset 0 1px 1px rgba(28, 25, 20, 0.04) !important;
+}
+html:not(.dark) :where(input, select, textarea):focus { border-color: var(--tl) !important; box-shadow: 0 0 0 3px rgba(15, 76, 82, 0.16) !important; outline: none !important; }
+html:not(.dark) select:not([multiple]):not(.appearance-none) {
+    background-color: #fbfaf8 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2357534e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-size: 12px 12px !important; background-repeat: no-repeat !important; background-position: right 12px center !important;
+}
+/* --- nút --- */
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"]):not(.no-glass) {
+    background-color: var(--ns-surface) !important; border: 1px solid var(--ns-border2) !important; box-shadow: var(--ns-e1) !important;
+}
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"], button[class*=" bg-indigo-50"], button[class*=" bg-purple-50"], button[class*=" bg-rose-50"], button[class*=" bg-emerald-50"], button[class*=" bg-sky-50"], button[class*=" bg-amber-50"]):not(.no-glass)::after { display: none !important; }
+html:not(.dark) :is(button.bg-white, button.bg-slate-50, button.bg-slate-100):hover { background-color: var(--ns-hover) !important; }
+html:not(.dark) .btn-grad, html:not(.dark) .btn-grad:hover { background-image: none !important; background-color: var(--tl) !important; box-shadow: 0 1px 2px rgba(15, 76, 82, 0.3), 0 6px 14px -6px rgba(15, 76, 82, 0.55) !important; filter: none !important; }
+html:not(.dark) .btn-grad:hover { background-color: var(--tl-h) !important; }
+html:not(.dark) .btn-grad:active { background-color: var(--tl-a) !important; }
+/* tím / chàm -> xanh cổ vịt */
+html:not(.dark) :is(.bg-purple-500, .bg-purple-600, .bg-purple-700, .bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-violet-600) { background-color: var(--tl) !important; }
+html:not(.dark) :is(.hover\:bg-purple-700, .hover\:bg-indigo-700, .hover\:bg-purple-600, .hover\:bg-indigo-600):hover { background-color: var(--tl-h) !important; }
+html:not(.dark) [class*="bg-gradient-to-"]:is([class*="from-purple-"], [class*="from-indigo-"], [class*="from-violet-"], [class*="from-fuchsia-"]) { background-image: none !important; background-color: var(--tl) !important; }
+html:not(.dark) :is(.text-purple-500, .text-purple-600, .text-purple-700, .text-purple-800, .text-indigo-500, .text-indigo-600, .text-indigo-700, .text-violet-500, .text-violet-600) { color: var(--tl-text) !important; }
+html:not(.dark) :is(.text-indigo-900, .text-purple-900) { color: var(--tl-a) !important; }
+html:not(.dark) :is(.hover\:text-indigo-600, .hover\:text-purple-700, .hover\:text-indigo-800):hover { color: var(--tl-h) !important; }
+html:not(.dark) :is(.bg-purple-50, .bg-indigo-50, .bg-violet-50, .bg-fuchsia-50, [class*="bg-indigo-50/"], [class*="bg-purple-50/"]) { background-color: var(--tl-soft) !important; }
+html:not(.dark) :is(.bg-purple-100, .bg-indigo-100, .bg-violet-100, .bg-fuchsia-100) { background-color: var(--tl-soft2) !important; }
+html:not(.dark) :is(.hover\:bg-indigo-100, .hover\:bg-purple-100, .hover\:bg-indigo-50, .hover\:bg-purple-50):hover { background-color: var(--tl-soft2) !important; }
+html:not(.dark) :is(.border-purple-100, .border-purple-200, .border-purple-300, .border-indigo-100, .border-indigo-200, .border-indigo-300, .border-indigo-600) { border-color: var(--tl-line) !important; }
+html:not(.dark) :is(.text-purple-100, .text-purple-200, .text-indigo-100) { color: rgba(255, 255, 255, 0.82) !important; }
+/* thẻ tổng hợp màu (tím) -> khối xanh cổ vịt đậm */
+html:not(.dark) main [class*="bg-gradient-to-"][class*="from-purple-600"], html:not(.dark) main [class*="bg-gradient-to-"][class*="via-violet-600"] {
+    background-color: var(--tl) !important; background-image: linear-gradient(135deg, #0f4c52 0%, #155a61 100%) !important;
+}
+/* --- popup --- */
+html:not(.dark) body .fixed.inset-0.z-50, html:not(.dark) body .fixed.inset-0.z-\[60\], html:not(.dark) body .fixed.inset-0.z-\[70\] { background-color: rgba(28, 25, 20, 0.38) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white {
+    background-color: var(--ns-surface) !important; background-image: none !important;
+    border: 1px solid var(--ns-border) !important; box-shadow: var(--ns-e3) !important;
+}
+html:not(.dark) body .fixed.inset-0 > div.bg-white > :is([class*="bg-gradient-to-"], .mh-grad):first-child { border-bottom-color: var(--ns-border) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white > .mh-grad:first-child > div:first-child > div:first-child { background: var(--tl-soft2) !important; color: var(--tl) !important; box-shadow: none !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white > .mh-grad:first-child > div:first-child > div:first-child i { color: var(--tl) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white :is(.bg-slate-50, [class*="bg-slate-50/"], [class*="bg-slate-100/"]):not(button):not(input):not(select):not(textarea):not(.absolute) { background-color: var(--ns-surface2) !important; background-image: none !important; border-color: var(--ns-border) !important; box-shadow: none !important; }
+/* --- menu thả, tab con, nút ‹ ›, ô 2 lựa chọn --- */
+html:not(.dark) .gsel-menu { background: var(--ns-surface) !important; border: 1px solid var(--ns-border) !important; box-shadow: var(--ns-e3) !important; }
+html:not(.dark) .gsel-opt:hover, html:not(.dark) .gsel-opt.kb { background: var(--ns-surface2) !important; }
+html:not(.dark) .gsel-opt.sel { background: var(--tl-soft) !important; color: var(--tl-a) !important; box-shadow: none !important; }
+html:not(.dark) .gsel-opt.sel::after { color: var(--tl) !important; }
+html:not(.dark) .mg-subtabs { background: var(--ns-hover) !important; border: 1px solid var(--ns-border) !important; }
+html:not(.dark) .mg-sub { color: #57534e !important; }
+html:not(.dark) .mg-sub.on { background: var(--ns-surface) !important; color: var(--ns-ink) !important; box-shadow: var(--ns-e1) !important; }
+html:not(.dark) .period-step { background: var(--ns-surface) !important; border: 1px solid var(--ns-border2) !important; box-shadow: var(--ns-e1) !important; color: #3b3935 !important; }
+html:not(.dark) .period-step:hover:not(:disabled) { background: var(--ns-hover) !important; }
+html:not(.dark) .seg { background: var(--ns-hover) !important; box-shadow: inset 0 0 0 1px var(--ns-border) !important; }
+html:not(.dark) .seg-thumb { background: var(--ns-surface) !important; border-color: var(--ns-border2) !important; box-shadow: var(--ns-e1) !important; }
+html:not(.dark) .theme-menu .tm-auto { color: var(--tl) !important; }
+html:not(.dark) .custom-scrollbar::-webkit-scrollbar-thumb { background: #cfcac1; }
+html:not(.dark) .custom-scrollbar::-webkit-scrollbar-track { background: var(--ns-surface2); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
