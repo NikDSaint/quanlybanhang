@@ -1224,6 +1224,10 @@ html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], butto
     #tech-list.wr-grid .wr-go { width: 28px; height: 28px; font-size: 11px; }
 }
 html.dark .wr-tile { border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 26px -14px var(--wr-glow), 0 2px 8px rgba(0, 0, 0, 0.4); }
+
+/* Thanh "Điện thoại" / "Linh kiện": cùng lớp trắng đục với hàng tiêu đề bảng bên dưới */
+html body main .stock-cap { background: rgba(255, 255, 255, 0.3); border-top-left-radius: inherit; border-top-right-radius: inherit; }
+html.dark body main .stock-cap { background: rgba(255, 255, 255, 0.04); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -1269,7 +1273,7 @@ html.dark .wr-tile { border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 
             <!-- 1. Logo & Thương hiệu -->
             <div class="flex items-center space-x-2.5 pb-2.5 border-b border-slate-100 shrink-0">
                 <!-- Logo A.I Store (bản sáng / bản tối) + nhãn phiên bản -->
-                <div class="brand-logo relative flex-1 min-w-0 flex items-center">
+                <div class="brand-logo relative flex-1 min-w-0 flex items-center pl-6">
                     <img src="/icons/logo-wide.png?v=4" alt="A.I Store - Bán hàng" class="logo-light h-[72px] w-auto object-contain">
                     <img src="/icons/logo-wide-dark.png?v=4" alt="A.I Store - Bán hàng" class="logo-dark h-[72px] w-auto object-contain">
                 </div>
