@@ -1149,6 +1149,14 @@ html.dark .theme-menu .tm-dark { color: #a5b4fc; }
 /* đổi chế độ: chuyển màu êm (chỉ lúc bấm đổi, không ảnh hưởng hiệu năng bình thường) */
 html.theme-anim, html.theme-anim body, html.theme-anim body * { transition: background-color .35s ease, border-color .35s ease, color .25s ease !important; }
 
+
+/* Logo thương hiệu: bản sáng / bản tối (nét đen đổi thành trắng), nhãn 6.0 nhỏ ở góc trên */
+.brand-logo .logo-dark { display: none; }
+html.dark .brand-logo .logo-light { display: none; }
+html.dark .brand-logo .logo-dark { display: block; }
+.brand-logo img { filter: drop-shadow(0 3px 6px rgba(120, 80, 20, 0.22)); }
+html.dark .brand-logo img { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55)); }
+.brand-logo .brand-ver { align-self: flex-start; margin-left: 2px; margin-top: 2px; line-height: 1.1; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -1193,15 +1201,11 @@ html.theme-anim, html.theme-anim body, html.theme-anim body * { transition: back
 
             <!-- 1. Logo & Thương hiệu -->
             <div class="flex items-center space-x-2.5 pb-2.5 border-b border-slate-100 shrink-0">
-                <div class="w-9 h-9 flex items-center justify-center overflow-hidden shrink-0 bg-transparent">
-                    <img src="https://github.com/NikDSaint/aistore/blob/main/Untitled-1.png?raw=true" alt="A.I Store Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/88x88/transparent/9333ea?text=AI';">
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex items-center space-x-1">
-                        <h1 class="font-black text-base tracking-tight text-slate-900 truncate">A.I <span class="text-rose-500">Store</span></h1>
-                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
-                    </div>
-                    <p class="text-[10px] text-slate-400 font-medium truncate">Quản lý bán hàng</p>
+                <!-- Logo A.I Store (bản sáng / bản tối) + nhãn phiên bản -->
+                <div class="brand-logo relative flex-1 min-w-0 flex items-center">
+                    <img src="/icons/logo-round.png" alt="A.I Store" class="logo-light h-[68px] w-[68px] object-contain">
+                    <img src="/icons/logo-round-dark.png" alt="A.I Store" class="logo-dark h-[68px] w-[68px] object-contain">
+                    <span class="brand-ver text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
                 </div>
                 <!-- Nút chế độ sáng / tối -->
                 <button type="button" onclick="openThemeMenu(this)" class="theme-btn w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition" title="Giao diện">
@@ -1318,10 +1322,10 @@ html.theme-anim, html.theme-anim body, html.theme-anim body * { transition: back
 
     <!-- THANH TRÊN (điện thoại) -->
     <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-3 py-2 flex items-center gap-2.5">
-        <img src="https://github.com/NikDSaint/aistore/blob/main/Untitled-1.png?raw=true" alt="" class="w-8 h-8 object-contain shrink-0" onerror="this.style.display='none'">
-        <div class="flex items-center gap-1.5 flex-1 min-w-0">
-            <span class="font-black text-[15px] tracking-tight text-slate-900">A.I <span class="text-rose-500">Store</span></span>
-            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
+        <div class="brand-logo relative flex items-center flex-1 min-w-0">
+            <img src="/icons/logo-round.png" alt="A.I Store" class="logo-light h-[46px] w-[46px] object-contain">
+            <img src="/icons/logo-round-dark.png" alt="A.I Store" class="logo-dark h-[46px] w-[46px] object-contain">
+            <span class="brand-ver text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
         <button type="button" onclick="openThemeMenu(this)" class="theme-btn relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
