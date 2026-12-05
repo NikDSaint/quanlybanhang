@@ -1154,8 +1154,8 @@ html.theme-anim, html.theme-anim body, html.theme-anim body * { transition: back
 .brand-logo .logo-dark { display: none; }
 html.dark .brand-logo .logo-light { display: none; }
 html.dark .brand-logo .logo-dark { display: block; }
-.brand-logo img { filter: drop-shadow(0 3px 6px rgba(120, 80, 20, 0.22)); }
-html.dark .brand-logo img { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55)); }
+.brand-logo img { filter: drop-shadow(0 1px 1px rgba(120, 80, 20, 0.12)); }
+html.dark .brand-logo img { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
 .brand-logo .brand-ver { align-self: flex-start; margin-left: 2px; margin-top: 2px; line-height: 1.1; }
 </style>
 <script>
@@ -1203,8 +1203,8 @@ html.dark .brand-logo img { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55)); 
             <div class="flex items-center space-x-2.5 pb-2.5 border-b border-slate-100 shrink-0">
                 <!-- Logo A.I Store (bản sáng / bản tối) + nhãn phiên bản -->
                 <div class="brand-logo relative flex-1 min-w-0 flex items-center">
-                    <img src="/icons/logo-round.png" alt="A.I Store" class="logo-light h-[68px] w-[68px] object-contain">
-                    <img src="/icons/logo-round-dark.png" alt="A.I Store" class="logo-dark h-[68px] w-[68px] object-contain">
+                    <img src="/icons/logo-wide.png?v=4" alt="A.I Store - Bán hàng" class="logo-light h-[64px] w-auto object-contain">
+                    <img src="/icons/logo-wide-dark.png?v=4" alt="A.I Store - Bán hàng" class="logo-dark h-[64px] w-auto object-contain">
                     <span class="brand-ver text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
                 </div>
                 <!-- Nút chế độ sáng / tối -->
@@ -1323,8 +1323,8 @@ html.dark .brand-logo img { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55)); 
     <!-- THANH TRÊN (điện thoại) -->
     <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-3 py-2 flex items-center gap-2.5">
         <div class="brand-logo relative flex items-center flex-1 min-w-0">
-            <img src="/icons/logo-round.png" alt="A.I Store" class="logo-light h-[46px] w-[46px] object-contain">
-            <img src="/icons/logo-round-dark.png" alt="A.I Store" class="logo-dark h-[46px] w-[46px] object-contain">
+            <img src="/icons/logo-wide.png?v=4" alt="A.I Store - Bán hàng" class="logo-light h-[44px] w-auto object-contain">
+            <img src="/icons/logo-wide-dark.png?v=4" alt="A.I Store - Bán hàng" class="logo-dark h-[44px] w-auto object-contain">
             <span class="brand-ver text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-indigo-500 text-white">6.0</span>
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
