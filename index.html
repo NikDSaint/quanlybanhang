@@ -1157,6 +1157,73 @@ html.dark .brand-logo .logo-dark { display: block; }
 .brand-logo img { filter: drop-shadow(0 1px 1px rgba(120, 80, 20, 0.12)); }
 html.dark .brand-logo img { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
 .brand-logo .brand-ver { align-self: flex-start; margin-left: 2px; margin-top: 2px; line-height: 1.1; }
+
+/* ===== Chế độ sáng: bỏ lớp loang trắng (trắng -> vàng), thẻ / ô / nút dùng một tông kem ấm đều ===== */
+html:not(.dark) body main .bg-white:not(.absolute):not(.fixed),
+html:not(.dark) body main .section-head {
+    background-color: rgba(255, 246, 222, 0.62) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+    background-size: 180px 180px !important;
+    border-color: rgba(255, 250, 238, 0.85) !important;
+}
+html:not(.dark) body main .bg-white .bg-white:not(.absolute):not(.fixed), html:not(.dark) body main .bg-white .section-head { background-color: transparent !important; background-image: none !important; }
+html:not(.dark) body aside { background-color: rgba(255, 246, 222, 0.6) !important; background-image: none !important; }
+html:not(.dark) body aside .bg-slate-50 { background-color: rgba(253, 239, 204, 0.55) !important; background-image: none !important; border-color: rgba(255, 250, 238, 0.85) !important; }
+html:not(.dark) body.wx-frost .sw-card { background: rgba(255, 244, 216, 0.5) !important; }
+html:not(.dark) :where(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden]), select, textarea) {
+    background-image: linear-gradient(180deg, rgba(255, 249, 232, 0.92) 0%, rgba(253, 242, 214, 0.85) 100%) !important;
+    border-color: rgba(255, 250, 238, 0.9) !important;
+}
+html:not(.dark) select:not([multiple]):not(.appearance-none) {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgba(255, 249, 232, 0.92) 0%, rgba(253, 242, 214, 0.85) 100%) !important;
+}
+html:not(.dark) :is(button.bg-white, button.bg-slate-50, button.bg-slate-100):not(.no-glass) { background-color: rgba(255, 246, 222, 0.85) !important; }
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"]):not(.no-glass)::after {
+    background: linear-gradient(180deg, rgba(255, 252, 240, 0.55) 0%, rgba(255, 252, 240, 0) 60%) !important;
+}
+
+/* ===== Khu Kỹ Thuật · Check bảo hành: ô kính nhuộm màu hãng ===== */
+.mg-sub-wr .wr-short { display: none; }
+@media (max-width: 639px) { .mg-sub-wr .wr-long { display: none; } .mg-sub-wr .wr-short { display: inline; } #tech-brand-tabs .mg-sub-wr i { display: none; } }
+.wr-tile {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 78px; padding: 14px 16px; border-radius: 20px; color: #fff; text-decoration: none;
+    background: linear-gradient(140deg, var(--wr-a) 0%, var(--wr-b) 100%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.08), 0 10px 24px -12px var(--wr-glow), 0 2px 6px rgba(15, 23, 42, 0.08);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.wr-tile::before {  /* ánh sáng kính ở nửa trên */
+    content: ''; position: absolute; inset: 0 0 45% 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
+    border-radius: inherit;
+}
+.wr-tile::after {   /* hạt nhám mịn */
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wr-tile:hover { transform: translateY(-2px); filter: saturate(1.08); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.6), 0 16px 30px -12px var(--wr-glow), 0 2px 6px rgba(15, 23, 42, 0.08); }
+.wr-tile:active { transform: scale(.97); }
+.wr-name { display: block; font-weight: 800; font-size: 15px; line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+.wr-sub { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 600; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wr-go { flex-shrink: 0; width: 34px; height: 34px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px;
+    background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.wr-tile.wr-dark { color: #1f1a0a; }
+.wr-tile.wr-dark .wr-name { text-shadow: none; }
+.wr-tile.wr-dark .wr-go { background: rgba(255, 255, 255, 0.35); }
+@media (max-width: 639px) {
+    #tech-brand-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 20px; gap: 4px; }
+    #tech-list.wr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #tech-list.wr-grid .wr-tile { min-height: 64px; padding: 11px 10px 11px 13px; border-radius: 18px; gap: 6px; }
+    #tech-list.wr-grid .wr-name { font-size: 13.5px; }
+    #tech-list.wr-grid .wr-sub { font-size: 10.5px; }
+    #tech-list.wr-grid .wr-go { width: 28px; height: 28px; font-size: 11px; }
+}
+html.dark .wr-tile { border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 26px -14px var(--wr-glow), 0 2px 8px rgba(0, 0, 0, 0.4); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -1202,7 +1269,7 @@ html.dark .brand-logo img { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
             <!-- 1. Logo & Thương hiệu -->
             <div class="flex items-center space-x-2.5 pb-2.5 border-b border-slate-100 shrink-0">
                 <!-- Logo A.I Store (bản sáng / bản tối) + nhãn phiên bản -->
-                <div class="brand-logo relative flex-1 min-w-0 flex items-center justify-center">
+                <div class="brand-logo relative flex-1 min-w-0 flex items-center">
                     <img src="/icons/logo-wide.png?v=4" alt="A.I Store - Bán hàng" class="logo-light h-[72px] w-auto object-contain">
                     <img src="/icons/logo-wide-dark.png?v=4" alt="A.I Store - Bán hàng" class="logo-dark h-[72px] w-auto object-contain">
                 </div>
@@ -7672,7 +7739,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         let techTools = [];
         try { techTools = JSON.parse(localStorage.getItem(LOCAL_TECH_KEY) || '[]'); if (!Array.isArray(techTools)) techTools = []; } catch (e) { techTools = []; }
         let techBrand = localStorage.getItem('aistore_tech_brand') || 'Xiaomi';
-        if (!TECH_BRANDS.includes(techBrand)) techBrand = 'Xiaomi';
+        if (!TECH_BRANDS.includes(techBrand) && techBrand !== 'warranty') techBrand = 'Xiaomi';
+        // Trang tra cứu bảo hành chính thức (mở tab mới). tone: màu ô kính; dark: chữ tối cho nền vàng
+        const WARRANTY_LINKS = [
+            { name: 'Thế Giới Di Động', sub: 'thegioididong.com', url: 'https://www.thegioididong.com/bao-hanh', tone: '#f5c400', dark: true },
+            { name: 'FPT Shop', sub: 'fptshop.com.vn', url: 'https://fptshop.com.vn/bao-hanh', tone: '#cf1f24' },
+            { name: 'Samsung', sub: 'samsung.com', url: 'https://www.samsung.com/vn/support/mobiledevices/warranty-check', tone: '#1f3aa8' },
+            { name: 'Apple', sub: 'checkcoverage.apple.com', url: 'https://checkcoverage.apple.com/', tone: '#6b6b73' },
+            { name: 'Realme', sub: 'realme.com', url: 'https://www.realme.com/vn/support/phonecheck', tone: '#f2b705', dark: true },
+            { name: 'Oppo', sub: 'support.oppo.com', url: 'https://support.oppo.com/vn/warranty-check/', tone: '#0f8a4a' },
+            { name: 'OnePlus', sub: 'support.oppo.com', url: 'https://support.oppo.com/vn/warranty-check/', tone: '#eb0029' },
+            { name: 'Vivo', sub: 'vivo.com', url: 'https://www.vivo.com/vn/support/IMEI', tone: '#415fff' },
+            { name: 'iQOO', sub: 'iqoo.com', url: 'https://www.iqoo.com/support', tone: '#e8a400', dark: true },
+            { name: 'Huawei', sub: 'consumer.huawei.com', url: 'https://consumer.huawei.com/vn/support/warranty-query/', tone: '#c8102e' },
+            { name: 'Honor', sub: 'honor.com', url: 'https://www.honor.com/vn/support/warranty-query/', tone: '#1a5fc0' },
+            { name: 'Xiaomi QT', sub: 'Quốc tế · mi.com', url: 'https://www.mi.com/global/verify#/en/tab/imei', tone: '#ff6900' },
+            { name: 'Xiaomi NĐ', sub: 'Nội địa · mi.com', url: 'https://www.mi.com/verify/', tone: '#ff6900' },
+            { name: 'Nubia', sub: 'shop-wx.nubia.com', url: 'https://shop-wx.nubia.com', tone: '#e60012' }
+        ];
+        const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}, ${a})`; };
+        function renderWarrantyGrid(list, kw) {
+            const items = WARRANTY_LINKS.filter(w => !kw || (w.name + ' ' + w.sub).toLowerCase().includes(kw));
+            if (!items.length) { list.innerHTML = '<div class="col-span-full p-8 bg-white rounded-2xl border border-slate-200/80 text-center text-slate-400 text-xs font-semibold">Không tìm thấy hãng nào.</div>'; return; }
+            list.innerHTML = `<p class="col-span-full -mb-1 text-[11px] text-slate-500 font-semibold"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>Bấm vào hãng để mở trang tra cứu bảo hành chính thức, rồi nhập IMEI (bấm *#06# để xem IMEI).</p>` +
+            items.map(w => `<a href="${w.url}" target="_blank" rel="noopener" class="wr-tile${w.dark ? ' wr-dark' : ''}" style="--wr:${w.tone};--wr-a:${hexA(w.tone, .82)};--wr-b:${hexA(w.tone, .62)};--wr-glow:${hexA(w.tone, .45)}">
+                    <span class="min-w-0">
+                        <span class="wr-name">${escapeHtml(w.name)}</span>
+                        <span class="wr-sub">${escapeHtml(w.sub)}</span>
+                    </span>
+                    <span class="wr-go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>`).join('');
+        }
         let unsubscribeTech = null;
         const canEditTech = () => { const perm = getPermissions(); return perm.isOwner || perm.isManager; };
 
@@ -7707,11 +7804,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!tabs || !list) return;
             const kw = (document.getElementById('tech-search')?.value || '').trim().toLowerCase();
             const editable = canEditTech();
-            document.getElementById('btn-add-tech')?.classList.toggle('hidden', !editable);
+            const isWr = techBrand === 'warranty';
+            document.getElementById('btn-add-tech')?.classList.toggle('hidden', !editable || isWr);
+            const sInp = document.getElementById('tech-search'); if (sInp) sInp.placeholder = isWr ? 'Tìm hãng...' : 'Tìm app...';
             tabs.innerHTML = TECH_BRANDS.map(b => {
                 const n = techTools.filter(t => t.brand === b).length;
                 return `<button type="button" onclick="switchTechBrand('${b}')" class="mg-sub ${b === techBrand && !kw ? 'on' : ''}"><span class="w-2 h-2 rounded-full" style="background:${TECH_BRAND_COLOR[b]}"></span><span>${b}</span>${n ? `<span class="t-count text-[10px] font-black text-slate-400">${n}</span>` : ''}</button>`;
-            }).join('');
+            }).join('') + `<button type="button" onclick="switchTechBrand('warranty')" class="mg-sub mg-sub-wr ${isWr ? 'on' : ''}"><i class="fa-solid fa-shield-halved text-emerald-600"></i><span class="wr-long">Check bảo hành</span><span class="wr-short">Bảo hành</span></button>`;
+            list.classList.toggle('wr-grid', isWr);
+            if (isWr) { renderWarrantyGrid(list, kw); return; }
             // đang tìm: tìm trên mọi hãng
             const items = techTools.filter(t => kw
                 ? [t.name, t.note, t.guide, t.brand, t.link].some(v => (v || '').toLowerCase().includes(kw))
