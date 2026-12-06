@@ -1239,10 +1239,12 @@ html.dark body main .stock-cap { background: rgba(255, 255, 255, 0.04); }
 :root {
     /* bảng màu kiểu Anthropic: kem be + cam đất, chữ gần đen, phụ be / xám xanh */
     /* phong cách SOFT UI (neumorphism): nền xanh xám lạnh, khối trắng nổi 2 bóng, nhấn xanh dương / tím */
-    --tl: #2f7cf6; --tl-h: #2a6fe0; --tl-a: #1f5cc4; --tl-text: #2563eb;
-    --tl-soft: rgba(47, 124, 246, 0.10); --tl-soft2: rgba(47, 124, 246, 0.16); --tl-line: rgba(47, 124, 246, 0.30);
-    --tl-grad: linear-gradient(145deg, #5aa8ff 0%, #2f7cf6 100%);
-    --pu-grad: linear-gradient(145deg, #a35bff 0%, #7a2ff0 100%);
+    /* bảng màu theo logo A.I Store: xanh dương #6DA6FF, xanh nhạt #A1D2F1, vàng #FEBD16, đỏ cam #FF2E00 */
+    --tl: #4a8ef5; --tl-h: #3f80e6; --tl-a: #2f6bd0; --tl-text: #2f6bd0;
+    --tl-soft: rgba(109, 166, 255, 0.14); --tl-soft2: rgba(109, 166, 255, 0.22); --tl-line: rgba(109, 166, 255, 0.40);
+    --tl-grad: linear-gradient(145deg, #8fbcff 0%, #5b97f8 100%);
+    --pu-grad: linear-gradient(145deg, #6da6ff 0%, #4a8ef5 55%, #a1d2f1 130%);
+    --yl-grad: linear-gradient(145deg, #ffd15a 0%, #febd16 100%);
     --ns-bg: #e6ebf3; --ns-surface: #f5f7fb; --ns-surface2: #e9eef5; --ns-hover: #ffffff;
     --ns-border: rgba(255, 255, 255, 0.9); --ns-border2: rgba(140, 156, 186, 0.22); --ns-ink: #1d2433; --ns-muted: #8a94a6;
     --peach: #f59e0b;
@@ -1461,6 +1463,24 @@ html:not(.dark) body main table thead { border-bottom: 1px solid rgba(140, 156, 
 html body .btn-sell { background-color: #f59e0b !important; background-image: linear-gradient(145deg, #fbbf24 0%, #f97316 100%) !important; color: #fff !important; border: none !important;
     box-shadow: 0 10px 20px -10px rgba(249, 115, 22, 0.8) !important; text-shadow: 0 1px 1px rgba(154, 52, 18, 0.25); }
 html body .btn-sell:hover { filter: brightness(1.06); }
+
+/* ===== Tông logo: nút hành động màu VÀNG chữ ĐEN ===== */
+html body .btn-sell, html:not(.dark) .btn-grad, html:not(.dark) .btn-grad:hover {
+    background-color: #febd16 !important; background-image: var(--yl-grad) !important; color: #1a1a1a !important; text-shadow: none !important;
+    box-shadow: 0 10px 20px -10px rgba(254, 189, 22, 0.9), -4px -4px 10px rgba(255, 255, 255, 0.7) !important; border: none !important;
+}
+html body .btn-sell i, html:not(.dark) .btn-grad i, html:not(.dark) .btn-grad span { color: #1a1a1a !important; }
+html:not(.dark) form button[type=submit]:is(.bg-indigo-600, .bg-purple-600, .bg-emerald-600, .bg-indigo-700) {
+    background-color: #febd16 !important; background-image: var(--yl-grad) !important; color: #1a1a1a !important;
+    box-shadow: 0 10px 20px -10px rgba(254, 189, 22, 0.9) !important;
+}
+html:not(.dark) form button[type=submit]:is(.bg-indigo-600, .bg-purple-600, .bg-emerald-600, .bg-indigo-700) i { color: #1a1a1a !important; }
+/* khối thu nhập: xanh logo, tổng thu nhập vàng */
+html:not(.dark) main .col-span-full[class*="from-purple-700"] [class*="text-amber-"], html:not(.dark) main .col-span-full[class*="from-purple-700"] [class*="text-yellow-"] { color: #ffe08a !important; }
+html:not(.dark) main .col-span-full[class*="from-purple-700"] { box-shadow: 0 16px 30px -14px rgba(74, 142, 245, 0.7), -6px -6px 16px rgba(255, 255, 255, 0.8) !important; }
+html:not(.dark) body .sw-card .sw-lunar { color: #2f6bd0 !important; }
+html:not(.dark) .mg-sub.on { box-shadow: 0 8px 16px -8px rgba(74, 142, 245, 0.8) !important; }
+html:not(.dark) body .page-icon { box-shadow: 0 12px 22px -10px rgba(74, 142, 245, 0.7), -4px -4px 10px rgba(255, 255, 255, 0.8) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
