@@ -1743,6 +1743,25 @@ html:not(.dark) body main .col-span-full.col-span-full[class*="from-purple-700"]
     background: rgba(255, 255, 255, 0.5) !important; border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
     box-shadow: inset 0 0 8px 1px rgba(255,255,255,0.85), 0 6px 14px -10px rgba(40,110,160,0.35) !important;
 }
+
+/* Kính lỏng tông VÀNG: lòng vàng kem -> vàng mật ong nhạt, giữ viền trắng dày mờ */
+:root {
+    --mint-fill: linear-gradient(135deg, rgba(255, 249, 222, 0.94) 0%, rgba(255, 240, 196, 0.92) 50%, rgba(255, 231, 170, 0.92) 100%);
+    --mint-spec:
+        radial-gradient(18% 34% at 3% 6%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(10% 22% at 97% 12%, rgba(255, 190, 150, 0.40) 0%, rgba(255, 190, 150, 0) 70%),
+        radial-gradient(14% 30% at 96% 94%, rgba(254, 189, 22, 0.35) 0%, rgba(254, 189, 22, 0) 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0) 55%);
+    --mint-rim:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+        inset 0 0 10px 2px rgba(255, 255, 255, 0.85),
+        inset 0 3px 2px -1px rgba(255, 255, 255, 1),
+        inset 0 -3px 8px rgba(190, 140, 40, 0.14),
+        0 0 0 1px rgba(255, 255, 255, 0.6),
+        0 0 14px rgba(255, 255, 255, 0.75),
+        0 24px 46px -22px rgba(160, 110, 20, 0.40);
+}
+html:not(.dark) body .fixed.inset-0 > div.bg-white { background: var(--mint-spec), linear-gradient(135deg, #fffaf0 0%, #fff4d6 50%, #ffedc2 100%) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
