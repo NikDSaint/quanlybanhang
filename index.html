@@ -6,7 +6,7 @@
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#e4f1ec">
+    <meta name="theme-color" content="#e6ebf3">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
 (function () {
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme-mode', m);
         root.style.colorScheme = dark ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#e4f1ec');
+        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#e6ebf3');
         var icon = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' }[m] || 'fa-circle-half-stroke';
         document.querySelectorAll('.theme-btn i').forEach(function (i) { i.className = 'fa-solid ' + icon; });
         document.querySelectorAll('.theme-btn').forEach(function (b) {
@@ -1238,15 +1238,19 @@ html.dark body main .stock-cap { background: rgba(255, 255, 255, 0.04); }
    ===================================================================== */
 :root {
     /* bảng màu kiểu Anthropic: kem be + cam đất, chữ gần đen, phụ be / xám xanh */
-    /* phong cách "bạc hà – đào": nền chuyển xanh bạc hà -> cam đào, kính trắng mờ, nhấn xanh ngọc */
-    --tl: #2f9e83; --tl-h: #278c74; --tl-a: #1f7462; --tl-text: #23866f;
-    --tl-soft: rgba(47, 158, 131, 0.10); --tl-soft2: rgba(47, 158, 131, 0.17); --tl-line: rgba(47, 158, 131, 0.32);
-    --ns-bg: #e4f1ec; --ns-surface: rgba(255, 255, 255, 0.62); --ns-surface2: rgba(255, 255, 255, 0.38); --ns-hover: rgba(255, 255, 255, 0.72);
-    --ns-border: rgba(255, 255, 255, 0.80); --ns-border2: rgba(31, 61, 52, 0.12); --ns-ink: #1f2d29; --ns-muted: #6b7b75;
-    --peach: #f2896b;
-    --ns-e1: 0 1px 2px rgba(31, 61, 52, 0.05), 0 4px 12px -4px rgba(31, 61, 52, 0.08);
-    --ns-e2: 0 1px 2px rgba(31, 61, 52, 0.05), 0 10px 26px -12px rgba(31, 61, 52, 0.16);
-    --ns-e3: 0 2px 6px rgba(31, 61, 52, 0.06), 0 22px 48px -16px rgba(31, 61, 52, 0.28);
+    /* phong cách SOFT UI (neumorphism): nền xanh xám lạnh, khối trắng nổi 2 bóng, nhấn xanh dương / tím */
+    --tl: #2f7cf6; --tl-h: #2a6fe0; --tl-a: #1f5cc4; --tl-text: #2563eb;
+    --tl-soft: rgba(47, 124, 246, 0.10); --tl-soft2: rgba(47, 124, 246, 0.16); --tl-line: rgba(47, 124, 246, 0.30);
+    --tl-grad: linear-gradient(145deg, #5aa8ff 0%, #2f7cf6 100%);
+    --pu-grad: linear-gradient(145deg, #a35bff 0%, #7a2ff0 100%);
+    --ns-bg: #e6ebf3; --ns-surface: #f5f7fb; --ns-surface2: #e9eef5; --ns-hover: #ffffff;
+    --ns-border: rgba(255, 255, 255, 0.9); --ns-border2: rgba(140, 156, 186, 0.22); --ns-ink: #1d2433; --ns-muted: #8a94a6;
+    --peach: #f59e0b;
+    --nm-dark: rgba(133, 150, 182, 0.38); --nm-light: rgba(255, 255, 255, 0.95);
+    --ns-e1: -3px -3px 8px var(--nm-light), 4px 5px 12px var(--nm-dark);
+    --ns-e2: -8px -8px 20px var(--nm-light), 10px 12px 28px var(--nm-dark);
+    --ns-e3: -10px -10px 28px rgba(255, 255, 255, 0.7), 16px 20px 44px rgba(110, 128, 162, 0.45);
+    --nm-in: inset 3px 3px 7px rgba(133, 150, 182, 0.34), inset -3px -3px 7px rgba(255, 255, 255, 0.95);
     --ns-e1: 0 1px 2px rgba(28, 25, 20, 0.06), 0 2px 6px -2px rgba(28, 25, 20, 0.06);
     --ns-e2: 0 1px 2px rgba(28, 25, 20, 0.06), 0 6px 16px -6px rgba(28, 25, 20, 0.12);
     --ns-e3: 0 2px 4px rgba(28, 25, 20, 0.06), 0 18px 40px -14px rgba(28, 25, 20, 0.28);
@@ -1254,21 +1258,14 @@ html.dark body main .stock-cap { background: rgba(255, 255, 255, 0.04); }
 /* --- nền trang --- */
 html:not(.dark) body.app-bg, html:not(.dark) body { background: var(--ns-bg) !important; color: var(--ns-ink); }
 html:not(.dark) body.app-bg::before {
-    background:
-        radial-gradient(55% 45% at 0% 0%, rgba(170, 222, 204, 0.85) 0%, transparent 70%),
-        radial-gradient(55% 50% at 100% 100%, rgba(251, 196, 168, 0.85) 0%, transparent 70%),
-        radial-gradient(45% 40% at 100% 0%, rgba(248, 233, 214, 0.9) 0%, transparent 70%),
-        linear-gradient(135deg, #e2f1ea 0%, #f1efe5 50%, #fbe3d3 100%) !important;
+    background: linear-gradient(160deg, #edf1f7 0%, #e3e9f2 45%, #d3dcea 100%) !important;
 }
 @media (max-width: 767px) {
     html:not(.dark) body.app-bg::before {
-        background:
-            linear-gradient(180deg, #e4f1ec 0px, #e4f1ec 100px, rgba(228, 241, 236, 0) 260px),
-            radial-gradient(70% 40% at 100% 100%, rgba(251, 196, 168, 0.85) 0%, transparent 70%),
-            linear-gradient(160deg, #e4f1ec 0%, #f1efe5 50%, #fbe3d3 100%) !important;
+        background: linear-gradient(180deg, #e6ebf3 0px, #e6ebf3 120px, #dfe5ef 60%, #d3dcea 100%) !important;
     }
     html:not(.dark) body header { background-color: var(--ns-bg) !important; }
-    html:not(.dark) body header::after { background: linear-gradient(180deg, var(--ns-bg) 0%, rgba(228, 241, 236, 0) 100%) !important; }
+    html:not(.dark) body header::after { background: linear-gradient(180deg, var(--ns-bg) 0%, rgba(230, 235, 243, 0) 100%) !important; }
 }
 /* --- thẻ / khung trong trang --- */
 html:not(.dark) body main .bg-white:not(.absolute):not(.fixed),
@@ -1348,7 +1345,7 @@ html:not(.dark) :is(.border-purple-100, .border-purple-200, .border-purple-300, 
 html:not(.dark) :is(.text-purple-100, .text-purple-200, .text-indigo-100) { color: rgba(255, 255, 255, 0.82) !important; }
 /* thẻ tổng hợp màu (tím) -> khối xanh cổ vịt đậm */
 html:not(.dark) main [class*="bg-gradient-to-"][class*="from-purple-600"], html:not(.dark) main [class*="bg-gradient-to-"][class*="via-violet-600"], html:not(.dark) main .col-span-full[class*="bg-gradient-to-"][class*="from-purple-700"] {
-    background-color: #2f9e83 !important; background-image: linear-gradient(135deg, #258a72 0%, #3fb595 60%, #6cc9ad 100%) !important;
+    background-color: #7a2ff0 !important; background-image: var(--pu-grad) !important; box-shadow: 0 16px 30px -14px rgba(122, 47, 240, 0.7), -6px -6px 16px rgba(255, 255, 255, 0.8) !important;
 }
 /* --- popup --- */
 html:not(.dark) body .fixed.inset-0.z-50, html:not(.dark) body .fixed.inset-0.z-\[60\], html:not(.dark) body .fixed.inset-0.z-\[70\] { background-color: rgba(28, 25, 20, 0.38) !important; }
@@ -1378,7 +1375,7 @@ html:not(.dark) .custom-scrollbar::-webkit-scrollbar-track { background: var(--n
 
 html:not(.dark) body :is(.text-slate-900, .text-slate-800, .text-gray-900) { color: #1a1a1a !important; }
 html:not(.dark) .sw-card .sw-big, html:not(.dark) .sw-card .sw-mbig { color: #1a1a1a !important; }
-html:not(.dark) body #mobile-nav { background-color: rgba(255, 255, 255, 0.72) !important; -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
+html:not(.dark) body #mobile-nav { background-color: #f5f7fb !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 html:not(.dark) main .col-span-full[class*="from-purple-700"] .text-amber-300, html:not(.dark) main .col-span-full[class*="from-purple-700"] [class*="text-amber-"], html:not(.dark) main .col-span-full[class*="from-purple-700"] [class*="text-yellow-"] { color: #fff3d6 !important; }
 
@@ -1398,6 +1395,72 @@ html:not(.dark) .nav-thumb { background: rgba(47, 158, 131, 0.14) !important; bo
 html:not(.dark) body .pill-tab-inactive:hover { background: rgba(255, 255, 255, 0.5) !important; }
 html:not(.dark) body #side-nav button.pill-tab-active { color: var(--tl-a) !important; }
 html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn.active span { color: var(--tl-a) !important; }
+
+/* =================== SOFT UI (neumorphism) — chế độ sáng =================== */
+/* khối nổi: không viền, 2 bóng (sáng trên-trái, tối dưới-phải), bo lớn */
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute), html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute), html:not(.dark) body main .bg-white.rounded-xl:not(.absolute),
+html:not(.dark) body aside, html:not(.dark) body.wx-frost .sw-card {
+    background-color: var(--ns-surface) !important; background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important; box-shadow: var(--ns-e2) !important;
+}
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute), html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute) { border-radius: 28px !important; }
+html:not(.dark) body.wx-frost .sw-card { border-radius: 28px !important; }
+@media (min-width: 768px) { html:not(.dark) body aside.sticky { border-radius: 32px !important; box-shadow: var(--ns-e2) !important; } }
+html:not(.dark) body main .stock-cap, html:not(.dark) body main table thead { background: transparent !important; }
+html:not(.dark) body main .stock-cap { border-bottom: 1px solid rgba(140, 156, 186, 0.18) !important; }
+html:not(.dark) body main table tbody tr { border-color: rgba(140, 156, 186, 0.16) !important; }
+html:not(.dark) body main table tbody tr:hover { background-color: rgba(47, 124, 246, 0.04) !important; }
+/* ô lõm: ô nhập, ô chọn, tài khoản, hàng chỉ số thời tiết */
+html:not(.dark) :where(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden]), select, textarea) {
+    background-color: var(--ns-surface2) !important; background-image: none !important;
+    border: 1px solid transparent !important; box-shadow: var(--nm-in) !important; color: var(--ns-ink) !important;
+}
+html:not(.dark) select:not([multiple]):not(.appearance-none) { background-color: var(--ns-surface2) !important; }
+html:not(.dark) :where(input, select, textarea):focus { border-color: rgba(47, 124, 246, 0.55) !important; box-shadow: var(--nm-in), 0 0 0 3px rgba(47, 124, 246, 0.15) !important; }
+html:not(.dark) body aside .bg-slate-50 { background-color: var(--ns-surface2) !important; border: none !important; box-shadow: var(--nm-in) !important; }
+html:not(.dark) body .sw-card .border-t, html:not(.dark) body .sw-card [class*="border-slate-200"] { border-color: rgba(140, 156, 186, 0.2) !important; }
+/* nút sáng: nổi nhỏ, trắng */
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"]):not(.no-glass) {
+    background-color: var(--ns-surface) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; box-shadow: var(--ns-e1) !important;
+}
+html:not(.dark) :is(button.bg-white, button.bg-slate-50, button.bg-slate-100):hover { background-color: #ffffff !important; }
+html:not(.dark) :is(button.bg-white, button.bg-slate-50, button.bg-slate-100):active { box-shadow: var(--nm-in) !important; }
+/* nút / ô màu chính: khối xanh dương chuyển màu, quầng sáng cùng màu */
+html:not(.dark) .btn-grad, html:not(.dark) .btn-grad:hover, html:not(.dark) :is(.bg-purple-500, .bg-purple-600, .bg-purple-700, .bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-violet-600),
+html:not(.dark) [class*="bg-gradient-to-"]:is([class*="from-purple-"], [class*="from-indigo-"], [class*="from-violet-"], [class*="from-fuchsia-"]):not(.col-span-full) {
+    background-color: #2f7cf6 !important; background-image: var(--tl-grad) !important;
+}
+html:not(.dark) .btn-grad { box-shadow: 0 12px 22px -10px rgba(47, 124, 246, 0.75), -4px -4px 10px rgba(255, 255, 255, 0.8) !important; border: none !important; }
+html:not(.dark) .btn-grad:hover { filter: brightness(1.05) !important; }
+html:not(.dark) body .page-icon { background: var(--tl-grad) !important; border-radius: 18px !important; box-shadow: 0 12px 22px -10px rgba(47, 124, 246, 0.7), -4px -4px 10px rgba(255, 255, 255, 0.8) !important; }
+html:not(.dark) .bg-emerald-500, html:not(.dark) [class*="from-emerald-500"] { box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.7) !important; }
+/* thanh chức năng: viên nổi trắng, biểu tượng xanh dương */
+html:not(.dark) .nav-thumb { background: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.9) !important; box-shadow: var(--ns-e1) !important; }
+html:not(.dark) body #side-nav button.pill-tab-active { color: var(--ns-ink) !important; }
+html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn.active span { color: var(--ns-ink) !important; }
+html:not(.dark) body #mobile-nav { border: 1px solid rgba(255, 255, 255, 0.8) !important; box-shadow: var(--ns-e3) !important; border-radius: 30px !important; }
+html:not(.dark) body .pill-tab-inactive:hover { background: rgba(255, 255, 255, 0.55) !important; }
+/* tab con, ô 2 lựa chọn, nút ‹ › */
+html:not(.dark) .mg-subtabs, html:not(.dark) .seg { background: var(--ns-surface2) !important; border: none !important; box-shadow: var(--nm-in) !important; }
+html:not(.dark) .mg-sub.on { background: var(--tl-grad) !important; color: #fff !important; box-shadow: 0 8px 16px -8px rgba(47, 124, 246, 0.8) !important; }
+html:not(.dark) .seg-thumb { background: #ffffff !important; box-shadow: var(--ns-e1) !important; border: none !important; }
+html:not(.dark) .period-step { background: var(--ns-surface) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; box-shadow: var(--ns-e1) !important; }
+/* popup + menu thả */
+html:not(.dark) body .fixed.inset-0.z-50, html:not(.dark) body .fixed.inset-0.z-\[60\], html:not(.dark) body .fixed.inset-0.z-\[70\] { background-color: rgba(60, 72, 98, 0.35) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white { background-color: var(--ns-surface) !important; border: 1px solid rgba(255, 255, 255, 0.85) !important; border-radius: 30px !important; box-shadow: 0 30px 60px -20px rgba(60, 72, 98, 0.5) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white :is(.bg-slate-50, [class*="bg-slate-50/"], [class*="bg-slate-100/"]):not(button):not(input):not(select):not(textarea):not(.absolute) { background-color: var(--ns-surface2) !important; box-shadow: var(--nm-in) !important; border: none !important; }
+html:not(.dark) .gsel-menu { background: #f8fafd !important; border: 1px solid rgba(255, 255, 255, 0.9) !important; box-shadow: 0 20px 44px -14px rgba(60, 72, 98, 0.45) !important; border-radius: 20px !important; }
+html:not(.dark) .gsel-opt.sel { background: var(--tl-soft) !important; color: var(--tl-a) !important; }
+/* chữ */
+html:not(.dark) body :is(.text-slate-900, .text-slate-800, .text-gray-900) { color: var(--ns-ink) !important; }
+html:not(.dark) body .sw-card .sw-lunar { color: #7a2ff0 !important; }
+html:not(.dark) body main table thead, html:not(.dark) body main table thead tr, html:not(.dark) body main table thead th { background: transparent !important; background-color: transparent !important; }
+html:not(.dark) body main table thead { border-bottom: 1px solid rgba(140, 156, 186, 0.18); }
+
+/* Nút Bán / Xác nhận xuất bán: vàng cam */
+html body .btn-sell { background-color: #f59e0b !important; background-image: linear-gradient(145deg, #fbbf24 0%, #f97316 100%) !important; color: #fff !important; border: none !important;
+    box-shadow: 0 10px 20px -10px rgba(249, 115, 22, 0.8) !important; text-shadow: 0 1px 1px rgba(154, 52, 18, 0.25); }
+html body .btn-sell:hover { filter: brightness(1.06); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3007,7 +3070,7 @@ html:not(.dark) body #mobile-nav#mobile-nav .mnav-btn.active span { color: var(-
 
                 <div class="pt-3 flex justify-end space-x-2 border-t border-slate-100">
                     <button type="button" onclick="closeSellModal()" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-xl hover:bg-slate-50 font-bold text-xs transition">Hủy</button>
-                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-md transition">Xác Nhận Xuất Bán</button>
+                    <button type="submit" class="btn-sell px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-md transition">Xác Nhận Xuất Bán</button>
                 </div>
             </form>
         </div>
@@ -8267,7 +8330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <div class="flex items-center gap-2 mt-2.5">
                             <button onclick="openDetailModal('${p.id}')" class="flex-1 py-2 rounded-xl bg-${accent}-50 text-${accent}-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-eye"></i> Xem</button>
                             <button onclick="copyProductPost('${p.id}', this)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy bài</button>
-                            <button onclick="openSellModal('${p.id}')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
+                            <button onclick="openSellModal('${p.id}')" class="btn-sell flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                         </div>
                     </div>
                 </div>`;
@@ -8293,7 +8356,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <td class="py-3 px-4 text-right font-black text-rose-600 whitespace-nowrap">${formatVND(p.sellingPrice)}</td>
                     <td class="py-3 px-4 text-right font-bold text-purple-600 whitespace-nowrap">${formatVND(p.commission)}</td>
                     <td class="py-3 px-4 text-center">
-                        <button onclick="openSellModal('${p.id}')" class="px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_6px_14px_-8px_rgba(16,185,129,0.9)] transition flex items-center gap-1.5 mx-auto"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
+                        <button onclick="openSellModal('${p.id}')" class="btn-sell px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_6px_14px_-8px_rgba(16,185,129,0.9)] transition flex items-center gap-1.5 mx-auto"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                     </td>
                 </tr>`;
             // Kho cửa hàng: linh kiện tách ra khung riêng, luôn nằm dưới danh sách điện thoại
