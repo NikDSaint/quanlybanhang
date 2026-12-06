@@ -1635,7 +1635,7 @@ html:not(.dark) body aside, html:not(.dark) body.wx-frost .sw-card,
 html:not(.dark) body .fixed.inset-0 > div.bg-white {
     border: 1.5px solid transparent !important;
     background:
-        linear-gradient(120deg, rgba(250, 246, 255, 0.78) 0%, rgba(240, 238, 255, 0.62) 45%, rgba(232, 248, 252, 0.70) 100%) padding-box,
+        linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 251, 255, 0.86) 45%, rgba(236, 250, 253, 0.84) 100%) padding-box,
         linear-gradient(110deg, rgba(167, 139, 250, 0.95) 0%, rgba(255, 255, 255, 0.95) 38%, rgba(255, 255, 255, 0.9) 62%, rgba(103, 232, 249, 0.95) 100%) border-box !important;
     box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
@@ -1651,6 +1651,10 @@ html:not(.dark) body .fixed.inset-0 > div.bg-white {
 /* khung lồng bên trong: không viền ngũ sắc */
 html:not(.dark) body main .bg-white .bg-white:not(.absolute):not(.fixed) { background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.6) !important; box-shadow: none !important; }
 html:not(.dark) body .fixed.inset-0 > div.bg-white .bg-white:not(button):not(input):not(select):not(textarea) { border: 1px solid rgba(255, 255, 255, 0.7) !important; }
+
+/* lòng khung trắng sáng như cột trái: các hàng / ô bên trong không phủ thêm màu */
+html:not(.dark) body main .bg-white :is(tr, td, .bg-slate-50, [class*="bg-slate-50/"], [class*="bg-white/"]):not(button):not(input):not(select) { background-color: transparent !important; }
+html:not(.dark) body main table tbody tr:hover { background-color: rgba(167, 139, 250, 0.06) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
