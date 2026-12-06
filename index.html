@@ -1655,6 +1655,37 @@ html:not(.dark) body .fixed.inset-0 > div.bg-white .bg-white:not(button):not(inp
 /* lòng khung trắng sáng như cột trái: các hàng / ô bên trong không phủ thêm màu */
 html:not(.dark) body main .bg-white :is(tr, td, .bg-slate-50, [class*="bg-slate-50/"], [class*="bg-white/"]):not(button):not(input):not(select) { background-color: transparent !important; }
 html:not(.dark) body main table tbody tr:hover { background-color: rgba(167, 139, 250, 0.06) !important; }
+
+/* ===== Kính bóng 3D toàn hệ thống: viền trắng sáng + vệt bóng nửa trên + bóng đổ nổi khối (giống khung Thu nhập) ===== */
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+html:not(.dark) body aside, html:not(.dark) body.wx-frost .sw-card {
+    border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(250, 249, 255, 0.82) 50%, rgba(238, 249, 253, 0.80) 100%) !important;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 6px rgba(120, 110, 190, 0.08),
+        inset 1px 0 0 rgba(255, 255, 255, 0.7),
+        0 1px 2px rgba(76, 60, 140, 0.08),
+        0 22px 44px -20px rgba(76, 60, 140, 0.42) !important;
+}
+html:not(.dark) body .fixed.inset-0 > div.bg-white {
+    border: 1.5px solid #fff !important;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(160deg, #fdfcff 0%, #f6f4ff 55%, #eff9fd 100%) !important;
+    box-shadow: inset 0 2px 0 #fff, 0 34px 70px -22px rgba(76, 60, 140, 0.55) !important;
+}
+/* viên nút sáng / ô chọn cũng bóng nổi */
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"]):not(.no-glass),
+html:not(.dark) .period-step {
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.55) 100%) !important;
+    border: 1px solid #fff !important;
+    box-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 2px rgba(120,110,190,0.10), 0 8px 18px -10px rgba(76, 60, 140, 0.45) !important;
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
