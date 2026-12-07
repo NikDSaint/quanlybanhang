@@ -2093,6 +2093,8 @@ html:not(.dark) body button.theme-btn.theme-btn.theme-btn.theme-btn {
     border: 2px solid transparent !important;
     box-shadow: 0 0 12px rgba(199, 166, 255, .55), 0 8px 18px -10px rgba(60,40,64,.35) !important;
 }
+/* Bỏ gạch tím dưới mục đang chọn */
+html:not(.dark) .nav-thumb::after, html:not(.dark) #mobile-nav .nav-thumb::after, html:not(.dark) .mg-sub.on::after { display: none !important; content: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
