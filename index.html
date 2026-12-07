@@ -6,7 +6,7 @@
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#cdebf8">
+    <meta name="theme-color" content="#fde9cc">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
 (function () {
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme-mode', m);
         root.style.colorScheme = dark ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#cdebf8');
+        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#fde9cc');
         var icon = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' }[m] || 'fa-circle-half-stroke';
         document.querySelectorAll('.theme-btn i').forEach(function (i) { i.className = 'fa-solid ' + icon; });
         document.querySelectorAll('.theme-btn').forEach(function (b) {
@@ -2225,6 +2225,71 @@ html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], butto
 html:not(.dark) .nav-thumb {
     background: radial-gradient(90% 70% at 30% 10%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 100%) !important;
     box-shadow: inset 2px 2px 3px -1px #fff, inset -2px -2px 4px -1px rgba(255,255,255,.6), inset 0 -6px 10px -8px rgba(10,60,110,.2), 0 12px 22px -12px rgba(20, 70, 120, .4) !important;
+}
+/* TÔNG VÀNG CAM NHẠT (giữ nguyên lối kính lỏng Apple) */
+html:not(.dark) body.app-bg, html:not(.dark) body { background: #fcdcae !important; }
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(55% 32% at 22% 26%, rgba(255, 255, 255, .75) 0%, transparent 70%),
+        radial-gradient(45% 40% at 84% 74%, rgba(255, 250, 238, .60) 0%, transparent 70%),
+        radial-gradient(40% 38% at 72% 24%, rgba(255, 178, 102, .50) 0%, transparent 70%),
+        radial-gradient(42% 40% at 10% 82%, rgba(255, 214, 120, .55) 0%, transparent 70%),
+        radial-gradient(36% 30% at 46% 58%, rgba(255, 205, 150, .55) 0%, transparent 70%),
+        radial-gradient(30% 26% at 96% 4%, rgba(255, 244, 222, .85) 0%, transparent 70%),
+        linear-gradient(160deg, #fff3e0 0%, #fde3bc 28%, #fbcf96 52%, #fdddb0 74%, #fff0d8 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            linear-gradient(180deg, #fde9cc 0px, #fde9cc 110px, rgba(253, 233, 204, 0) 240px),
+            radial-gradient(90% 24% at 100% 30%, rgba(255, 170, 95, .45) 0%, transparent 70%),
+            radial-gradient(90% 26% at 0% 52%, rgba(255, 255, 255, .65) 0%, transparent 70%),
+            radial-gradient(90% 26% at 100% 74%, rgba(255, 210, 110, .55) 0%, transparent 70%),
+            radial-gradient(80% 22% at 10% 96%, rgba(255, 175, 100, .45) 0%, transparent 70%),
+            linear-gradient(180deg, #fde9cc 0%, #fcdcaf 40%, #fbcd95 70%, #fde0b6 100%) !important;
+    }
+    html:not(.dark) body header { background-color: #fde9cc !important; }
+    html:not(.dark) body header::after { background: linear-gradient(180deg, #fde9cc 0%, rgba(253, 233, 204, 0) 100%) !important; }
+}
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+html:not(.dark) body aside, html:not(.dark) body #mobile-nav,
+html:not(.dark) body.wx-frost .sw-card,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.9),
+        inset 3px 3px 4px -2px rgba(255,255,255,.75),
+        inset -3px -3px 5px -2px rgba(255,255,255,.45),
+        inset 0 -14px 24px -18px rgba(140, 80, 10, .16),
+        inset 0 0 0 1px rgba(255,255,255,.14),
+        0 24px 48px -24px rgba(150, 90, 20, .38),
+        0 2px 8px rgba(150, 90, 20, .08) !important;
+}
+html:not(.dark) body.wx-frost .sw-card,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    background:
+        radial-gradient(60% 70% at 0% 0%, rgba(255,255,255,.6) 0%, transparent 60%),
+        linear-gradient(125deg, rgba(255, 250, 236, .72) 0%, rgba(255, 232, 205, .64) 45%, rgba(255, 216, 214, .66) 100%) !important;
+}
+html:not(.dark) body .fixed.inset-0.z-50, html:not(.dark) body .fixed.inset-0.z-\[60\], html:not(.dark) body .fixed.inset-0.z-\[70\] { background-color: rgba(90, 55, 15, .20) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white {
+    background: linear-gradient(160deg, rgba(255,255,255,.80) 0%, rgba(255,250,240,.68) 55%, rgba(255,246,232,.74) 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 40px 80px -28px rgba(120, 70, 15, .45) !important;
+}
+@media (min-width: 768px) {
+    html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+    html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+    html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+    html:not(.dark) body aside {
+        background: linear-gradient(160deg, rgba(255,255,255,.62) 0%, rgba(255,251,244,.44) 50%, rgba(255,255,255,.50) 100%) !important;
+    }
+}
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"], button[class*=" bg-indigo-50"], button[class*=" bg-purple-50"], button[class*=" bg-rose-50"], button[class*=" bg-emerald-50"], button[class*=" bg-sky-50"], button[class*=" bg-amber-50"]):not(.no-glass):not([onclick^="openDetailModal("]):not([onclick^="copyProductPost("]):not(.theme-btn) {
+    box-shadow: inset 2px 2px 3px -1px rgba(255,255,255,.9), inset -2px -2px 4px -1px rgba(255,255,255,.5), inset 0 -6px 10px -8px rgba(140,80,10,.2), 0 12px 22px -12px rgba(150, 90, 20, .36), 0 1px 3px rgba(150, 90, 20, .08) !important;
+}
+html:not(.dark) .nav-thumb {
+    box-shadow: inset 2px 2px 3px -1px #fff, inset -2px -2px 4px -1px rgba(255,255,255,.6), inset 0 -6px 10px -8px rgba(140,80,10,.2), 0 12px 22px -12px rgba(150, 90, 20, .4) !important;
 }
 </style>
 <script>
