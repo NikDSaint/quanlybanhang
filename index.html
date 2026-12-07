@@ -1871,6 +1871,228 @@ html:not(.dark) body button[onclick^="copyProductPost("] {
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 4px rgba(76,29,149,0.08), 0 8px 18px -10px rgba(139, 92, 246, 0.55) !important;
 }
 html:not(.dark) body button[onclick^="copyProductPost("] i { color: #4c1d95 !important; }
+
+/* =====================================================================
+   LIQUID GLASS UI KIT (theo mẫu): nền xám ấm có đốm màu mờ,
+   tấm kính trong + viền sáng ở góc, nút viên thuốc bóng dày, ô nhập kính trắng
+   ===================================================================== */
+:root {
+    --gk-ink: #26222b;
+    --gk-pu: linear-gradient(180deg, #c3b1ff 0%, #a98cfb 42%, #8f66f4 78%, #8257ef 100%);
+    --gk-teal: linear-gradient(180deg, #a6efe6 0%, #6fdccf 42%, #3fc3b5 80%, #34b2a6 100%);
+    --gk-amber: linear-gradient(180deg, #ffe8a3 0%, #ffd766 42%, #fbbf24 82%, #f5ad14 100%);
+    --gk-pill-sh:
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 10px 12px -8px rgba(255,255,255,.55),
+        inset 0 -7px 10px -6px var(--gk-deep, rgba(76,29,149,.45)),
+        inset 0 -1.5px 0 rgba(255,255,255,.55),
+        inset 0 0 0 1px rgba(255,255,255,.22),
+        0 14px 24px -12px var(--gk-glow, rgba(124,58,237,.75)),
+        0 3px 6px -3px var(--gk-glow, rgba(124,58,237,.5));
+    --gk-rim: linear-gradient(135deg,
+        rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 14%, rgba(255,255,255,.10) 38%,
+        rgba(255,255,255,.06) 62%, rgba(255,255,255,.45) 86%, rgba(255,255,255,.95) 100%);
+}
+
+/* ---- Nền trang: xám ấm, đốm hồng tím / xanh / đào mờ như ảnh chụp ---- */
+html:not(.dark) body.app-bg, html:not(.dark) body { background: #e2dcdd !important; color: var(--gk-ink); }
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(36% 42% at 4% 32%, rgba(150, 138, 142, .45) 0%, transparent 70%),
+        radial-gradient(42% 38% at 38% 14%, rgba(255, 255, 255, .75) 0%, transparent 70%),
+        radial-gradient(30% 34% at 96% 22%, rgba(178, 196, 245, .65) 0%, transparent 70%),
+        radial-gradient(34% 40% at 88% 66%, rgba(222, 170, 232, .70) 0%, transparent 70%),
+        radial-gradient(26% 30% at 70% 96%, rgba(250, 190, 214, .60) 0%, transparent 70%),
+        radial-gradient(32% 34% at 14% 92%, rgba(246, 206, 190, .60) 0%, transparent 70%),
+        radial-gradient(22% 24% at 56% 54%, rgba(255, 245, 240, .55) 0%, transparent 70%),
+        linear-gradient(160deg, #d6cfd1 0%, #e8e2e3 38%, #e6dfe4 66%, #d9d4e0 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            linear-gradient(180deg, #e4dfe0 0px, #e4dfe0 110px, rgba(228, 223, 224, 0) 240px),
+            radial-gradient(80% 26% at 100% 34%, rgba(178, 196, 245, .65) 0%, transparent 70%),
+            radial-gradient(80% 26% at 0% 56%, rgba(246, 206, 190, .60) 0%, transparent 70%),
+            radial-gradient(80% 28% at 100% 78%, rgba(222, 170, 232, .65) 0%, transparent 70%),
+            radial-gradient(70% 24% at 0% 100%, rgba(250, 190, 214, .55) 0%, transparent 70%),
+            linear-gradient(180deg, #e4dfe0 0%, #e6e0e3 55%, #dcd6e0 100%) !important;
+    }
+    html:not(.dark) body header { background-color: #e4dfe0 !important; }
+    html:not(.dark) body header::after { background: linear-gradient(180deg, #e4dfe0 0%, rgba(228, 223, 224, 0) 100%) !important; }
+}
+
+/* ---- Tấm kính: trong, nhoè nền, viền sáng gắt ở góc trên-trái và dưới-phải ---- */
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+html:not(.dark) body aside,
+html:not(.dark) body.wx-frost .sw-card,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"],
+html:not(.dark) body #mobile-nav {
+    background: linear-gradient(150deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.22) 45%, rgba(255,255,255,.30) 100%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(165%) !important; backdrop-filter: blur(24px) saturate(165%) !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.75),
+        inset 0 0 28px rgba(255,255,255,.14),
+        0 26px 50px -26px rgba(70, 50, 72, .38),
+        0 2px 8px rgba(70, 50, 72, .06) !important;
+}
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed):not(.sticky),
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed):not(.sticky),
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed):not(.sticky),
+html:not(.dark) body.wx-frost .sw-card { position: relative; }
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed)::before,
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed)::before,
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed)::before,
+html:not(.dark) body aside::before,
+html:not(.dark) body.wx-frost .sw-card::before,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"]::before,
+html:not(.dark) body #mobile-nav::before,
+html:not(.dark) body .fixed.inset-0 > div.bg-white::before {
+    content: '' !important; display: block !important; position: absolute !important; inset: 0 !important;
+    width: auto !important; height: auto !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+    border-radius: inherit !important; padding: 1.4px !important; z-index: 2 !important; pointer-events: none !important; opacity: 1 !important;
+    background: var(--gk-rim) !important; filter: none !important;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+/* phần lồng bên trong tấm kính */
+html:not(.dark) body main .bg-white .bg-white:not(.absolute):not(.fixed) { background: rgba(255,255,255,.30) !important; border: 1px solid rgba(255,255,255,.6) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.7) !important; }
+html:not(.dark) body main .bg-white .bg-white:not(.absolute):not(.fixed)::before { display: none !important; }
+html:not(.dark) body main table tbody tr { border-color: rgba(255,255,255,.55) !important; }
+html:not(.dark) body main table thead { border-bottom: 1px solid rgba(255,255,255,.7) !important; }
+html:not(.dark) body main table tbody tr:hover { background-color: rgba(255,255,255,.28) !important; }
+
+/* ---- Thẻ màu ngũ sắc (ô thời tiết, Thu nhập trong kỳ): hồng đào -> tím oải hương -> xanh ---- */
+html:not(.dark) body.wx-frost .sw-card,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    background:
+        radial-gradient(60% 70% at 0% 0%, rgba(255,255,255,.45) 0%, transparent 60%),
+        linear-gradient(125deg, rgba(250, 196, 206, .78) 0%, rgba(232, 200, 240, .72) 40%, rgba(204, 196, 248, .72) 68%, rgba(186, 206, 250, .78) 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 0 0 30px rgba(255,255,255,.22),
+        0 26px 50px -24px rgba(150, 100, 190, .45),
+        0 2px 8px rgba(70, 50, 72, .06) !important;
+}
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"] [class*="bg-white/"] {
+    background: rgba(255,255,255,.55) !important; border: 1px solid rgba(255,255,255,.9) !important;
+    box-shadow: inset 0 1px 0 #fff, 0 8px 18px -10px rgba(120, 80, 160, .4) !important;
+}
+
+/* ---- Popup: tấm kính đặc hơn một chút ---- */
+html:not(.dark) body .fixed.inset-0.z-50, html:not(.dark) body .fixed.inset-0.z-\[60\], html:not(.dark) body .fixed.inset-0.z-\[70\] { background-color: rgba(60, 48, 62, .22) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white {
+    position: relative;
+    background: linear-gradient(150deg, rgba(255,255,255,.80) 0%, rgba(250,247,250,.70) 50%, rgba(246,242,250,.74) 100%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(170%) !important; backdrop-filter: blur(30px) saturate(170%) !important;
+    border: 1px solid rgba(255,255,255,.35) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 40px 80px -28px rgba(60, 40, 64, .5) !important;
+}
+
+/* ---- Nút viên thuốc bóng dày (Primary tím / Secondary xanh ngọc / Bán vàng) ---- */
+html:not(.dark) .btn-grad, html:not(.dark) .btn-grad:hover,
+html:not(.dark) form button[type=submit]:is(.bg-indigo-600, .bg-purple-600, .bg-indigo-700),
+html:not(.dark) button:is(.bg-purple-500, .bg-purple-600, .bg-indigo-500, .bg-indigo-600, .bg-violet-600),
+html:not(.dark) button[class*="bg-gradient-to-"]:is([class*="from-purple-"], [class*="from-indigo-"], [class*="from-violet-"]):not(.btn-sell),
+html:not(.dark) body button[onclick^="copyProductPost("] {
+    --gk-deep: rgba(76, 29, 149, .42); --gk-glow: rgba(124, 58, 237, .7);
+    background-color: #a98cfb !important; background-image: var(--gk-pu) !important;
+    color: #fff !important; border: 1px solid rgba(255,255,255,.45) !important;
+    text-shadow: 0 1px 1px rgba(70, 30, 150, .35) !important;
+    box-shadow: var(--gk-pill-sh) !important; filter: none !important;
+}
+html:not(.dark) body button[onclick^="openDetailModal("],
+html:not(.dark) form button[type=submit].bg-emerald-600:not(.btn-sell) {
+    --gk-deep: rgba(15, 110, 100, .40); --gk-glow: rgba(40, 180, 165, .7);
+    background-color: #6fdccf !important; background-image: var(--gk-teal) !important;
+    color: #fff !important; border: 1px solid rgba(255,255,255,.5) !important;
+    text-shadow: 0 1px 1px rgba(10, 90, 80, .35) !important;
+    box-shadow: var(--gk-pill-sh) !important; filter: none !important;
+}
+html body .btn-sell {
+    --gk-deep: rgba(180, 110, 0, .38); --gk-glow: rgba(240, 160, 10, .7);
+    background-color: #ffd766 !important; background-image: var(--gk-amber) !important;
+    color: #1a1a1a !important; border: 1px solid rgba(255,255,255,.55) !important; text-shadow: 0 1px 0 rgba(255,255,255,.45) !important;
+    box-shadow: var(--gk-pill-sh) !important; filter: none !important;
+}
+html:not(.dark) :is(.btn-grad, .btn-grad span, form button[type=submit]) i,
+html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]) i,
+html:not(.dark) button:is(.bg-purple-500, .bg-purple-600, .bg-indigo-500, .bg-indigo-600, .bg-violet-600) i,
+html:not(.dark) button[class*="bg-gradient-to-"]:is([class*="from-purple-"], [class*="from-indigo-"], [class*="from-violet-"]):not(.btn-sell) i { color: #fff !important; }
+html:not(.dark) .btn-grad span { color: #fff !important; }
+html body .btn-sell i { color: #1a1a1a !important; }
+/* ánh bóng hình elip ở nửa trên của viên thuốc */
+html:not(.dark) body :is(.btn-grad, .btn-sell, button[onclick^="copyProductPost("], button[onclick^="openDetailModal("]):is(button, a, span, div)::after {
+    content: '' !important; display: block !important; position: absolute !important; z-index: -1 !important; pointer-events: none !important;
+    left: 8% !important; right: 8% !important; top: 2px !important; bottom: auto !important; height: 46% !important; inset: 2px 8% auto 8% !important;
+    border-radius: 9999px !important; filter: blur(1.5px) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 55%, rgba(255,255,255,0) 100%) !important;
+}
+html:not(.dark) :is(.btn-grad, .btn-sell, button[onclick^="copyProductPost("], button[onclick^="openDetailModal("]) { position: relative; isolation: isolate; }
+html:not(.dark) :is(.btn-grad, .btn-sell, button[onclick^="copyProductPost("], button[onclick^="openDetailModal("]):hover { filter: brightness(1.05) saturate(1.08) !important; }
+html:not(.dark) :is(.btn-grad, .btn-sell, button[onclick^="copyProductPost("], button[onclick^="openDetailModal("]):active { transform: translateY(1px); }
+
+/* ---- Nút trắng / nút tròn (chuông, cài đặt, CSV, +): viên kính trắng sữa nổi ---- */
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"], button[class*=" bg-indigo-50"], button[class*=" bg-purple-50"], button[class*=" bg-rose-50"], button[class*=" bg-emerald-50"], button[class*=" bg-sky-50"], button[class*=" bg-amber-50"]):not(.no-glass):not([onclick^="openDetailModal("]):not([onclick^="copyProductPost("]) {
+    background-color: rgba(255,255,255,.72) !important;
+    background-image: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 100%) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -2px 4px rgba(60, 40, 64, .05), 0 10px 20px -10px rgba(60, 40, 64, .32), 0 1px 3px rgba(60, 40, 64, .08) !important;
+}
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"]):not(.no-glass)::after { display: none !important; }
+
+/* ---- Ô nhập / ô chọn: viên kính trắng ---- */
+html:not(.dark) :where(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden]), select, textarea) {
+    background-color: rgba(255,255,255,.66) !important; color: var(--gk-ink) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    box-shadow: inset 0 1px 2px rgba(60, 40, 64, .06), 0 8px 18px -12px rgba(60, 40, 64, .30), 0 1px 0 rgba(255,255,255,.6) !important;
+}
+html:not(.dark) :where(input, select, textarea):focus { outline: none !important; box-shadow: 0 0 0 3px rgba(169, 140, 251, .28), inset 0 1px 2px rgba(60,40,64,.06) !important; border-color: #fff !important; }
+html:not(.dark) select:not([multiple]):not(.appearance-none) { background-color: rgba(255,255,255,.66) !important; }
+html:not(.dark) input[type=checkbox], html:not(.dark) input[type=radio] { accent-color: #8b5cf6; }
+
+/* ---- Thanh chức năng: viên trượt trắng sữa + gạch tím (như tab "Toast") ---- */
+html:not(.dark) .nav-thumb {
+    background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.74) 100%) !important;
+    border: 1px solid #fff !important;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -2px 4px rgba(60,40,64,.05), 0 10px 20px -10px rgba(60, 40, 64, .35) !important;
+}
+html:not(.dark) .nav-thumb::after {
+    content: ''; position: absolute; height: 3px; border-radius: 3px; bottom: 4px; left: 14px; width: 40px;
+    background: linear-gradient(90deg, #8f66f4, #a98cfb); box-shadow: 0 0 6px rgba(143, 102, 244, .6);
+}
+html:not(.dark) #mobile-nav .nav-thumb::after { left: 50%; width: 34%; transform: translateX(-50%); bottom: 3px; }
+html:not(.dark) body aside .bg-slate-50 { background: rgba(255,255,255,.45) !important; border: 1px solid rgba(255,255,255,.9) !important; box-shadow: inset 0 1px 0 #fff, 0 8px 18px -12px rgba(60,40,64,.3) !important; }
+
+/* tab con / nút chọn đoạn: rãnh kính, mục đang chọn trắng sữa + gạch tím */
+html:not(.dark) .mg-subtabs, html:not(.dark) .seg {
+    background: rgba(255,255,255,.30) !important; border: 1px solid rgba(255,255,255,.75) !important;
+    box-shadow: inset 0 1px 3px rgba(60,40,64,.10), 0 1px 0 rgba(255,255,255,.6) !important;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html:not(.dark) .mg-sub.on {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.78) 100%) !important; color: var(--gk-ink) !important;
+    box-shadow: inset 0 1px 0 #fff, 0 8px 16px -10px rgba(60,40,64,.4) !important;
+}
+html:not(.dark) .mg-sub.on i { color: #8257ef !important; }
+html:not(.dark) .mg-sub.on::after {
+    content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, #8f66f4, #a98cfb); box-shadow: 0 0 6px rgba(143,102,244,.55);
+}
+html:not(.dark) .seg-thumb { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.8) 100%) !important; border: 1px solid #fff !important; box-shadow: inset 0 1px 0 #fff, 0 8px 16px -10px rgba(60,40,64,.4) !important; }
+html:not(.dark) .period-step { background: rgba(255,255,255,.7) !important; border: 1px solid #fff !important; box-shadow: inset 0 1px 0 #fff, 0 8px 16px -10px rgba(60,40,64,.35) !important; }
+
+/* ---- Viền ngũ sắc (như nút gạt trong mẫu) cho nút đổi giao diện sáng/tối ---- */
+html:not(.dark) body button.theme-btn.theme-btn.theme-btn.theme-btn {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.6)) padding-box,
+        conic-gradient(from 200deg, #9ad7ff, #c7a6ff, #ffb3d9, #ffd6a8, #9ef0e0, #9ad7ff) border-box !important;
+    border: 2px solid transparent !important;
+    box-shadow: 0 0 12px rgba(199, 166, 255, .55), 0 8px 18px -10px rgba(60,40,64,.35) !important;
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
