@@ -2709,6 +2709,59 @@ html.lg-solid:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixe
 .theme-menu .tm-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
 .theme-menu .tm-solid.on .tm-sw { background: #34c759; }
 .theme-menu .tm-solid.on .tm-sw::after { transform: translateX(14px); }
+
+/* ===== Đồng bộ theo cột trái: bảng chính kính, icon nhiều màu, thời tiết + nút dạng ô kính trắng ===== */
+:root { --tile-bg: linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.52) 100%); --tile-bd: rgba(255,255,255,.92);
+        --tile-sh: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(90,50,20,.04), 0 10px 22px -14px rgba(90, 50, 20, .32), 0 1px 3px rgba(90,50,20,.05); }
+
+/* bảng / thẻ nội dung: kính như cột trái (không làm nhoè thật cho nhẹ máy, nền phía sau vốn đã mịn) */
+html:not(.dark) body main .lg-lite.lg-lite.lg-lite.lg-lite.lg-lite.lg-lite {
+    background: linear-gradient(135deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.40) 55%, rgba(255,255,255,.50) 100%) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    border: 1px solid rgba(255,255,255,.45) !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.3), 0 18px 40px -18px rgba(90, 50, 20, .30), 0 2px 6px rgba(90, 50, 20, .05) !important;
+}
+html:not(.dark) body main .lg-lite table tbody tr { border-color: rgba(255,255,255,.7) !important; }
+html:not(.dark) body main .lg-lite table thead { border-bottom: 1px solid rgba(255,255,255,.75) !important; }
+html:not(.dark) body main .lg-lite table tbody tr:hover { background-color: rgba(255,255,255,.38) !important; }
+html:not(.dark) body main .lg-lite .divide-slate-100 > * { border-color: rgba(255,255,255,.7) !important; }
+html:not(.dark) body main .lg-lite .bg-white:not(.absolute):not(.fixed) { background: var(--tile-bg) !important; border: 1px solid var(--tile-bd) !important; box-shadow: var(--tile-sh) !important; }
+
+/* icon chức năng: to hơn, mỗi mục một màu; chữ mục đang chọn đen đậm */
+html:not(.dark) body #side-nav#side-nav#side-nav > button[id] i { font-size: 17px !important; width: 22px !important; filter: drop-shadow(0 2px 3px rgba(0,0,0,.10)); }
+html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav button.mnav-btn[id] i { font-size: 20px !important; filter: drop-shadow(0 2px 3px rgba(0,0,0,.10)); }
+html:not(.dark) body #side-nav#side-nav#side-nav #tab-inventory-btn i, html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-inventory i { color: #f97316 !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav #tab-partner-inventory-btn i, html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-partner-inventory i { color: #0ea5e9 !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav #tab-sales-history-btn i, html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-sales-history i { color: #f43f5e !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav #tab-commission-btn i, html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-commission i { color: #10b981 !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav #tab-tech-btn i, html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-tech i { color: #6366f1 !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav #tab-management-btn i, html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-management i { color: #f59e0b !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav > button[id] { color: #8c8c94 !important; font-weight: 600 !important; }
+html:not(.dark) body #side-nav#side-nav#side-nav > button.pill-tab-active[id] { color: #0b0b0f !important; font-weight: 800 !important; }
+html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav button.mnav-btn[id] span { color: #8c8c94 !important; font-weight: 600 !important; }
+html:not(.dark) body #mobile-nav#mobile-nav#mobile-nav#mobile-nav button.mnav-btn.active[id] span { color: #0b0b0f !important; font-weight: 800 !important; }
+
+/* thời tiết: ô kính trắng như ô tài khoản trong cột trái */
+html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card {
+    background: var(--tile-bg) !important; border: 1px solid var(--tile-bd) !important; box-shadow: var(--tile-sh) !important;
+}
+html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card *:not(i):not(.wx-fx):not(.wx-fx *) { color: #1d1d22 !important; text-shadow: none !important; }
+html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card [class*="text-slate-4"], html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card [class*="text-slate-5"] { color: #6b6b74 !important; }
+html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card i { color: #0ea5e9 !important; text-shadow: none !important; }
+html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card [class*="border"] { border-color: rgba(90,50,20,.10) !important; }
+
+/* nút Xem / Copy / Bán: cùng kiểu ô kính trắng, chữ đen, icon có màu */
+html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass),
+html body.app-bg .btn-sell.btn-sell.btn-sell, html:not(.dark) body .btn-sell.btn-sell.btn-sell {
+    background: var(--tile-bg) !important; border: 1px solid var(--tile-bd) !important; box-shadow: var(--tile-sh) !important;
+    color: #0b0b0f !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html:not(.dark) body button[onclick^="openDetailModal("]:not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass) i { color: #0ea5e9 !important; }
+html:not(.dark) body button[onclick^="copyProductPost("]:not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass):not(.no-glass) i { color: #8b5cf6 !important; }
+html body.app-bg .btn-sell.btn-sell.btn-sell i, html:not(.dark) body .btn-sell.btn-sell.btn-sell i { color: #f97316 !important; }
+html body.app-bg .btn-sell.btn-sell.btn-sell { font-weight: 800 !important; }
+html.dark body.app-bg .btn-sell.btn-sell.btn-sell { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.14) !important; color: #f4f4f7 !important; box-shadow: none !important; }
+html.dark body.app-bg .btn-sell.btn-sell.btn-sell i { color: #fb923c !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -10372,6 +10425,12 @@ window.openThemeMenu = function (btn) {
         GLASS.forEach(function (sel) {
             try { document.querySelectorAll(sel).forEach(function (e) { if (!e.closest('.fixed.inset-0')) e.classList.add('lg-glass'); }); } catch (e) {}
         });
+        document.querySelectorAll('main .bg-white.rounded-2xl, main .bg-white.rounded-3xl').forEach(function (e) {
+            if (e.classList.contains('lg-glass') || e.classList.contains('absolute') || e.classList.contains('fixed')) return;
+            if (e.parentElement && e.parentElement.closest('main .bg-white')) return;      // chỉ khung ngoài cùng
+            if (e.closest('.fixed.inset-0')) return;
+            e.classList.add('lg-glass', 'lg-lite');
+        });
         els = Array.prototype.slice.call(document.querySelectorAll('.lg-glass:not(header)'));
         schedule();
     }
@@ -10495,6 +10554,8 @@ window.openThemeMenu = function (btn) {
             wrapped.__lg = true; window.resetNavThumbs = wrapped;
         }
         setTimeout(function () { tag(); buildLenses(); }, 1200);
+        var mainEl = document.querySelector('main'), mT = 0;                                 // thẻ mới vẽ lại -> gắn kính
+        if (mainEl && window.MutationObserver) new MutationObserver(function () { clearTimeout(mT); mT = setTimeout(tag, 120); }).observe(mainEl, { childList: true, subtree: true });
         document.addEventListener('click', function (e) { if (e.target.closest('#side-nav, #mobile-nav')) setTimeout(buildLenses, 450); }, true);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
