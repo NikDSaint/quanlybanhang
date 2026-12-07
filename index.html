@@ -6,7 +6,7 @@
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#f3ecf5">
+    <meta name="theme-color" content="#cdebf8">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
 (function () {
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme-mode', m);
         root.style.colorScheme = dark ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#f3ecf5');
+        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#cdebf8');
         var icon = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' }[m] || 'fa-circle-half-stroke';
         document.querySelectorAll('.theme-btn i').forEach(function (i) { i.className = 'fa-solid ' + icon; });
         document.querySelectorAll('.theme-btn').forEach(function (b) {
@@ -2111,6 +2111,121 @@ html:not(.dark) .nav-thumb::after, html:not(.dark) #mobile-nav .nav-thumb::after
 /* Nút Xem / Copy bài: icon và chữ màu đen */
 html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]):not(.no-glass):not(.no-glass):not(.no-glass) { color: #1a1a1a !important; text-shadow: 0 1px 0 rgba(255,255,255,.35) !important; }
 html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]):not(.no-glass):not(.no-glass):not(.no-glass) i { color: #1a1a1a !important; }
+/* =====================================================================
+   NỀN XANH TRỜI kiểu hình nền macOS + KÍNH LỎNG MỜ kiểu Apple
+   ===================================================================== */
+html:not(.dark) body.app-bg, html:not(.dark) body { background: #a9dcf4 !important; }
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(55% 32% at 22% 26%, rgba(255, 255, 255, .78) 0%, transparent 70%),
+        radial-gradient(45% 40% at 84% 74%, rgba(255, 255, 255, .55) 0%, transparent 70%),
+        radial-gradient(40% 38% at 72% 24%, rgba(64, 160, 232, .55) 0%, transparent 70%),
+        radial-gradient(42% 40% at 10% 82%, rgba(110, 214, 236, .55) 0%, transparent 70%),
+        radial-gradient(36% 30% at 46% 58%, rgba(150, 214, 246, .60) 0%, transparent 70%),
+        radial-gradient(30% 26% at 96% 4%, rgba(210, 240, 252, .80) 0%, transparent 70%),
+        linear-gradient(160deg, #d6f0fb 0%, #ade0f6 28%, #7fc7ef 52%, #9ad6f3 74%, #cdeefa 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            linear-gradient(180deg, #cdebf8 0px, #cdebf8 110px, rgba(205, 235, 248, 0) 240px),
+            radial-gradient(90% 24% at 100% 30%, rgba(64, 160, 232, .50) 0%, transparent 70%),
+            radial-gradient(90% 26% at 0% 52%, rgba(255, 255, 255, .65) 0%, transparent 70%),
+            radial-gradient(90% 26% at 100% 74%, rgba(110, 214, 236, .55) 0%, transparent 70%),
+            radial-gradient(80% 22% at 10% 96%, rgba(70, 166, 234, .45) 0%, transparent 70%),
+            linear-gradient(180deg, #cdebf8 0%, #a6dbf4 40%, #86caf0 70%, #a9def5 100%) !important;
+    }
+    html:not(.dark) body header { background-color: #cdebf8 !important; }
+    html:not(.dark) body header::after { background: linear-gradient(180deg, #cdebf8 0%, rgba(205, 235, 248, 0) 100%) !important; }
+}
+
+/* tấm kính: trắng sữa trong, nhoè mạnh, viền trắng mảnh */
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+html:not(.dark) body aside,
+html:not(.dark) body #mobile-nav {
+    background: linear-gradient(160deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.30) 50%, rgba(255,255,255,.38) 100%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important; backdrop-filter: blur(30px) saturate(180%) !important;
+    border: 1px solid rgba(255,255,255,.45) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 0 0 0 1px rgba(255,255,255,.12),
+        inset 0 0 30px rgba(255,255,255,.18),
+        0 24px 48px -24px rgba(20, 80, 140, .40),
+        0 2px 8px rgba(20, 80, 140, .08) !important;
+}
+/* ô thời tiết + Thu nhập trong kỳ: kính ánh xanh ngọc -> tím nhạt */
+html:not(.dark) body.wx-frost .sw-card,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    background:
+        radial-gradient(60% 70% at 0% 0%, rgba(255,255,255,.55) 0%, transparent 60%),
+        linear-gradient(125deg, rgba(225, 248, 255, .70) 0%, rgba(205, 232, 252, .62) 45%, rgba(220, 212, 250, .66) 100%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important; backdrop-filter: blur(30px) saturate(180%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 30px rgba(255,255,255,.22), 0 24px 48px -22px rgba(20, 80, 140, .42) !important;
+}
+/* đường kẻ trong bảng: trắng mờ như vạch ngăn mục trong ảnh */
+html:not(.dark) body main table tbody tr { border-color: rgba(255,255,255,.65) !important; }
+html:not(.dark) body main .border-slate-100, html:not(.dark) body main .border-slate-200, html:not(.dark) body aside .border-slate-100, html:not(.dark) body aside .border-slate-200 { border-color: rgba(255,255,255,.6) !important; }
+html:not(.dark) body .fixed.inset-0.z-50, html:not(.dark) body .fixed.inset-0.z-\[60\], html:not(.dark) body .fixed.inset-0.z-\[70\] { background-color: rgba(20, 60, 100, .20) !important; }
+html:not(.dark) body .fixed.inset-0 > div.bg-white {
+    background: linear-gradient(160deg, rgba(255,255,255,.78) 0%, rgba(240,249,255,.66) 55%, rgba(236,246,255,.72) 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 40px 80px -28px rgba(20, 70, 120, .5) !important;
+}
+
+/* Máy tính: tắt nhoè thời gian thực để mượt; vì nền phía sau đã mịn sẵn nên
+   lòng kính đục hơn một chút là nhìn y như kính nhoè */
+@media (min-width: 768px) {
+    html:not(.dark) body :is(main, aside, header, main *, aside *, header *):not(.fixed):not(.fixed *) {
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    }
+    html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+    html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+    html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+    html:not(.dark) body aside {
+        background: linear-gradient(160deg, rgba(255,255,255,.62) 0%, rgba(246,252,255,.44) 50%, rgba(255,255,255,.50) 100%) !important;
+    }
+}
+/* Kính lỏng Apple: mép kính dày khúc xạ + viền ánh ngũ sắc nhẹ ở góc (theo ảnh mẫu) */
+:root {
+    --gk-rim: linear-gradient(135deg,
+        rgba(255,255,255,1) 0%, rgba(196, 210, 255, .95) 5%, rgba(236, 180, 255, .85) 9%, rgba(255, 200, 225, .7) 13%,
+        rgba(255,255,255,.35) 22%, rgba(255,255,255,.08) 42%, rgba(255,255,255,.06) 60%,
+        rgba(255,255,255,.35) 78%, rgba(170, 235, 255, .75) 88%, rgba(255, 236, 190, .8) 94%, rgba(255,255,255,1) 100%);
+}
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed),
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed),
+html:not(.dark) body aside,
+html:not(.dark) body #mobile-nav,
+html:not(.dark) body.wx-frost .sw-card,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.9),
+        inset 3px 3px 4px -2px rgba(255,255,255,.75),
+        inset -3px -3px 5px -2px rgba(255,255,255,.45),
+        inset 0 -14px 24px -18px rgba(10, 60, 110, .18),
+        inset 0 0 0 1px rgba(255,255,255,.14),
+        0 24px 48px -24px rgba(20, 80, 140, .40),
+        0 2px 8px rgba(20, 80, 140, .08) !important;
+}
+html:not(.dark) body main .bg-white.rounded-2xl:not(.absolute):not(.fixed)::before,
+html:not(.dark) body main .bg-white.rounded-3xl:not(.absolute):not(.fixed)::before,
+html:not(.dark) body main .bg-white.rounded-xl:not(.absolute):not(.fixed)::before,
+html:not(.dark) body aside::before, html:not(.dark) body #mobile-nav::before,
+html:not(.dark) body.wx-frost .sw-card::before,
+html:not(.dark) body .fixed.inset-0 > div.bg-white::before { padding: 1.6px !important; }
+/* nút tròn / nút trắng: kính trong như nút "+" của Apple */
+html:not(.dark) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"], button[class*=" bg-indigo-50"], button[class*=" bg-purple-50"], button[class*=" bg-rose-50"], button[class*=" bg-emerald-50"], button[class*=" bg-sky-50"], button[class*=" bg-amber-50"]):not(.no-glass):not([onclick^="openDetailModal("]):not([onclick^="copyProductPost("]):not(.theme-btn) {
+    background-color: rgba(255,255,255,.42) !important;
+    background-image: radial-gradient(80% 60% at 30% 15%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%) !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+    box-shadow: inset 2px 2px 3px -1px rgba(255,255,255,.9), inset -2px -2px 4px -1px rgba(255,255,255,.5), inset 0 -6px 10px -8px rgba(10,60,110,.2), 0 12px 22px -12px rgba(20, 70, 120, .38), 0 1px 3px rgba(20, 70, 120, .08) !important;
+}
+html:not(.dark) .nav-thumb {
+    background: radial-gradient(90% 70% at 30% 10%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 100%) !important;
+    box-shadow: inset 2px 2px 3px -1px #fff, inset -2px -2px 4px -1px rgba(255,255,255,.6), inset 0 -6px 10px -8px rgba(10,60,110,.2), 0 12px 22px -12px rgba(20, 70, 120, .4) !important;
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
