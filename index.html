@@ -1996,14 +1996,14 @@ html:not(.dark) .btn-grad, html:not(.dark) .btn-grad:hover,
 html:not(.dark) form button[type=submit]:is(.bg-indigo-600, .bg-purple-600, .bg-indigo-700),
 html:not(.dark) button:is(.bg-purple-500, .bg-purple-600, .bg-indigo-500, .bg-indigo-600, .bg-violet-600),
 html:not(.dark) button[class*="bg-gradient-to-"]:is([class*="from-purple-"], [class*="from-indigo-"], [class*="from-violet-"]):not(.btn-sell),
-html:not(.dark) body button[onclick^="copyProductPost("] {
+html:not(.dark) body button[onclick^="copyProductPost("]:not(.no-glass):not(.no-glass) {
     --gk-deep: rgba(76, 29, 149, .42); --gk-glow: rgba(124, 58, 237, .7);
     background-color: #a98cfb !important; background-image: var(--gk-pu) !important;
     color: #fff !important; border: 1px solid rgba(255,255,255,.45) !important;
     text-shadow: 0 1px 1px rgba(70, 30, 150, .35) !important;
     box-shadow: var(--gk-pill-sh) !important; filter: none !important;
 }
-html:not(.dark) body button[onclick^="openDetailModal("],
+html:not(.dark) body button[onclick^="openDetailModal("]:not(.no-glass):not(.no-glass),
 html:not(.dark) form button[type=submit].bg-emerald-600:not(.btn-sell) {
     --gk-deep: rgba(15, 110, 100, .40); --gk-glow: rgba(40, 180, 165, .7);
     background-color: #6fdccf !important; background-image: var(--gk-teal) !important;
@@ -2018,7 +2018,7 @@ html body .btn-sell {
     box-shadow: var(--gk-pill-sh) !important; filter: none !important;
 }
 html:not(.dark) :is(.btn-grad, .btn-grad span, form button[type=submit]) i,
-html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]) i,
+html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]):not(.no-glass):not(.no-glass) i,
 html:not(.dark) button:is(.bg-purple-500, .bg-purple-600, .bg-indigo-500, .bg-indigo-600, .bg-violet-600) i,
 html:not(.dark) button[class*="bg-gradient-to-"]:is([class*="from-purple-"], [class*="from-indigo-"], [class*="from-violet-"]):not(.btn-sell) i { color: #fff !important; }
 html:not(.dark) .btn-grad span { color: #fff !important; }
@@ -2108,6 +2108,9 @@ html:not(.dark) .nav-thumb::after, html:not(.dark) #mobile-nav .nav-thumb::after
         background: linear-gradient(150deg, rgba(255,255,255,.56) 0%, rgba(255,255,255,.36) 45%, rgba(255,255,255,.44) 100%) !important;
     }
 }
+/* Nút Xem / Copy bài: icon và chữ màu đen */
+html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]):not(.no-glass):not(.no-glass):not(.no-glass) { color: #1a1a1a !important; text-shadow: 0 1px 0 rgba(255,255,255,.35) !important; }
+html:not(.dark) body button:is([onclick^="copyProductPost("], [onclick^="openDetailModal("]):not(.no-glass):not(.no-glass):not(.no-glass) i { color: #1a1a1a !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
