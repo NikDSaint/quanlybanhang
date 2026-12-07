@@ -2762,6 +2762,37 @@ html body.app-bg .btn-sell.btn-sell.btn-sell i, html:not(.dark) body .btn-sell.b
 html body.app-bg .btn-sell.btn-sell.btn-sell { font-weight: 800 !important; }
 html.dark body.app-bg .btn-sell.btn-sell.btn-sell { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.14) !important; color: #f4f4f7 !important; box-shadow: none !important; }
 html.dark body.app-bg .btn-sell.btn-sell.btn-sell i { color: #fb923c !important; }
+
+/* Thu nhập trong kỳ: kính như cột trái; nền trang: xanh + tím nhạt hơn */
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    background: linear-gradient(135deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.40) 55%, rgba(255,255,255,.50) 100%) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.3), 0 18px 40px -18px rgba(90, 50, 20, .30), 0 2px 6px rgba(90, 50, 20, .05) !important;
+}
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full.col-span-full[class*="from-purple-700"] [class*="bg-white/"] {
+    background: var(--tile-bg) !important; border: 1px solid var(--tile-bd) !important; box-shadow: var(--tile-sh) !important;
+}
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(38% 34% at 8% 6%, rgba(255, 120, 110, .55) 0%, rgba(255, 120, 110, 0) 70%),
+        radial-gradient(34% 32% at 92% 10%, rgba(255, 205, 80, .65) 0%, rgba(255, 205, 80, 0) 70%),
+        radial-gradient(40% 36% at 78% 62%, rgba(150, 200, 255, .28) 0%, rgba(150, 200, 255, 0) 70%),
+        radial-gradient(36% 34% at 16% 74%, rgba(255, 186, 120, .55) 0%, rgba(255, 186, 120, 0) 70%),
+        radial-gradient(30% 28% at 48% 98%, rgba(215, 190, 255, .24) 0%, rgba(215, 190, 255, 0) 70%),
+        linear-gradient(160deg, #fbf3ea 0%, #f6ece2 45%, #f5eeee 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            radial-gradient(90% 22% at 0% 2%, rgba(255, 120, 110, .55) 0%, rgba(255, 120, 110, 0) 70%),
+            radial-gradient(80% 22% at 100% 6%, rgba(255, 205, 80, .65) 0%, rgba(255, 205, 80, 0) 70%),
+            radial-gradient(90% 24% at 100% 46%, rgba(150, 200, 255, .26) 0%, rgba(150, 200, 255, 0) 70%),
+            radial-gradient(90% 24% at 0% 68%, rgba(255, 186, 120, .55) 0%, rgba(255, 186, 120, 0) 70%),
+            radial-gradient(90% 22% at 70% 100%, rgba(215, 190, 255, .24) 0%, rgba(215, 190, 255, 0) 70%),
+            linear-gradient(180deg, #fbf1e6 0%, #f6ece2 50%, #f5eeee 100%) !important;
+    }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
