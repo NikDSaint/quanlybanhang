@@ -2897,6 +2897,18 @@ html:not(.dark) body.app-bg::after {
             radial-gradient(80% 18% at 20% 62%, rgba(170, 240, 220, .26) 0%, rgba(170, 240, 220, 0) 72%);
     }
 }
+
+/* Khung thời tiết + ô tài khoản: kính trong như các khung khác */
+html:not(.dark) body.wx-frost .sw-card.sw-card.sw-card.sw-card,
+html:not(.dark) body .sw-card.sw-card.sw-card.sw-card,
+html:not(.dark) body aside aside, html:not(.dark) body aside div.bg-slate-50.rounded-2xl.rounded-2xl:has(#user-badge) {
+    background:
+        radial-gradient(70% 60% at 20% 0%, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 70%),
+        linear-gradient(135deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.14) 55%, rgba(255,255,255,.22) 100%) !important;
+    border: 1px solid rgba(255,255,255,.6) !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.3), 0 14px 30px -16px rgba(60, 80, 70, .28), 0 2px 6px rgba(60, 80, 70, .05) !important;
+}
+html:not(.dark) body .sw-card.sw-card.sw-card.sw-card .sw-panel { background: transparent !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
