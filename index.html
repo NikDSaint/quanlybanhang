@@ -2924,6 +2924,56 @@ html body button[onclick^="copyStockList("] i { color: #ec4899 !important; }
 html body button[onclick^="copyStockList("] { color: #0b0b0f !important; }
 /* điện thoại: icon thời tiết to hơn, hạ thấp xuống */
 body.wx-frost .sw-card .sw-fx-in.sw-mbig, .sw-card .sw-fx-in.sw-mbig { height: 1.6em !important; position: relative; top: .32em; }
+
+/* ===== GLASSMORPHISM (theo mẫu): tấm kính trong, viền trắng dày mềm, quầng màu xanh-tím / hồng toả quanh ===== */
+:root {
+    --gm-bg:
+        radial-gradient(60% 50% at 0% 20%, rgba(160, 170, 255, .20) 0%, rgba(160, 170, 255, 0) 70%),
+        radial-gradient(55% 45% at 100% 100%, rgba(255, 165, 200, .20) 0%, rgba(255, 165, 200, 0) 70%),
+        radial-gradient(70% 40% at 30% 0%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.20) 55%, rgba(255,255,255,.30) 100%);
+    --gm-sh:
+        inset 0 0 0 1px rgba(255,255,255,.35),
+        inset 0 1px 2px rgba(255,255,255,.95),
+        inset 0 0 26px rgba(255,255,255,.30),
+        -16px -12px 38px -14px rgba(130, 145, 255, .38),
+        16px 18px 42px -14px rgba(255, 140, 185, .32),
+        0 22px 44px -26px rgba(70, 60, 130, .28);
+}
+html:not(.dark):not(.lg-solid) body main .lg-lite.lg-lite.lg-lite.lg-lite.lg-lite.lg-lite.lg-lite.lg-lite,
+html:not(.dark):not(.lg-solid) body main .lg-glass.lg-glass.lg-glass.lg-glass.lg-glass.lg-glass.lg-glass.lg-glass,
+html:not(.dark):not(.lg-solid) body aside.lg-glass.lg-glass.lg-glass.lg-glass.lg-glass.lg-glass,
+html:not(.dark):not(.lg-solid) body main .col-span-full.col-span-full.col-span-full.col-span-full.col-span-full.col-span-full[class*="from-purple-700"],
+html:not(.dark):not(.lg-solid) body .sw-card.sw-card.sw-card.sw-card.sw-card,
+html:not(.dark):not(.lg-solid) body aside div.bg-slate-50.rounded-2xl.rounded-2xl.rounded-2xl:has(#user-badge) {
+    background: var(--gm-bg) !important;
+    border: 2px solid rgba(255,255,255,.88) !important;
+    box-shadow: var(--gm-sh) !important;
+}
+/* khung con trong cột trái: quầng nhỏ hơn */
+html:not(.dark):not(.lg-solid) body aside .sw-card.sw-card.sw-card.sw-card.sw-card,
+html:not(.dark):not(.lg-solid) body aside div.bg-slate-50.rounded-2xl.rounded-2xl.rounded-2xl:has(#user-badge) {
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.95), inset 0 0 18px rgba(255,255,255,.3),
+        -8px -6px 20px -10px rgba(130, 145, 255, .35), 8px 10px 22px -10px rgba(255, 140, 185, .30), 0 12px 24px -16px rgba(70,60,130,.25) !important;
+}
+/* viền sáng gradient cũ -> nhẹ đi, để viền trắng dày làm chủ đạo */
+html:not(.dark):not(.lg-solid) body .lg-glass.lg-glass:not(header)::before { opacity: .55 !important; }
+/* thanh dock: kính cùng kiểu */
+html:not(.dark):not(.lg-solid) body #mobile-nav.lg-glass.lg-glass.lg-glass {
+    background: var(--gm-bg) !important; border: 2px solid rgba(255,255,255,.88) !important;
+    box-shadow: inset 0 1px 2px #fff, inset 0 0 22px rgba(255,255,255,.3), -10px -6px 26px -12px rgba(130,145,255,.40), 10px 8px 28px -12px rgba(255,140,185,.36), 0 16px 32px -18px rgba(70,60,130,.32) !important;
+}
+/* nút trắng: viên kính viền trắng như nút "Explore" */
+html:not(.dark):not(.lg-solid) :is(button[class^="bg-white"], button[class*=" bg-white"], button[class*=" bg-slate-50"], button[class*=" bg-slate-100"], button[class*="border-slate-300"]):not(.no-glass):not(.btn-grad):not(.btn-sell):not([onclick^="openDetailModal("]):not([onclick^="copyProductPost("]):not(.no-glass):not(.no-glass) {
+    background: linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.32) 100%) !important;
+    border: 1.5px solid rgba(255,255,255,.92) !important;
+    box-shadow: inset 0 1px 1px #fff, 0 8px 18px -12px rgba(70, 60, 130, .30) !important;
+}
+/* popup: tấm kính cùng kiểu */
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white.bg-white {
+    border: 2px solid rgba(255,255,255,.9) !important;
+    box-shadow: inset 0 1px 2px #fff, inset 0 0 30px rgba(255,255,255,.35), -22px -16px 50px -18px rgba(130,145,255,.40), 22px 22px 56px -18px rgba(255,140,185,.36), 0 40px 80px -30px rgba(50, 40, 100, .40) !important;
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
