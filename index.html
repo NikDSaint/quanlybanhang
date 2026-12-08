@@ -2827,6 +2827,15 @@ html.lg-refract #mobile-nav button.mnav-btn i, html.lg-refract #side-nav > butto
 html.lg-refract:not(.dark):not(.lg-solid) body #mobile-nav#mobile-nav button.mnav-btn,
 html.lg-refract:not(.dark):not(.lg-solid) body #side-nav#side-nav > button[id] { z-index: auto !important; isolation: auto !important; }
 html.lg-refract:not(.dark):not(.lg-solid) body :is(#mobile-nav, #side-nav) .nav-thumb { pointer-events: none !important; }
+
+/* Khung nội dung trong hơn để ánh màu nền lên như cột trái */
+html:not(.dark) body main .lg-lite.lg-lite.lg-lite.lg-lite.lg-lite.lg-lite.lg-lite,
+html:not(.dark) body main .col-span-full.col-span-full.col-span-full.col-span-full.col-span-full[class*="from-purple-700"] {
+    background: linear-gradient(135deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.16) 55%, rgba(255,255,255,.24) 100%) !important;
+    border: 1px solid rgba(255,255,255,.5) !important;
+}
+html:not(.dark) body main .lg-lite table tbody tr { border-color: rgba(255,255,255,.55) !important; }
+html:not(.dark) body main .lg-lite table tbody tr:hover { background-color: rgba(255,255,255,.30) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
