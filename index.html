@@ -6,7 +6,7 @@
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
     <link rel="manifest" href="/manifest.webmanifest?v=11">
-    <meta name="theme-color" content="#f8eee4">
+    <meta name="theme-color" content="#eef7f1">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
 (function () {
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme-mode', m);
         root.style.colorScheme = dark ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#f8eee4');
+        if (meta) meta.setAttribute('content', dark ? '#15151d' : '#eef7f1');
         var icon = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' }[m] || 'fa-circle-half-stroke';
         document.querySelectorAll('.theme-btn i').forEach(function (i) { i.className = 'fa-solid ' + icon; });
         document.querySelectorAll('.theme-btn').forEach(function (b) {
@@ -2852,6 +2852,33 @@ body.wx-frost .sw-card .sw-fx-in svg, body.wx-frost .sw-card .sw-fx svg { filter
 
 /* điện thoại: icon thời tiết to hơn */
 body.wx-frost .sw-card .sw-fx-in.sw-mbig, .sw-card .sw-fx-in.sw-mbig { height: 1.3em !important; }
+
+/* Nền: bỏ đỏ, pha xanh lá + hồng tím + xanh da trời nhẹ */
+html:not(.dark) body.app-bg, html:not(.dark) body { background: #f4f6f2 !important; }
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(38% 34% at 6% 6%, rgba(140, 220, 170, .50) 0%, rgba(140, 220, 170, 0) 70%),
+        radial-gradient(34% 32% at 94% 8%, rgba(150, 205, 255, .50) 0%, rgba(150, 205, 255, 0) 70%),
+        radial-gradient(36% 30% at 46% 46%, rgba(235, 175, 230, .34) 0%, rgba(235, 175, 230, 0) 70%),
+        radial-gradient(40% 36% at 86% 58%, rgba(160, 225, 190, .40) 0%, rgba(160, 225, 190, 0) 70%),
+        radial-gradient(36% 34% at 12% 68%, rgba(165, 210, 255, .42) 0%, rgba(165, 210, 255, 0) 70%),
+        radial-gradient(40% 34% at 36% 94%, rgba(210, 180, 255, .40) 0%, rgba(210, 180, 255, 0) 70%),
+        radial-gradient(34% 30% at 80% 96%, rgba(255, 185, 225, .36) 0%, rgba(255, 185, 225, 0) 70%),
+        linear-gradient(160deg, #f1f8f3 0%, #f4f6f8 45%, #f5f0f7 75%, #eff3fa 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            radial-gradient(90% 22% at 0% 2%, rgba(140, 220, 170, .50) 0%, rgba(140, 220, 170, 0) 70%),
+            radial-gradient(80% 22% at 100% 6%, rgba(150, 205, 255, .50) 0%, rgba(150, 205, 255, 0) 70%),
+            radial-gradient(90% 22% at 30% 40%, rgba(235, 175, 230, .34) 0%, rgba(235, 175, 230, 0) 70%),
+            radial-gradient(90% 24% at 100% 56%, rgba(160, 225, 190, .40) 0%, rgba(160, 225, 190, 0) 70%),
+            radial-gradient(90% 22% at 0% 72%, rgba(165, 210, 255, .42) 0%, rgba(165, 210, 255, 0) 70%),
+            radial-gradient(90% 22% at 20% 96%, rgba(210, 180, 255, .40) 0%, rgba(210, 180, 255, 0) 70%),
+            radial-gradient(90% 22% at 100% 88%, rgba(255, 185, 225, .36) 0%, rgba(255, 185, 225, 0) 70%),
+            linear-gradient(180deg, #f1f8f3 0%, #f4f6f8 45%, #f5f0f7 75%, #eff3fa 100%) !important;
+    }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
