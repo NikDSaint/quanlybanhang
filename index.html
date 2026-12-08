@@ -2836,6 +2836,19 @@ html:not(.dark) body main .col-span-full.col-span-full.col-span-full.col-span-fu
 }
 html:not(.dark) body main .lg-lite table tbody tr { border-color: rgba(255,255,255,.55) !important; }
 html:not(.dark) body main .lg-lite table tbody tr:hover { background-color: rgba(255,255,255,.30) !important; }
+
+/* Nút Bán: nền vàng kính bóng, chữ + icon đen */
+html body.app-bg .btn-sell.btn-sell.btn-sell.btn-sell, html:not(.dark) body .btn-sell.btn-sell.btn-sell.btn-sell {
+    background: linear-gradient(180deg, #ffe680 0%, #ffd23f 55%, #fbbf24 100%) !important;
+    border: 1px solid rgba(255,255,255,.8) !important; color: #0b0b0f !important; text-shadow: none !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -2px 4px rgba(180,110,0,.18), 0 10px 20px -12px rgba(230, 150, 0, .7), 0 1px 3px rgba(150,90,0,.12) !important;
+}
+html body.app-bg .btn-sell.btn-sell.btn-sell.btn-sell i, html:not(.dark) body .btn-sell.btn-sell.btn-sell.btn-sell i { color: #0b0b0f !important; }
+
+/* icon thời tiết phẳng: bỏ hạt nhiễu, hình rõ nét */
+body.wx-frost .sw-card .sw-fx-in svg, body.wx-frost .sw-card .sw-fx svg { filter: none !important; }
+.wx-day .ic .wx-fx { height: 24px; max-width: 36px; }
+.wx-day .ic .wx-fx svg { max-width: 36px; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -10041,35 +10054,71 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const c = (y, w, curl) => `<path d="M10 ${y} H${10 + w} a${curl} ${curl} 0 1 0 -${curl} -${curl}" fill="none" stroke="url(#fxWind)" stroke-width="5" stroke-linecap="round"/>`;
             return c(y0, 58, 7) + c(y0 + 14, 70, 8) + `<path d="M18 ${y0 + 28} H62 a7 7 0 1 1 -7 7" fill="none" stroke="url(#fxWind)" stroke-width="5" stroke-linecap="round"/>`;
         }
+        // ===== Bộ icon thời tiết phẳng (mây trắng / mây nâu xám, mặt trời vàng, mưa xanh nhạt) =====
+        const FL = { white: '#ffffff', dark: '#4f4747', grey: '#8a8484', sun: '#ffd60a', moon: '#a9b5cc', rain: '#7cc4ee', bolt: '#ffd60a' };
+        function flCloud(x, y, k, tone) {
+            const fill = tone === 'dark' ? FL.dark : tone === 'grey' ? FL.grey : FL.white;
+            const sh = tone === 'light' || !tone ? 'filter:drop-shadow(0 0 .7px rgba(40,40,60,.35)) drop-shadow(0 2px 3px rgba(40,40,60,.16))' : 'filter:drop-shadow(0 2px 3px rgba(40,40,60,.18))';
+            return `<g transform="translate(${x} ${y}) scale(${k})" fill="${fill}" style="${sh}"><rect x="0" y="26" width="92" height="26" rx="13"/><circle cx="30" cy="30" r="18"/><circle cx="58" cy="25" r="24"/></g>`;
+        }
+        function flSun(cx, cy, r, rays) {
+            let l = '';
+            if (rays !== false) for (let i = 0; i < 8; i++) {
+                const a = i * Math.PI / 4, c = Math.cos(a), s2 = Math.sin(a);
+                l += `<line x1="${(cx + c * r * 1.35).toFixed(1)}" y1="${(cy + s2 * r * 1.35).toFixed(1)}" x2="${(cx + c * r * 1.75).toFixed(1)}" y2="${(cy + s2 * r * 1.75).toFixed(1)}"/>`;
+            }
+            return `<g stroke="${FL.sun}" stroke-width="${(r * .16).toFixed(1)}" stroke-linecap="round">${l}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="${FL.sun}"/>`;
+        }
+        const flOrb = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FL.moon}"/>`;
+        function flStar(cx, cy, r) {
+            let pts = '';
+            for (let i = 0; i < 10; i++) {
+                const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .48 : r;
+                pts += (cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1) + ' ';
+            }
+            return `<polygon points="${pts}" fill="${FL.sun}" stroke="${FL.sun}" stroke-width="${(r * .25).toFixed(1)}" stroke-linejoin="round"/>`;
+        }
+        function flMoon(cx, cy, r, stars) {
+            const m = `<path fill="${FL.moon}" d="M${cx + r * .3} ${cy - r} A${r} ${r} 0 1 0 ${cx + r} ${cy + r * .5} A${r * .8} ${r * .8} 0 0 1 ${cx + r * .3} ${cy - r}z"/>`;
+            return m + (stars ? flStar(cx + r * .55, cy - r * .1, r * .32) + flStar(cx + r * 1.05, cy - r * .65, r * .16) + flStar(cx + r * .95, cy + r * .45, r * .13) : '');
+        }
+        const flRain = (xs, y0, len) => `<g stroke="${FL.rain}" stroke-width="3" stroke-linecap="round">` + xs.map((x, i) => `<line x1="${x}" y1="${y0 + (i % 2) * 3}" x2="${x - len * .3}" y2="${y0 + (i % 2) * 3 + len}"/>`).join('') + '</g>';
+        const flDrops = (xs, y0) => xs.map(x => `<path fill="${FL.rain}" d="M${x} ${y0} C${x + 1} ${y0 + 3} ${x + 4} ${y0 + 6} ${x + 4} ${y0 + 8.5} A4 4 0 0 1 ${x - 4} ${y0 + 8.5} C${x - 4} ${y0 + 6} ${x - 1} ${y0 + 3} ${x} ${y0}z"/>`).join('');
+        const flBolt = (x, y, k) => `<polygon transform="translate(${x} ${y}) scale(${k || 1})" points="9,0 0,17 7,17 3,32 18,12 10,12 15,0" fill="${FL.bolt}"/>`;
+        function flWind(x, y, k) {
+            return `<g transform="translate(${x} ${y}) scale(${k || 1})" fill="none" stroke="${FL.rain}" stroke-width="3" stroke-linecap="round">` +
+                '<path d="M0 8 H34 a6 6 0 1 0 -6 -6"/><path d="M6 16 H44 a7 7 0 1 1 -7 7"/><path d="M0 24 H22"/></g>';
+        }
+        function flFlake(cx, cy, r) {
+            let l = '';
+            for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3, dx = Math.cos(a) * r, dy = Math.sin(a) * r; l += `<line x1="${(cx - dx).toFixed(1)}" y1="${(cy - dy).toFixed(1)}" x2="${(cx + dx).toFixed(1)}" y2="${(cy + dy).toFixed(1)}"/>`; }
+            return `<g stroke="${FL.rain}" stroke-width="2.4" stroke-linecap="round">${l}</g>`;
+        }
+        const flFlakes = pts => pts.map(([x, y]) => flFlake(x, y, 4.5)).join('');
+        const flFog = y0 => [0, 1, 2].map(i => `<rect x="${8 + (i % 2) * 10}" y="${y0 + i * 10}" width="${74 - (i % 2) * 16}" height="5" rx="2.5" fill="${FL.grey}" opacity=".75"/>`).join('');
         // Mã thời tiết WMO -> hình vẽ (ngày/đêm, có gió mạnh thì thêm hình gió)
         function fxSvg(code, isDay, wind) {
-            const night = isDay === false;
-            const orbBehind = (x, y, r) => night ? fxMoon(x, y, r, true) : fxSun(x, y, r);
+            const night = isDay === false, c = Number(code);
+            const behind = (x, y, r) => night ? flOrb(x, y, r) : flSun(x, y, r, false);
+            const darkSky = c >= 61 && c !== 80 && c !== 81 && !(c >= 71 && c <= 77) && !(c >= 85 && c <= 86);
+            const tone = night || darkSky ? 'dark' : 'light';
             let g;
-            const c = Number(code);
-            // mây chính: đáy mây ở y≈50, hạt mưa/tuyết bắt đầu ngay dưới đáy mây
-            const cl = (tone) => fxCloud(8, 18, 1.05, tone || 'light');
-            if (c === 0) g = night ? fxMoon(52, 50, 22) : fxSun(50, 50, 22);
-            else if (c === 1) g = orbBehind(58, 38, 17) + fxCloud(8, 48, .78, 'light');
-            else if (c === 2) g = orbBehind(62, 34, 16) + fxCloud(6, 42, 1, 'light');
-            else if (c === 3) g = fxCloud(30, 22, .85, 'grey') + fxCloud(4, 40, 1.05, 'light');
-            else if (c === 45 || c === 48) g = (night ? fxMoon(66, 30, 14, true) : fxSun(66, 30, 13)) + fxFogBars(48);
-            else if (c >= 51 && c <= 55) g = cl() + fxDrops([30, 50, 70], 55, 9);
-            else if (c === 56 || c === 57) g = cl() + fxDrops([28, 56], 55, 10) + fxFlakes([[44, 63], [74, 61]]);
-            else if (c === 61) g = cl() + fxDrops([28, 46, 64], 55, 13);
-            else if (c === 63) g = cl() + fxDrops([22, 36, 50, 64, 78], 55, 15);
-            else if (c === 65) g = cl('grey') + fxDrops([20, 32, 44, 56, 68, 80], 55, 19, '#93c5fd');
-            else if (c === 66 || c === 67) g = cl() + fxDrops([24, 52, 78], 55, 13) + fxFlakes([[38, 64], [66, 66]]);
-            else if (c === 71 || c === 73 || c === 77) g = cl() + fxFlakes([[26, 60], [48, 67], [70, 60]], 4.5);
-            else if (c === 75) g = cl('grey') + fxFlakes([[20, 58], [38, 67], [56, 58], [74, 67], [47, 78]], 4.5);
-            else if (c >= 80 && c <= 82) g = orbBehind(64, 26, 14) + fxCloud(6, 30, 1, 'light') + fxDrops(c === 82 ? [18, 32, 46, 60, 74] : [24, 42, 60], 65, c === 80 ? 12 : 16);
-            else if (c === 85 || c === 86) g = orbBehind(64, 26, 14) + fxCloud(6, 30, 1, 'light') + fxFlakes([[24, 70], [46, 76], [68, 70]], 4.5);
-            else if (c === 95) g = fxCloud(8, 16, 1.05, 'dark') + fxBolt(40, 47, 1.1) + fxDrops([20, 72], 53, 14);
-            else if (c === 96 || c === 99) g = fxCloud(8, 16, 1.05, 'dark') + fxBolt(40, 47, 1.1) + fxHail([[22, 58], [72, 56], [28, 74], [66, 74]]);
-            else g = orbBehind(62, 34, 16) + fxCloud(6, 42, 1, 'light');
-            // Gió mạnh (từ 30 km/h) khi trời không mưa: hình gió kèm mặt trời / trăng nhỏ
-            if (wind != null && wind >= 30 && c <= 3) g = (night ? fxMoon(62, 24, 14, false) : fxSun(62, 24, 13)) + fxWind(46);
-            return `<svg viewBox="0 0 100 100">${FX_DEFS}${g}</svg>`;
+            if (c === 0) g = night ? flMoon(44, 50, 26, true) : flSun(50, 50, 20);
+            else if (c === 1) g = (night ? flOrb(46, 34, 22) : flSun(46, 34, 22, false)) + flCloud(26, 48, .74, tone);
+            else if (c === 2) g = behind(72, 30, 19) + flCloud(4, 30, 1, tone);
+            else if (c === 3) g = flCloud(4, 26, 1, night ? 'dark' : 'light');
+            else if (c === 45 || c === 48) g = flCloud(10, 14, .85, 'grey') + flFog(66);
+            else if (c >= 51 && c <= 57) g = (c <= 53 && !night ? behind(74, 30, 16) : '') + flCloud(4, 30, 1, tone) + flDrops([28, 48, 68], 86);
+            else if (c === 61 || c === 80) g = (c === 80 ? behind(74, 30, 16) : '') + flCloud(4, 30, 1, c === 80 && !night ? 'light' : 'dark') + flDrops([28, 48, 68], 86);
+            else if (c === 63 || c === 81) g = (c === 81 ? behind(74, 30, 16) : '') + flCloud(4, 30, 1, c === 81 && !night ? 'light' : 'dark') + flRain([26, 38, 50, 62, 74], 86, 13);
+            else if (c === 65 || c === 82 || c === 66 || c === 67) g = flCloud(4, 30, 1, 'dark') + flRain([20, 32, 44, 56, 68, 80], 86, 16);
+            else if ((c >= 71 && c <= 77) || c === 85 || c === 86) g = flCloud(4, 30, 1, night ? 'dark' : 'light') + flFlakes([[28, 92], [50, 98], [72, 92]]);
+            else if (c === 95) g = flCloud(4, 30, 1, 'dark') + flBolt(40, 74, 1) + flRain([24, 32, 62, 72], 86, 14);
+            else if (c === 96 || c === 99) g = flCloud(4, 30, 1, 'dark') + flBolt(20, 74, .9) + flBolt(42, 78, 1.05) + flBolt(66, 74, .9);
+            else g = behind(74, 30, 16) + flCloud(4, 30, 1, tone);
+            // Gió mạnh (từ 30 km/h) khi trời không mưa
+            if (wind != null && wind >= 30 && c <= 3) g = (c === 0 ? '' : flCloud(0, 30, 1, tone)) + (c === 0 ? (night ? flMoon(30, 40, 20, false) : flSun(30, 40, 16)) : '') + flWind(c === 0 ? 46 : 50, c === 0 ? 34 : 56, 1);
+            return `<svg viewBox="0 0 100 110">${g}</svg>`;
         }
         // Hình đã cắt khít, mỗi chỗ hiện một bộ id riêng (để hình bị ẩn ở chỗ này không làm mất màu ở chỗ khác)
         const fxCache = {};
@@ -10088,7 +10137,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     probe.remove();
                     if (bb.width > 0) {
                         const p = 1.5;
-                        html = html.replace('viewBox="0 0 100 100"', `viewBox="${(bb.x - p).toFixed(1)} ${(bb.y - p).toFixed(1)} ${(bb.width + 2 * p).toFixed(1)} ${(bb.height + 2 * p).toFixed(1)}"`);
+                        html = html.replace(/viewBox="0 0 100 1[01]0"/, `viewBox="${(bb.x - p).toFixed(1)} ${(bb.y - p).toFixed(1)} ${(bb.width + 2 * p).toFixed(1)} ${(bb.height + 2 * p).toFixed(1)}"`);
                     }
                 } catch (e) {}
                 fxCache[key] = html;
