@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
-    <link rel="manifest" href="/manifest.webmanifest?v=11">
+    <link rel="manifest" href="/manifest.webmanifest?v=12">
     <meta name="theme-color" content="#eef7f1">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
@@ -38,8 +38,8 @@
 })();
 </script>
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="icon" type="image/png" href="/icons/favicon.png?v=11">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=11">
+    <link rel="icon" type="image/png" href="/icons/favicon.png?v=12">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=12">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="A.I Store">
@@ -2974,6 +2974,12 @@ html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white.bg-white {
     border: 2px solid rgba(255,255,255,.9) !important;
     box-shadow: inset 0 1px 2px #fff, inset 0 0 30px rgba(255,255,255,.35), -22px -16px 50px -18px rgba(130,145,255,.40), 22px 22px 56px -18px rgba(255,140,185,.36), 0 40px 80px -30px rgba(50, 40, 100, .40) !important;
 }
+
+/* 2 nút chuông + giao diện ở cột trái: icon màu theo logo, dịch sang trái */
+aside .side-tools { margin-right: 10px; }
+html body aside .side-tools #btn-notifications#btn-notifications i { color: #f5a524 !important; }
+html body aside .side-tools button.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn i, html body aside .side-tools button.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn * { color: #4f8ee8 !important; }
+html body aside .side-tools button:hover i { filter: brightness(1.1); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3020,11 +3026,11 @@ html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white.bg-white {
             <div class="flex items-center space-x-2.5 pb-2.5 border-b border-slate-100 shrink-0">
                 <!-- Logo A.I Store (bản sáng / bản tối) + nhãn phiên bản -->
                 <div class="brand-logo relative flex-1 min-w-0 flex items-center pl-6">
-                    <img src="/icons/logo-wide.png?v=5" alt="A.I Store - Bán hàng" class="logo-light h-[72px] w-auto object-contain">
-                    <img src="/icons/logo-wide-dark.png?v=5" alt="A.I Store - Bán hàng" class="logo-dark h-[72px] w-auto object-contain">
+                    <img src="/icons/logo-wide.png?v=6" alt="A.I Store - Bán hàng" class="logo-light h-[72px] w-auto object-contain">
+                    <img src="/icons/logo-wide-dark.png?v=6" alt="A.I Store - Bán hàng" class="logo-dark h-[72px] w-auto object-contain">
                 </div>
                 <!-- 2 nút xếp dọc: chuông thông báo (trên), giao diện sáng / tối (dưới) -->
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                <div class="side-tools flex flex-col items-center gap-1.5 shrink-0">
                     <button id="btn-notifications" onclick="openNotificationsModal()" title="Xem thông báo" class="w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition">
                         <i class="fa-regular fa-bell text-[15px]"></i>
                         <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[9px] font-black rounded-full flex items-center justify-center hidden animate-pulse shadow-sm ring-2 ring-white">0</span>
@@ -3140,8 +3146,7 @@ html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white.bg-white {
     <!-- THANH TRÊN (điện thoại) -->
     <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-3 py-2 flex items-center gap-2.5">
         <div class="brand-logo relative flex items-center flex-1 min-w-0 pl-6">
-            <img src="/icons/logo-wide.png?v=5" alt="A.I Store - Bán hàng" class="logo-light h-[44px] w-auto object-contain">
-            <img src="/icons/logo-wide-dark.png?v=5" alt="A.I Store - Bán hàng" class="logo-dark h-[44px] w-auto object-contain">
+                        <img src="/icons/logo-ngang.png?v=1" alt="A.I Store - Bán hàng" class="h-[46px] w-auto object-contain">
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
         <button type="button" onclick="openThemeMenu(this)" class="theme-btn relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
@@ -9390,7 +9395,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Hiện thông báo của hệ điều hành (có tiếng + chấm/số trên biểu tượng app Android)
         function showSystemNotification(title, body, tag) {
             if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-            const opts = { body, tag, renotify: true, icon: '/icons/icon-192.png?v=11', badge: '/icons/icon-192.png?v=11', vibrate: [150, 80, 150], silent: !isSoundOn() };
+            const opts = { body, tag, renotify: true, icon: '/icons/icon-192.png?v=12', badge: '/icons/icon-192.png?v=12', vibrate: [150, 80, 150], silent: !isSoundOn() };
             if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
                 navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => {});
             } else {
