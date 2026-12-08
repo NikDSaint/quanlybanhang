@@ -2879,6 +2879,24 @@ html:not(.dark) body.app-bg::before {
             linear-gradient(180deg, #f1f8f3 0%, #f4f6f8 45%, #f5f0f7 75%, #eff3fa 100%) !important;
     }
 }
+
+/* Thêm mint + xanh lá tán rộng ở khu vực trung tâm */
+html:not(.dark) body.app-bg::after {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(42% 30% at 40% 36%, rgba(150, 235, 210, .34) 0%, rgba(150, 235, 210, 0) 72%),
+        radial-gradient(38% 34% at 62% 52%, rgba(150, 220, 160, .30) 0%, rgba(150, 220, 160, 0) 72%),
+        radial-gradient(30% 26% at 30% 60%, rgba(170, 240, 220, .26) 0%, rgba(170, 240, 220, 0) 72%),
+        radial-gradient(28% 24% at 72% 32%, rgba(185, 235, 175, .24) 0%, rgba(185, 235, 175, 0) 72%);
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::after {
+        background:
+            radial-gradient(90% 20% at 30% 34%, rgba(150, 235, 210, .34) 0%, rgba(150, 235, 210, 0) 72%),
+            radial-gradient(90% 22% at 80% 48%, rgba(150, 220, 160, .30) 0%, rgba(150, 220, 160, 0) 72%),
+            radial-gradient(80% 18% at 20% 62%, rgba(170, 240, 220, .26) 0%, rgba(170, 240, 220, 0) 72%);
+    }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
