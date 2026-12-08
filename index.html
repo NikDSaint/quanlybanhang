@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A.I Store - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
-    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="manifest" href="/manifest.webmanifest?v=11">
     <meta name="theme-color" content="#f8eee4">
     <script>
 /* ===== Chế độ sáng / tối: 'auto' (19h tối -> 7h sáng tự bật tối), 'light', 'dark' ===== */
@@ -38,8 +38,8 @@
 })();
 </script>
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="icon" type="image/png" href="/icons/favicon.png">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=10">
+    <link rel="icon" type="image/png" href="/icons/favicon.png?v=11">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=11">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="A.I Store">
@@ -2849,6 +2849,9 @@ html body.app-bg .btn-sell.btn-sell.btn-sell.btn-sell i, html:not(.dark) body .b
 body.wx-frost .sw-card .sw-fx-in svg, body.wx-frost .sw-card .sw-fx svg { filter: none !important; }
 .wx-day .ic .wx-fx { height: 24px; max-width: 36px; }
 .wx-day .ic .wx-fx svg { max-width: 36px; }
+
+/* điện thoại: icon thời tiết to hơn */
+body.wx-frost .sw-card .sw-fx-in.sw-mbig, .sw-card .sw-fx-in.sw-mbig { height: 1.3em !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -2895,8 +2898,8 @@ body.wx-frost .sw-card .sw-fx-in svg, body.wx-frost .sw-card .sw-fx svg { filter
             <div class="flex items-center space-x-2.5 pb-2.5 border-b border-slate-100 shrink-0">
                 <!-- Logo A.I Store (bản sáng / bản tối) + nhãn phiên bản -->
                 <div class="brand-logo relative flex-1 min-w-0 flex items-center pl-6">
-                    <img src="/icons/logo-wide.png?v=4" alt="A.I Store - Bán hàng" class="logo-light h-[72px] w-auto object-contain">
-                    <img src="/icons/logo-wide-dark.png?v=4" alt="A.I Store - Bán hàng" class="logo-dark h-[72px] w-auto object-contain">
+                    <img src="/icons/logo-wide.png?v=5" alt="A.I Store - Bán hàng" class="logo-light h-[72px] w-auto object-contain">
+                    <img src="/icons/logo-wide-dark.png?v=5" alt="A.I Store - Bán hàng" class="logo-dark h-[72px] w-auto object-contain">
                 </div>
                 <!-- 2 nút xếp dọc: chuông thông báo (trên), giao diện sáng / tối (dưới) -->
                 <div class="flex flex-col items-center gap-1.5 shrink-0">
@@ -3015,8 +3018,8 @@ body.wx-frost .sw-card .sw-fx-in svg, body.wx-frost .sw-card .sw-fx svg { filter
     <!-- THANH TRÊN (điện thoại) -->
     <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-3 py-2 flex items-center gap-2.5">
         <div class="brand-logo relative flex items-center flex-1 min-w-0 pl-6">
-            <img src="/icons/logo-wide.png?v=4" alt="A.I Store - Bán hàng" class="logo-light h-[44px] w-auto object-contain">
-            <img src="/icons/logo-wide-dark.png?v=4" alt="A.I Store - Bán hàng" class="logo-dark h-[44px] w-auto object-contain">
+            <img src="/icons/logo-wide.png?v=5" alt="A.I Store - Bán hàng" class="logo-light h-[44px] w-auto object-contain">
+            <img src="/icons/logo-wide-dark.png?v=5" alt="A.I Store - Bán hàng" class="logo-dark h-[44px] w-auto object-contain">
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
         <button type="button" onclick="openThemeMenu(this)" class="theme-btn relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
@@ -9265,7 +9268,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Hiện thông báo của hệ điều hành (có tiếng + chấm/số trên biểu tượng app Android)
         function showSystemNotification(title, body, tag) {
             if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-            const opts = { body, tag, renotify: true, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', vibrate: [150, 80, 150], silent: !isSoundOn() };
+            const opts = { body, tag, renotify: true, icon: '/icons/icon-192.png?v=11', badge: '/icons/icon-192.png?v=11', vibrate: [150, 80, 150], silent: !isSoundOn() };
             if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
                 navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => {});
             } else {
