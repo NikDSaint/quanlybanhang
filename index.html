@@ -2793,6 +2793,40 @@ html:not(.dark) body.app-bg::before {
             linear-gradient(180deg, #fbf1e6 0%, #f6ece2 50%, #f5eeee 100%) !important;
     }
 }
+
+/* Nền: thêm ánh hồng tím + xanh nhạt ở giữa và nửa dưới */
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(38% 34% at 8% 6%, rgba(255, 120, 110, .55) 0%, rgba(255, 120, 110, 0) 70%),
+        radial-gradient(34% 32% at 92% 10%, rgba(255, 205, 80, .65) 0%, rgba(255, 205, 80, 0) 70%),
+        radial-gradient(36% 30% at 46% 48%, rgba(240, 170, 225, .32) 0%, rgba(240, 170, 225, 0) 70%),
+        radial-gradient(40% 36% at 84% 60%, rgba(150, 200, 255, .36) 0%, rgba(150, 200, 255, 0) 70%),
+        radial-gradient(36% 34% at 14% 70%, rgba(255, 186, 120, .50) 0%, rgba(255, 186, 120, 0) 70%),
+        radial-gradient(40% 34% at 36% 92%, rgba(205, 175, 255, .36) 0%, rgba(205, 175, 255, 0) 70%),
+        radial-gradient(34% 30% at 76% 96%, rgba(255, 175, 215, .34) 0%, rgba(255, 175, 215, 0) 70%),
+        radial-gradient(30% 28% at 58% 76%, rgba(160, 215, 250, .30) 0%, rgba(160, 215, 250, 0) 70%),
+        linear-gradient(160deg, #fbf3ea 0%, #f6ece2 40%, #f4ecf2 72%, #f0edf6 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            radial-gradient(90% 22% at 0% 2%, rgba(255, 120, 110, .55) 0%, rgba(255, 120, 110, 0) 70%),
+            radial-gradient(80% 22% at 100% 6%, rgba(255, 205, 80, .65) 0%, rgba(255, 205, 80, 0) 70%),
+            radial-gradient(90% 22% at 30% 42%, rgba(240, 170, 225, .32) 0%, rgba(240, 170, 225, 0) 70%),
+            radial-gradient(90% 24% at 100% 54%, rgba(150, 200, 255, .36) 0%, rgba(150, 200, 255, 0) 70%),
+            radial-gradient(90% 22% at 0% 70%, rgba(255, 186, 120, .45) 0%, rgba(255, 186, 120, 0) 70%),
+            radial-gradient(90% 22% at 20% 94%, rgba(205, 175, 255, .36) 0%, rgba(205, 175, 255, 0) 70%),
+            radial-gradient(90% 22% at 100% 86%, rgba(255, 175, 215, .34) 0%, rgba(255, 175, 215, 0) 70%),
+            linear-gradient(180deg, #fbf1e6 0%, #f6ece2 40%, #f4ecf2 72%, #f0edf6 100%) !important;
+    }
+}
+
+/* Thấu kính chỉ bẻ cong icon: chữ nổi lên trên viên kính nên luôn sắc nét */
+html.lg-refract #mobile-nav button.mnav-btn span, html.lg-refract #side-nav > button[id] span { position: relative; z-index: 4 !important; }
+html.lg-refract #mobile-nav button.mnav-btn i, html.lg-refract #side-nav > button[id] i { position: relative; z-index: 1; }
+html.lg-refract:not(.dark):not(.lg-solid) body #mobile-nav#mobile-nav button.mnav-btn,
+html.lg-refract:not(.dark):not(.lg-solid) body #side-nav#side-nav > button[id] { z-index: auto !important; isolation: auto !important; }
+html.lg-refract:not(.dark):not(.lg-solid) body :is(#mobile-nav, #side-nav) .nav-thumb { pointer-events: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
