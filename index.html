@@ -3050,6 +3050,19 @@ html.dark body .fixed.inset-0.fixed.inset-0:has(> div > div.bg-white) {
 html body .fixed.inset-0:not(.hidden):has(> div.bg-white) { animation: gmFade .22s ease-out; }
 html body .fixed.inset-0:not(.hidden) > div.bg-white { animation: gmPop .28s cubic-bezier(.2, .9, .3, 1.15); }
 @media (prefers-reduced-motion: reduce) { html body .fixed.inset-0, html body .fixed.inset-0 > div.bg-white { animation: none !important; } }
+
+/* điện thoại: icon trên thanh đầu có màu */
+html body header .m-tool-bell.m-tool-bell i, html body header .m-tool-bell.m-tool-bell i * { color: #f5a524 !important; }
+html body header button.m-tool-theme.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn i, html body header button.m-tool-theme.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn * { color: #4f8ee8 !important; }
+html body header .m-tool-out.m-tool-out i { color: #f43f5e !important; }
+/* máy tính: 2 nút chuông + giao diện dịch thêm sang trái */
+aside .side-tools.side-tools { margin-right: 20px; }
+/* ảnh đại diện */
+.has-avatar { padding: 0 !important; background: #fff !important; }
+.has-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.av-cam { background: linear-gradient(180deg, #fff, #f1f3ff) !important; border: 1.5px solid #fff !important; box-shadow: 0 4px 10px -4px rgba(60, 50, 120, .45) !important; color: #6366f1 !important; }
+html.dark .av-cam { background: #2a2a35 !important; border-color: #3a3a48 !important; color: #a5b4fc !important; }
+html body aside #btn-auth-action#btn-auth-action i { color: #f43f5e !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3219,13 +3232,13 @@ html body .fixed.inset-0:not(.hidden) > div.bg-white { animation: gmPop .28s cub
                         <img src="/icons/logo-ngang.png?v=1" alt="A.I Store - Bán hàng" class="h-[46px] w-auto object-contain">
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
-        <button type="button" onclick="openThemeMenu(this)" class="theme-btn relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
-        <button onclick="openNotificationsModal()" class="relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Thông báo">
+        <button type="button" onclick="openThemeMenu(this)" class="theme-btn m-tool-theme relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button onclick="openNotificationsModal()" class="m-tool-bell relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Thông báo">
             <i class="fa-regular fa-bell"></i>
             <span id="m-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-rose-500 text-white text-[9px] font-black rounded-full items-center justify-center">0</span>
         </button>
         <button onclick="openProfileModal()" id="m-user-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-black text-sm flex items-center justify-center" title="Tài khoản của bạn">A</button>
-        <button onclick="handleAuthActionClick()" class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket text-sm"></i></button>
+        <button onclick="handleAuthActionClick()" class="m-tool-out w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket text-sm"></i></button>
     </header>
 
     <!-- THANH ĐIỀU HƯỚNG DƯỚI (điện thoại) -->
@@ -4119,12 +4132,14 @@ html body .fixed.inset-0:not(.hidden) > div.bg-white { animation: gmPop .28s cub
             <div id="prof-content-info" class="p-6 overflow-y-auto custom-scrollbar space-y-4">
                 <form id="form-update-profile" onsubmit="handleUpdateProfileSubmit(event)" class="space-y-4">
                     <div class="flex items-center space-x-3 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
-                        <div id="prof-card-avatar" class="w-12 h-12 rounded-xl bg-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-sm">
-                            A
+                        <div class="relative shrink-0">
+                            <button type="button" id="prof-card-avatar" onclick="pickAvatar(window.__avatarTarget)" title="Đổi ảnh đại diện" class="no-glass w-14 h-14 rounded-2xl bg-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-sm overflow-hidden">A</button>
+                            <button type="button" onclick="pickAvatar(window.__avatarTarget)" title="Đổi ảnh đại diện" class="av-cam absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center"><i class="fa-solid fa-camera text-[10px]"></i></button>
                         </div>
                         <div class="min-w-0 flex-1">
                             <p id="prof-card-name" class="font-extrabold text-slate-800 text-sm truncate">Saint Niky</p>
                             <p id="prof-card-email" class="text-xs text-slate-500 truncate">saint.niky@gmail.com</p>
+                            <button type="button" onclick="setAvatar(window.__avatarTarget, '')" class="av-del no-glass hidden ml-1 text-[10px] font-bold text-rose-500 hover:underline align-middle">Xoá ảnh</button>
                             <span id="prof-card-role" class="mt-1 inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 uppercase">
                                 CHỦ CỬA HÀNG
                             </span>
@@ -4907,6 +4922,17 @@ html body .fixed.inset-0:not(.hidden) > div.bg-white { animation: gmPop .28s cub
 
             <form id="edit-staff-form" onsubmit="handleEditStaffSubmit(event)" class="p-6 space-y-3.5 overflow-y-auto custom-scrollbar">
                 <input type="hidden" id="edit-staff-id">
+                <div id="edit-staff-avatar-row" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="relative shrink-0">
+                        <button type="button" id="edit-staff-avatar" onclick="pickAvatar(document.getElementById('edit-staff-id').value)" class="no-glass w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white font-black text-xl flex items-center justify-center overflow-hidden" title="Đổi ảnh đại diện">A</button>
+                        <button type="button" onclick="pickAvatar(document.getElementById('edit-staff-id').value)" class="av-cam absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center" title="Đổi ảnh"><i class="fa-solid fa-camera text-[10px]"></i></button>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-slate-700">Ảnh đại diện</p>
+                        <p class="text-[11px] text-slate-500">Bấm vào ảnh để chọn ảnh mới</p>
+                        <button type="button" id="edit-staff-avatar-del" onclick="setAvatar(document.getElementById('edit-staff-id').value, '')" class="no-glass hidden text-[11px] font-bold text-rose-500 hover:underline">Xoá ảnh</button>
+                    </div>
+                </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Họ Và Tên Hiển Thị <span class="text-rose-500">*</span></label>
@@ -5608,7 +5634,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                                     password: data.password || '',
                                     role: data.role || 'staff',
                                     manager_id: data.manager_id || '',
-                                    manager_name: data.manager_name || ''
+                                    manager_name: data.manager_name || '',
+                                    avatar: data.avatar || ''
                                 });
                             }
                         });
@@ -6087,6 +6114,70 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             renderApp();
         }
 
+        // ===== Ảnh đại diện: lưu dạng ảnh nhỏ (JPEG 160px) trong tài khoản staff_accounts =====
+        function avatarOf(u) {
+            if (!u) return '';
+            const acc = getStaffAccounts().find(a => a.id === u.id || (u.email && a.email && a.email.toLowerCase() === String(u.email).toLowerCase()));
+            return (acc && acc.avatar) || u.avatar || '';
+        }
+        window.avatarInner = function (u) {
+            const url = avatarOf(u);
+            return url ? `<img src="${url}" alt="" class="w-full h-full object-cover">` : escapeHtml(((u && u.full_name) || '?').charAt(0).toUpperCase());
+        };
+        function avatarInner(u) { return window.avatarInner(u); }
+        function paintAvatar(el, name, url) {
+            if (url) { el.innerHTML = `<img src="${url}" alt="" class="w-full h-full object-cover">`; el.classList.add('has-avatar'); }
+            else { el.textContent = (name || '?').charAt(0).toUpperCase(); el.classList.remove('has-avatar'); }
+        }
+        // chọn ảnh -> cắt vuông giữa, thu nhỏ 160px, nén JPEG
+        function shrinkAvatar(file) {
+            return new Promise((resolve, reject) => {
+                const fr = new FileReader();
+                fr.onerror = reject;
+                fr.onload = () => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const S = 160, m = Math.min(img.width, img.height);
+                        const c = document.createElement('canvas'); c.width = S; c.height = S;
+                        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S);
+                        g.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+                        resolve(c.toDataURL('image/jpeg', 0.82));
+                    };
+                    img.src = fr.result;
+                };
+                fr.readAsDataURL(file);
+            });
+        }
+        // Ai được đổi: chính chủ tài khoản, hoặc chủ cửa hàng
+        function canEditAvatar(targetId) {
+            if (!currentUserProfile || !targetId) return false;
+            return targetId === currentUserProfile.id || getPermissions().isOwner;
+        }
+        window.pickAvatar = function (targetId) {
+            if (!canEditAvatar(targetId)) { showToast('Bạn không có quyền đổi ảnh tài khoản này', 'error'); return; }
+            const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+            inp.onchange = async () => {
+                const f = inp.files && inp.files[0]; if (!f) return;
+                try {
+                    const url = await shrinkAvatar(f);
+                    await window.setAvatar(targetId, url);
+                } catch (e) { showToast('Không đọc được ảnh này', 'error'); }
+            };
+            inp.click();
+        };
+        window.setAvatar = async function (targetId, url) {
+            if (!canEditAvatar(targetId)) return;
+            const res = await saveAccount(targetId, { avatar: url || '' });
+            if (currentUserProfile && currentUserProfile.id === targetId) currentUserProfile.avatar = url || '';
+            updateUserUI();
+            const acc = getStaffAccounts().find(a => a.id === targetId);
+            document.querySelectorAll(`[data-avatar-for="${targetId}"]`).forEach(el => paintAvatar(el, acc ? acc.full_name : '', url));
+            if (typeof window.loadProfilesList === 'function' && currentTab === 'management') window.loadProfilesList();
+            if (typeof renderApp === 'function') renderApp();
+            if (res) showToast(res.cloudOk ? (url ? 'Đã đổi ảnh đại diện' : 'Đã xoá ảnh đại diện') : 'Đã đổi trên máy, chưa lưu được lên Firebase', res.cloudOk ? 'success' : 'error');
+        };
+
         function updateUserUI() {
             const avatarEl = document.getElementById('user-avatar');
             const nameEl = document.getElementById('user-name-display');
@@ -6099,7 +6190,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
             const displayName = currentUserProfile?.full_name || (currentUser ? 'Người dùng' : 'Chưa đăng nhập');
 
-            if (avatarEl) avatarEl.innerText = displayName.charAt(0).toUpperCase();
+            if (avatarEl) paintAvatar(avatarEl, displayName, avatarOf(currentUserProfile));
             if (nameEl) nameEl.innerText = displayName;
 
             if (roleBadgeEl) {
@@ -6129,7 +6220,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const mMgmt = document.getElementById('mnav-management');
             if (mMgmt) mMgmt.style.display = perm.canViewManagementTab ? 'flex' : 'none';
             const mAvatar = document.getElementById('m-user-avatar');
-            if (mAvatar) mAvatar.innerText = displayName.charAt(0).toUpperCase();
+            if (mAvatar) paintAvatar(mAvatar, displayName, avatarOf(currentUserProfile));
             if (btnAddProduct) btnAddProduct.style.display = perm.canAddEditProduct ? 'flex' : 'none';
             if (btnAddPartnerProduct) btnAddPartnerProduct.style.display = perm.canAddEditProduct ? 'flex' : 'none';
             const btnImportCsv = document.getElementById('btn-import-csv');
@@ -6269,7 +6360,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const emailEl = document.getElementById('prof-card-email');
             const roleBadge = document.getElementById('prof-card-role');
 
-            if (avatarEl) avatarEl.innerText = name.charAt(0).toUpperCase();
+            if (avatarEl) paintAvatar(avatarEl, name, avatarOf(currentUserProfile));
+            window.__avatarTarget = currentUserProfile?.id || '';
+            document.querySelectorAll('#profile-modal .av-del').forEach(b => b.classList.toggle('hidden', !avatarOf(currentUserProfile)));
             if (nameEl) nameEl.innerText = name;
             if (emailEl) emailEl.innerText = email;
             if (roleBadge) roleBadge.innerText = roleName;
@@ -7306,7 +7399,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 <div onclick="toggleCommStaffDetail('${encodeURIComponent(pp.name)}')" title="Bấm để ${open ? 'thu gọn' : 'xem theo tháng'}" class="bg-white rounded-2xl border ${open ? 'border-indigo-300 ring-2 ring-indigo-100' : (isMe ? 'border-purple-300' : 'border-slate-200/80')} p-4 shadow-sm hover:shadow-md transition cursor-pointer select-none self-start">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                         <div class="flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-lg ${isMe ? 'bg-purple-600 text-white' : 'bg-indigo-50 text-indigo-600'} font-black flex items-center justify-center text-xs">${escapeHtml(pp.name.charAt(0).toUpperCase())}</div>
+                            <div class="w-8 h-8 rounded-lg ${isMe ? 'bg-purple-600 text-white' : 'bg-indigo-50 text-indigo-600'} font-black flex items-center justify-center text-xs overflow-hidden">${avatarInner(acc || { full_name: pp.name })}</div>
                             <div>
                                 <h4 class="font-extrabold text-slate-800 text-sm">${escapeHtml(pp.name)}${isMe ? ' <span class="text-[9px] px-1.5 rounded bg-purple-100 text-purple-700 font-bold align-middle">Bạn</span>' : ''}</h4>
                                 <span class="text-[9px] font-bold px-1.5 rounded ${roleColor} uppercase tracking-wider">${roleLabel}</span>
@@ -8590,7 +8683,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return `
                 <div class="p-3.5">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${avatarCls} text-white font-black flex items-center justify-center shrink-0">${escapeHtml((u.full_name || '?').charAt(0).toUpperCase())}</div>
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${avatarCls} text-white font-black flex items-center justify-center shrink-0 overflow-hidden">${avatarInner(u)}</div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-[15px] font-extrabold text-slate-900">${escapeHtml(u.full_name)}</span>
@@ -8628,6 +8721,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return `
                     <tr class="hover:bg-slate-50 transition">
                         <td class="py-3 px-4 font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-500 text-white text-xs font-black flex items-center justify-center shrink-0 overflow-hidden">${avatarInner(u)}</span>
                             <span>${escapeHtml(u.full_name)}</span>
                             ${isCurrent ? '<span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Bạn</span>' : ''}
                         </td>
@@ -8695,6 +8789,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (selRole) selRole.value = user.role || 'staff';
             if (selMgr) selMgr.value = user.manager_id || '';
             if (mgrWrapper) mgrWrapper.style.display = (user.role === 'staff') ? 'block' : 'none';
+            const avBtn = document.getElementById('edit-staff-avatar');
+            if (avBtn) { avBtn.setAttribute('data-avatar-for', user.id); paintAvatar(avBtn, user.full_name, avatarOf(user)); }
+            const avRow = document.getElementById('edit-staff-avatar-row');
+            if (avRow) avRow.style.display = canEditAvatar(user.id) ? '' : 'none';
+            const avDel = document.getElementById('edit-staff-avatar-del');
+            if (avDel) avDel.classList.toggle('hidden', !avatarOf(user));
 
             const modal = document.getElementById('edit-staff-modal');
             if (modal) {
