@@ -9660,11 +9660,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         // ===== KHU KỸ THUẬT: app hỗ trợ theo hãng (Firestore: tech_tools) =====
-        const TECH_BRANDS = ['Khác', 'Xiaomi', 'Oppo', 'Vivo', 'Honor', 'iPhone'];
-        const TECH_BRAND_COLOR = { 'Khác': '#8b5cf6', Xiaomi: '#f97316', Oppo: '#16a34a', Vivo: '#2563eb', Honor: '#0891b2', iPhone: '#334155' };
+        const TECH_BRANDS = ['Chung', 'Xiaomi', 'Oppo', 'Vivo', 'Honor', 'iPhone'];
+        const TECH_BRAND_COLOR = { 'Chung': '#8b5cf6', Xiaomi: '#f97316', Oppo: '#16a34a', Vivo: '#2563eb', Honor: '#0891b2', iPhone: '#334155' };
         const LOCAL_TECH_KEY = 'aistore_tech_tools_v1';
         let techTools = [];
-        try { techTools = JSON.parse(localStorage.getItem(LOCAL_TECH_KEY) || '[]'); if (!Array.isArray(techTools)) techTools = []; } catch (e) { techTools = []; }
+        try { techTools = JSON.parse(localStorage.getItem(LOCAL_TECH_KEY) || '[]'); if (!Array.isArray(techTools)) techTools = []; techTools.forEach(t => { if (t.brand === 'Khác') t.brand = 'Chung'; }); } catch (e) { techTools = []; }
         let techBrand = localStorage.getItem('aistore_tech_brand') || 'all';
         if (!TECH_BRANDS.includes(techBrand) && techBrand !== 'warranty' && techBrand !== 'all') techBrand = 'all';
         // Trang tra cứu bảo hành chính thức (mở tab mới). tone: màu ô kính; dark: chữ tối cho nền vàng
@@ -9707,7 +9707,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     const list = [];
                     snapshot.forEach(d => {
                         const x = d.data();
-                        list.push({ id: d.id, brand: x.brand || 'Xiaomi', name: x.name || '', link: x.link || '', note: x.note || '', guide: x.guide || '', created_at: x.created_at || '', updated_by: x.updated_by || '' });
+                        list.push({ id: d.id, brand: (x.brand === 'Khác' ? 'Chung' : x.brand) || 'Xiaomi', name: x.name || '', link: x.link || '', note: x.note || '', guide: x.guide || '', created_at: x.created_at || '', updated_by: x.updated_by || '' });
                     });
                     techTools = list;
                     localStorage.setItem(LOCAL_TECH_KEY, JSON.stringify(techTools));
@@ -9801,7 +9801,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const sel = document.getElementById('tech-brand');
             sel.innerHTML = TECH_BRANDS.map(b => `<option value="${b}">${b}</option>`).join('');
             document.getElementById('tech-id').value = t ? t.id : '';
-            sel.value = t ? t.brand : (TECH_BRANDS.includes(techBrand) ? techBrand : 'Khác');
+            sel.value = t ? t.brand : (TECH_BRANDS.includes(techBrand) ? techBrand : 'Chung');
             document.getElementById('tech-name').value = t?.name || '';
             document.getElementById('tech-link').value = t?.link || '';
             document.getElementById('tech-note').value = t?.note || '';
