@@ -3063,6 +3063,8 @@ aside .side-tools.side-tools { margin-right: 20px; }
 .av-cam { background: linear-gradient(180deg, #fff, #f1f3ff) !important; border: 1.5px solid #fff !important; box-shadow: 0 4px 10px -4px rgba(60, 50, 120, .45) !important; color: #6366f1 !important; }
 html.dark .av-cam { background: #2a2a35 !important; border-color: #3a3a48 !important; color: #a5b4fc !important; }
 html body aside #btn-auth-action#btn-auth-action i { color: #f43f5e !important; }
+
+@media (max-width: 767px) { #tech-brand-tabs#tech-brand-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } #tech-brand-tabs .mg-sub { font-size: 11.5px; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -9658,13 +9660,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         // ===== KHU KỸ THUẬT: app hỗ trợ theo hãng (Firestore: tech_tools) =====
-        const TECH_BRANDS = ['Xiaomi', 'Oppo', 'Vivo', 'Honor', 'iPhone'];
-        const TECH_BRAND_COLOR = { Xiaomi: '#f97316', Oppo: '#16a34a', Vivo: '#2563eb', Honor: '#0891b2', iPhone: '#334155' };
+        const TECH_BRANDS = ['Khác', 'Xiaomi', 'Oppo', 'Vivo', 'Honor', 'iPhone'];
+        const TECH_BRAND_COLOR = { 'Khác': '#8b5cf6', Xiaomi: '#f97316', Oppo: '#16a34a', Vivo: '#2563eb', Honor: '#0891b2', iPhone: '#334155' };
         const LOCAL_TECH_KEY = 'aistore_tech_tools_v1';
         let techTools = [];
         try { techTools = JSON.parse(localStorage.getItem(LOCAL_TECH_KEY) || '[]'); if (!Array.isArray(techTools)) techTools = []; } catch (e) { techTools = []; }
-        let techBrand = localStorage.getItem('aistore_tech_brand') || 'Xiaomi';
-        if (!TECH_BRANDS.includes(techBrand) && techBrand !== 'warranty') techBrand = 'Xiaomi';
+        let techBrand = localStorage.getItem('aistore_tech_brand') || 'all';
+        if (!TECH_BRANDS.includes(techBrand) && techBrand !== 'warranty' && techBrand !== 'all') techBrand = 'all';
         // Trang tra cứu bảo hành chính thức (mở tab mới). tone: màu ô kính; dark: chữ tối cho nền vàng
         const WARRANTY_LINKS = [
             { name: 'Thế Giới Di Động', sub: 'thegioididong.com', url: 'https://www.thegioididong.com/bao-hanh', tone: '#f5c400', dark: true },
@@ -9732,7 +9734,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const isWr = techBrand === 'warranty';
             document.getElementById('btn-add-tech')?.classList.toggle('hidden', !editable || isWr);
             const sInp = document.getElementById('tech-search'); if (sInp) sInp.placeholder = isWr ? 'Tìm hãng...' : 'Tìm app...';
-            tabs.innerHTML = TECH_BRANDS.map(b => {
+            const isAll = techBrand === 'all';
+            tabs.innerHTML = `<button type="button" onclick="switchTechBrand('all')" class="mg-sub ${isAll && !kw ? 'on' : ''}"><i class="fa-solid fa-layer-group text-indigo-500"></i><span>Tổng hợp</span>${techTools.length ? `<span class="t-count text-[10px] font-black text-slate-400">${techTools.length}</span>` : ''}</button>` + TECH_BRANDS.map(b => {
                 const n = techTools.filter(t => t.brand === b).length;
                 return `<button type="button" onclick="switchTechBrand('${b}')" class="mg-sub ${b === techBrand && !kw ? 'on' : ''}"><span class="w-2 h-2 rounded-full" style="background:${TECH_BRAND_COLOR[b]}"></span><span>${b}</span>${n ? `<span class="t-count text-[10px] font-black text-slate-400">${n}</span>` : ''}</button>`;
             }).join('') + `<button type="button" onclick="switchTechBrand('warranty')" class="mg-sub mg-sub-wr ${isWr ? 'on' : ''}"><i class="fa-solid fa-shield-halved text-emerald-600"></i><span class="wr-long">Check bảo hành</span><span class="wr-short">Bảo hành</span></button>`;
@@ -9741,11 +9744,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             // đang tìm: tìm trên mọi hãng
             const items = techTools.filter(t => kw
                 ? [t.name, t.note, t.guide, t.brand, t.link].some(v => (v || '').toLowerCase().includes(kw))
-                : t.brand === techBrand).sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+                : (isAll || t.brand === techBrand)).sort((a, b) => a.name.localeCompare(b.name, 'vi'));
             if (!items.length) {
                 list.innerHTML = `<div class="col-span-full p-8 bg-white rounded-2xl border border-slate-200/80 text-center text-slate-400 text-xs font-semibold">
-                    ${kw ? 'Không tìm thấy app nào.' : `Chưa có app hỗ trợ cho ${techBrand}.`}
-                    ${!kw && editable ? `<div class="mt-3"><button onclick="openTechModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>Thêm app cho ${techBrand}</button></div>` : ''}</div>`;
+                    ${kw ? 'Không tìm thấy app nào.' : (isAll ? 'Chưa có app hỗ trợ nào.' : `Chưa có app hỗ trợ cho mục ${techBrand}.`)}
+                    ${!kw && editable ? `<div class="mt-3"><button onclick="openTechModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i>${isAll ? 'Thêm app' : `Thêm app cho ${techBrand}`}</button></div>` : ''}</div>`;
                 return;
             }
             list.innerHTML = items.map(t => {
@@ -9758,7 +9761,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
                                     <p class="font-black text-slate-900 text-sm leading-tight break-words">${escapeHtml(t.name)}</p>
-                                    ${kw ? `<span class="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md text-white" style="background:${TECH_BRAND_COLOR[t.brand] || '#64748b'}">${escapeHtml(t.brand)}</span>` : ''}
+                                    ${kw || isAll ? `<span class="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md text-white" style="background:${TECH_BRAND_COLOR[t.brand] || '#64748b'}">${escapeHtml(t.brand)}</span>` : ''}
                                 </div>
                                 ${editable ? `<div class="flex gap-1 shrink-0">
                                     <button type="button" onclick="openTechModal('${t.id}')" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center" title="Sửa"><i class="fa-solid fa-pen text-[11px]"></i></button>
@@ -9798,7 +9801,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const sel = document.getElementById('tech-brand');
             sel.innerHTML = TECH_BRANDS.map(b => `<option value="${b}">${b}</option>`).join('');
             document.getElementById('tech-id').value = t ? t.id : '';
-            sel.value = t ? t.brand : techBrand;
+            sel.value = t ? t.brand : (TECH_BRANDS.includes(techBrand) ? techBrand : 'Khác');
             document.getElementById('tech-name').value = t?.name || '';
             document.getElementById('tech-link').value = t?.link || '';
             document.getElementById('tech-note').value = t?.note || '';
@@ -9828,7 +9831,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!rec.name || !rec.link) { showToast('Cần nhập tên app và link tải', 'error'); return; }
             techTools = techTools.filter(x => x.id !== id).concat([rec]);
             localStorage.setItem(LOCAL_TECH_KEY, JSON.stringify(techTools));
-            techBrand = rec.brand; localStorage.setItem('aistore_tech_brand', techBrand);
+            if (techBrand !== 'all') { techBrand = rec.brand; localStorage.setItem('aistore_tech_brand', techBrand); }
             window.closeTechModal(); window.renderTechView();
             try {
                 await setDoc(doc(db, 'tech_tools', id), { ...rec, updated_at: new Date().toISOString() }, { merge: true });
