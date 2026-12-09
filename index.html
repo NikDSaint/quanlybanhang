@@ -2980,6 +2980,55 @@ aside .side-tools { margin-right: 10px; }
 html body aside .side-tools #btn-notifications#btn-notifications i { color: #f5a524 !important; }
 html body aside .side-tools button.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn i, html body aside .side-tools button.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn.theme-btn * { color: #4f8ee8 !important; }
 html body aside .side-tools button:hover i { filter: brightness(1.1); }
+
+/* ===== POPUP kiểu glassmorphism: ô kính bên trong, chân popup trong suốt, nút có icon màu ===== */
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white.bg-white {
+    background:
+        radial-gradient(60% 45% at 0% 0%, rgba(160, 170, 255, .22) 0%, rgba(160, 170, 255, 0) 70%),
+        radial-gradient(55% 45% at 100% 100%, rgba(255, 165, 200, .22) 0%, rgba(255, 165, 200, 0) 70%),
+        linear-gradient(150deg, rgba(255,255,255,.80) 0%, rgba(250,250,255,.66) 55%, rgba(255,248,252,.72) 100%) !important;
+}
+/* ô thông tin bên trong */
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white :is(.bg-slate-50, .bg-slate-100, [class*="bg-slate-100/"], [class*="bg-slate-50/"]):not(button):not(input):not(select):not(textarea):not(.sticky):not(:last-child.border-t) {
+    background: linear-gradient(145deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.34) 100%) !important;
+    border: 1.5px solid rgba(255,255,255,.9) !important;
+    box-shadow: inset 0 1px 1px #fff, 0 10px 22px -16px rgba(70, 60, 130, .35) !important;
+}
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white :is([class*="bg-orange-50"], [class*="bg-amber-50"]):not(button) {
+    background: linear-gradient(145deg, rgba(255, 237, 213, .75) 0%, rgba(255, 247, 237, .45) 100%) !important;
+    border: 1.5px solid rgba(255,255,255,.9) !important; box-shadow: inset 0 1px 1px #fff, 0 10px 22px -14px rgba(249, 115, 22, .35) !important;
+}
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white :is([class*="bg-purple-50"], [class*="bg-violet-50"], [class*="bg-indigo-50"]):not(button) {
+    background: linear-gradient(145deg, rgba(237, 233, 254, .78) 0%, rgba(245, 243, 255, .45) 100%) !important;
+    border: 1.5px solid rgba(255,255,255,.9) !important; box-shadow: inset 0 1px 1px #fff, 0 10px 22px -14px rgba(139, 92, 246, .35) !important;
+}
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white :is([class*="bg-emerald-50"], [class*="bg-green-50"]):not(button) {
+    background: linear-gradient(145deg, rgba(209, 250, 229, .75) 0%, rgba(236, 253, 245, .45) 100%) !important;
+    border: 1.5px solid rgba(255,255,255,.9) !important; box-shadow: inset 0 1px 1px #fff, 0 10px 22px -14px rgba(16, 185, 129, .35) !important;
+}
+/* chân popup: trong suốt, vạch trắng mảnh */
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white > div.border-t:last-child {
+    background: rgba(255,255,255,.22) !important; border-top: 1px solid rgba(255,255,255,.8) !important; box-shadow: none !important;
+}
+/* nút trong popup: viên kính, chữ đen, icon có màu */
+html:not(.dark):not(.lg-solid) body .fixed.inset-0 > div.bg-white button:not(.btn-grad):not(.btn-sell):not([class*="bg-gradient"]):not([class*="-600"]):not([class*="-500"]):not(.gsel-opt):is([class*="bg-white"], [class*="border-slate"], [class*="bg-slate"], [class*="-50"]) {
+    background: linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.42) 100%) !important;
+    border: 1.5px solid rgba(255,255,255,.95) !important; color: #16161c !important;
+    box-shadow: inset 0 1px 1px #fff, 0 8px 18px -12px rgba(70, 60, 130, .35) !important;
+}
+html:not(.dark) body .fixed.inset-0 button i.fa-pen-to-square, html:not(.dark) body .fixed.inset-0 button i.fa-pen, html:not(.dark) body .fixed.inset-0 button i.fa-pencil { color: #3b82f6 !important; }
+html:not(.dark) body .fixed.inset-0 button i.fa-trash, html:not(.dark) body .fixed.inset-0 button i.fa-trash-can { color: #f43f5e !important; }
+html:not(.dark) body .fixed.inset-0 button i.fa-circle-xmark, html:not(.dark) body .fixed.inset-0 button i.fa-xmark { color: #8b5cf6 !important; }
+html:not(.dark) body .fixed.inset-0 button i.fa-rotate-left { color: #f59e0b !important; }
+html:not(.dark) body .fixed.inset-0 button i.fa-copy, html:not(.dark) body .fixed.inset-0 button i.fa-clone { color: #ec4899 !important; }
+html:not(.dark) body .fixed.inset-0 button i.fa-print { color: #0ea5e9 !important; }
+html:not(.dark) body .fixed.inset-0 button i:is(.fa-floppy-disk, .fa-check, .fa-circle-check) { color: inherit; }
+/* nút X ở góc */
+html:not(.dark):not(.lg-solid) body #detail-modal button[onclick="closeDetailModal()"].w-8 {
+    background: linear-gradient(180deg, rgba(255,255,255,.8) 0%, rgba(255,255,255,.45) 100%) !important; border: 1.5px solid #fff !important;
+    box-shadow: inset 0 1px 1px #fff, 0 8px 16px -10px rgba(70,60,130,.35) !important; width: 2.4rem !important; height: 2.4rem !important;
+}
+html:not(.dark):not(.lg-solid) body #detail-modal button[onclick="closeDetailModal()"].w-8 i { color: #8b5cf6 !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4307,7 +4356,7 @@ html body aside .side-tools button:hover i { filter: brightness(1.1); }
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
                 <div id="dt-actions-left" class="flex items-center space-x-2"></div>
                 <button onclick="closeDetailModal()" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-xl font-bold text-xs hover:bg-slate-100 transition">
-                    Đóng
+                    <i class="fa-solid fa-circle-xmark"></i> Đóng
                 </button>
             </div>
         </div>
