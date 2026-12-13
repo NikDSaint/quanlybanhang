@@ -2538,11 +2538,11 @@ html:not(.dark) .nav-thumb {
 html:not(.dark) #mobile-nav .nav-thumb { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 
 /* ---- biểu tượng đầu trang: viên trắng như gối, icon đen ---- */
-html:not(.dark) body main :is(#view-inventory, #view-partner-inventory, #view-sales-history, #view-commission, #view-tech, #view-management, #view-profit) .page-icon.page-icon {
+html:not(.dark) body main :is(#view-inventory, #view-partner-inventory, #view-parts, #view-sales-history, #view-commission, #view-tech, #view-management, #view-profit) .page-icon.page-icon {
     background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%) !important; border: 1px solid #fff !important; border-radius: 9999px !important;
     box-shadow: inset 0 1px 0 #fff, 0 14px 26px -14px rgba(20,20,30,.3) !important;
 }
-html:not(.dark) body main :is(#view-inventory, #view-partner-inventory, #view-sales-history, #view-commission, #view-tech, #view-management, #view-profit) .page-icon.page-icon i { color: var(--su-ink) !important; }
+html:not(.dark) body main :is(#view-inventory, #view-partner-inventory, #view-parts, #view-sales-history, #view-commission, #view-tech, #view-management, #view-profit) .page-icon.page-icon i { color: var(--su-ink) !important; }
 
 /* =====================================================================
    LIQUID GLASS v2 (theo liquidglassdesign.com + Apple HIG):
@@ -3074,6 +3074,12 @@ aside .side-tools.side-tools.side-tools { margin-right: 0 !important; }
 body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-mbig {
     height: 1.7em !important; margin: -0.35em 0 !important; top: 0 !important; transform: translateY(.08em);
 }
+
+/* Kho Linh Kiện: icon xanh ngọc */
+html body #side-nav#side-nav#side-nav#side-nav #tab-parts-btn i, html body #mobile-nav#mobile-nav#mobile-nav#mobile-nav#mobile-nav #mnav-parts i { color: #14b8a6 !important; }
+html body main #view-parts#view-parts .page-icon.page-icon.page-icon i { color: #14b8a6 !important; }
+/* thanh dock 7 mục: chữ nhỏ lại chút cho vừa */
+#mobile-nav .mnav-btn span { font-size: 10px !important; letter-spacing: -.1px; white-space: nowrap; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3205,12 +3211,17 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                 
                 <button id="tab-inventory-btn" onclick="switchTab('inventory')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-bold pill-tab-active transition-all flex items-center gap-3 text-left">
                     <i class="fa-solid fa-boxes-stacked w-4 text-center text-sm text-orange-500"></i>
-                    <span class="truncate">Kho Cửa Hàng</span>
+                    <span class="truncate">Kho Điện Thoại</span>
                 </button>
 
                 <button id="tab-partner-inventory-btn" onclick="switchTab('partner-inventory')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold pill-tab-inactive transition-all flex items-center gap-3 text-left">
                     <i class="fa-solid fa-handshake-angle w-4 text-center text-sm text-sky-500"></i>
                     <span class="truncate">Kho Liên Kết</span>
+                </button>
+
+                <button id="tab-parts-btn" onclick="switchTab('parts')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold pill-tab-inactive transition-all flex items-center gap-3 text-left">
+                    <i class="fa-solid fa-microchip w-4 text-center text-sm text-teal-500"></i>
+                    <span class="truncate">Kho Linh Kiện</span>
                 </button>
 
                 <button id="tab-sales-history-btn" onclick="switchTab('sales-history')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold pill-tab-inactive transition-all flex items-center gap-3 text-left">
@@ -3255,8 +3266,9 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
     <!-- THANH ĐIỀU HƯỚNG DƯỚI (điện thoại) -->
     <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200/80 px-2 pt-1.5 safe-bottom flex gap-1 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)]">
         <span class="nav-thumb" aria-hidden="true"></span>
-        <button id="mnav-inventory" onclick="switchTab('inventory')" class="mnav-btn active"><i class="fa-solid fa-boxes-stacked"></i><span>Kho</span></button>
+        <button id="mnav-inventory" onclick="switchTab('inventory')" class="mnav-btn active"><i class="fa-solid fa-boxes-stacked"></i><span>Điện thoại</span></button>
         <button id="mnav-partner-inventory" onclick="switchTab('partner-inventory')" class="mnav-btn"><i class="fa-solid fa-handshake-angle"></i><span>Liên kết</span></button>
+        <button id="mnav-parts" onclick="switchTab('parts')" class="mnav-btn"><i class="fa-solid fa-microchip"></i><span>Linh kiện</span></button>
         <button id="mnav-sales-history" onclick="switchTab('sales-history')" class="mnav-btn"><i class="fa-solid fa-clock-rotate-left"></i><span>Đã bán</span></button>
         <button id="mnav-commission" onclick="switchTab('commission')" class="mnav-btn"><i class="fa-solid fa-hand-holding-dollar"></i><span>Hoa hồng</span></button>
         <button id="mnav-tech" onclick="switchTab('tech')" class="mnav-btn"><i class="fa-solid fa-screwdriver-wrench"></i><span>Kỹ thuật</span></button>
@@ -3307,8 +3319,8 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="page-icon bg-gradient-to-br from-orange-500 to-pink-500"><i class="fa-solid fa-boxes-stacked"></i></div>
                         <div class="min-w-0">
-                            <h2 class="page-title">Kho Cửa Hàng</h2>
-                            <p class="page-sub">Máy đang bán tại cửa hàng · <span id="badge-available-count" class="font-bold text-emerald-600">(0 máy)</span></p>
+                            <h2 class="page-title">Kho Điện Thoại</h2>
+                            <p class="page-sub">Điện thoại đang bán tại cửa hàng · <span id="badge-available-count" class="font-bold text-emerald-600">(0 máy)</span></p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap md:justify-end">
@@ -3354,7 +3366,6 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                             <option value="iQOO">iQOO</option>
                             <option value="OPPO">OPPO</option>
                             <option value="Realme">Realme</option>
-                            <option value="Linh kiện">Linh kiện</option>
                             <option value="Khác">Khác</option>
                         </select>
                         <select id="filter-sort" onchange="handleDropdownSortChange()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700">
@@ -3424,8 +3435,42 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                     </div>
                 </div>
 
-                <!-- Khung riêng: linh kiện (luôn nằm dưới danh sách điện thoại) -->
-                <div id="parts-section" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            </div>
+
+            <!-- VIEW: KHO LINH KIỆN -->
+            <div id="view-parts" class="space-y-4 hidden">
+                <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="page-icon bg-gradient-to-br from-teal-500 to-emerald-500"><i class="fa-solid fa-microchip"></i></div>
+                        <div class="min-w-0">
+                            <h2 class="page-title">Kho Linh Kiện</h2>
+                            <p class="page-sub">Linh kiện, màn hình, xác máy... · <span id="badge-parts-count" class="font-bold text-teal-600">(0 món)</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap md:justify-end">
+                        <button id="btn-add-part" onclick="openAddModal('PARTS')" class="px-4 py-2 btn-grad text-white font-bold rounded-xl transition flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="fa-solid fa-plus"></i><span>Thêm Linh Kiện</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+                    <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto flex-1">
+                        <div class="relative min-w-[240px] flex-1 md:flex-initial">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="parts-search-input" oninput="renderApp()" placeholder="Tìm theo tên linh kiện, tình trạng..." class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                        </div>
+                        <select id="parts-filter-sort" onchange="renderApp()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700">
+                            <option value="DATE_DESC">Mới thêm lên đầu</option>
+                            <option value="DATE_ASC">Cũ nhất lên đầu</option>
+                            <option value="PRICE_DESC">Giá bán: Cao -> Thấp</option>
+                            <option value="PRICE_ASC">Giá bán: Thấp -> Cao</option>
+                            <option value="NAME_ASC">Tên: A đến Z</option>
+                            <option value="NAME_DESC">Tên: Z đến A</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Danh sách linh kiện -->
+                <div id="parts-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="stock-cap"><i class="fa-solid fa-microchip text-teal-500"></i> Linh kiện <span id="cap-parts-count" class="stock-cap-n"></span></div>
                     <div class="hidden md:block overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left text-sm border-collapse">
@@ -3433,18 +3478,18 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                                 <tr>
                                     <th class="py-3.5 px-3 text-center w-12 whitespace-nowrap">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
-                                    <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="toggleSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
+                                    <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="togglePartsSort('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
                                         </div>
                                     </th>
-                                    <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition" onclick="toggleSortColumn('name')" title="Bấm để sắp xếp theo tên sản phẩm">
+                                    <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition" onclick="togglePartsSort('name')" title="Bấm để sắp xếp theo tên sản phẩm">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Sản Phẩm & Cấu Hình / IMEI</span>
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right col-import-price whitespace-nowrap">Giá Nhập</th>
-                                    <th class="py-3.5 px-4 text-right cursor-pointer hover:bg-slate-100 hover:text-orange-600 transition whitespace-nowrap" onclick="toggleSortColumn('price')" title="Bấm để sắp xếp theo giá bán">
+                                    <th class="py-3.5 px-4 text-right cursor-pointer hover:bg-slate-100 hover:text-orange-600 transition whitespace-nowrap" onclick="togglePartsSort('price')" title="Bấm để sắp xếp theo giá bán">
                                         <div class="flex items-center justify-end space-x-1.5">
                                             <span class="whitespace-nowrap">Giá Bán</span>
                                         </div>
@@ -3457,6 +3502,11 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                         </table>
                     </div>
                     <div id="parts-table-body-cards" class="md:hidden divide-y divide-slate-100"></div>
+                    <div id="parts-empty-state" class="hidden p-8 text-center">
+                        <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl"><i class="fa-solid fa-microchip"></i></div>
+                        <p class="text-slate-600 font-bold text-sm">Chưa có linh kiện nào trong kho</p>
+                        <p class="text-slate-400 text-xs mt-0.5">Bấm "Thêm Linh Kiện" để bổ sung.</p>
+                    </div>
                 </div>
             </div>
 
@@ -4319,7 +4369,7 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                         <span id="dt-brand-badge">iPhone</span>
                         <span id="dt-product-name">16 Pro Max</span>
                     </h2>
-                    <span id="dt-warehouse-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white">Kho Cửa Hàng</span>
+                    <span id="dt-warehouse-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white">Kho Điện Thoại</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <div id="dt-status-container" class="flex items-center gap-2">
@@ -4489,7 +4539,7 @@ body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Kho Lưu Trữ <span class="text-rose-500">*</span></label>
                         <select id="form-warehouse" required onchange="syncPartsBrandOption()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-bold text-slate-800">
-                            <option value="STORE" selected>Kho Cửa Hàng</option>
+                            <option value="STORE" selected>Kho Điện Thoại</option>
                             <option value="PARTNER">Kho Liên Kết</option>
                         </select>
                     </div>
@@ -6080,7 +6130,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                                 if (!isOrderInUserScope(p)) return;
                                 notifyFromOtherDevice('Đã chốt đơn', `${p.seller || 'Nhân viên'} vừa bán ${name} giá ${formatVND(p.sellingPrice)}.`, 'sell');
                             } else if (change.type === 'added' && p.status !== 'SOLD' && !prev) {
-                                notifyFromOtherDevice('Thêm máy mới', `${name} vừa được nhập vào ${p.warehouse === 'PARTNER' ? 'Kho Liên Kết' : 'Kho Cửa Hàng'}.`, 'add');
+                                notifyFromOtherDevice('Thêm máy mới', `${name} vừa được nhập vào ${p.warehouse === 'PARTNER' ? 'Kho Liên Kết' : (p.brand === 'Linh kiện' ? 'Kho Linh Kiện' : 'Kho Điện Thoại')}.`, 'add');
                             }
                         });
                     }
@@ -6477,6 +6527,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const tabIconColors = {
                 'inventory': { active: 'text-orange-500', inactive: 'text-orange-500' },
                 'partner-inventory': { active: 'text-sky-500', inactive: 'text-sky-500' },
+                'parts': { active: 'text-teal-500', inactive: 'text-teal-500' },
                 'sales-history': { active: 'text-rose-500', inactive: 'text-rose-500' },
                 'commission': { active: 'text-emerald-500', inactive: 'text-emerald-500' },
                 'tech': { active: 'text-indigo-500', inactive: 'text-indigo-500' },
@@ -6484,7 +6535,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 'management': { active: 'text-amber-500', inactive: 'text-amber-500' }
             };
 
-            ['inventory', 'partner-inventory', 'sales-history', 'commission', 'tech', 'management'].forEach(t => {
+            ['inventory', 'partner-inventory', 'parts', 'sales-history', 'commission', 'tech', 'management'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}-btn`);
                 const view = document.getElementById(`view-${t}`);
                 if (btn) {
@@ -6496,7 +6547,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     const icon = btn.querySelector('i');
                     if (icon && tabIconColors[t]) {
                         icon.className = icon.className
-                            .replace(/text-(indigo|sky|emerald|amber|rose|orange|purple|white)(-\d+)?/g, '')
+                            .replace(/text-(indigo|sky|emerald|amber|rose|orange|purple|teal|white)(-\d+)?/g, '')
                             .trim() + ' ' + (isSelected ? tabIconColors[t].active : tabIconColors[t].inactive);
                     }
                 }
@@ -7638,7 +7689,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     whBadge.innerText = 'Kho Liên Kết';
                     whBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-400/90 text-white';
                 } else {
-                    whBadge.innerText = 'Kho Cửa Hàng';
+                    whBadge.innerText = p.brand === 'Linh kiện' ? 'Kho Linh Kiện' : 'Kho Điện Thoại';
                     whBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white';
                 }
             }
@@ -7943,9 +7994,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         window.openAddModal = function(warehouseType = 'STORE') {
+            window.__stockMode = warehouseType === 'PARTS' ? 'PARTS' : 'PHONE';
+            if (warehouseType === 'PARTS') warehouseType = 'STORE';
             commTouched = false; setTimeout(() => window.autoFillCommission && window.autoFillCommission(), 0);
             const title = document.getElementById('modal-title');
-            if (title) title.innerText = warehouseType === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho';
+            if (title) title.innerText = warehouseType === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho Điện Thoại';
             const idInput = document.getElementById('form-product-id');
             if (idInput) idInput.value = '';
             const form = document.getElementById('product-form');
@@ -7984,6 +8037,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 customStorage.value = '';
                 customStorage.classList.add('hidden');
             }
+            const bsel = document.getElementById('form-brand');
+            if (bsel) bsel.value = window.__stockMode === 'PARTS' ? 'Linh kiện' : (bsel.value === 'Linh kiện' ? 'iPhone' : bsel.value);
+            window.syncPartsBrandOption && window.syncPartsBrandOption();
             window.applyPartsMode(false);
             const modal = document.getElementById('product-modal');
             if (modal) modal.classList.remove('hidden');
@@ -8007,7 +8063,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 r.style.gridTemplateColumns = isPart && shown > 0 && window.innerWidth >= 640 ? `repeat(${shown}, minmax(0, 1fr))` : '';
             });
             const title = document.getElementById('modal-title');
-            if (title && !document.getElementById('form-product-id')?.value) title.innerText = isPart ? 'Thêm Linh Kiện Vào Kho' : (document.getElementById('form-warehouse')?.value === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho');
+            if (title && !document.getElementById('form-product-id')?.value) title.innerText = isPart ? 'Thêm Linh Kiện Vào Kho' : (document.getElementById('form-warehouse')?.value === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho Điện Thoại');
             const nameInput = document.getElementById('form-name');
             if (nameInput) nameInput.placeholder = isPart ? 'VD: Màn hình iPhone 12 Pro Zin...' : 'Nhập tên máy...';
             const condLabel = document.getElementById('form-condition')?.parentElement?.querySelector('label');
@@ -8069,9 +8125,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             window.closeDetailModal();
             const p = products.find(prod => prod.id === id);
             if (!p) return;
+            window.__stockMode = p.brand === 'Linh kiện' ? 'PARTS' : 'PHONE';
 
             const title = document.getElementById('modal-title');
-            if (title) title.innerText = 'Chỉnh Sửa Thông Tin Máy';
+            if (title) title.innerText = p.brand === 'Linh kiện' ? 'Chỉnh Sửa Linh Kiện' : 'Chỉnh Sửa Thông Tin Máy';
             const idInput = document.getElementById('form-product-id');
             if (idInput) idInput.value = p.id;
             
@@ -8246,7 +8303,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 };
             } else {
                 products.unshift(newProd);
-                const whName = warehouseVal === 'PARTNER' ? 'Kho Liên Kết' : 'Kho Cửa Hàng';
+                const whName = warehouseVal === 'PARTNER' ? 'Kho Liên Kết' : (document.getElementById('form-brand')?.value === 'Linh kiện' ? 'Kho Linh Kiện' : 'Kho Điện Thoại');
                 window.pushNotification('Thêm máy mới', `Máy ${newProd.brand} ${newProd.name} vừa được nhập vào ${whName}.`, 'add');
             }
 
@@ -9894,6 +9951,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         window.renderApp = function() {
             if (currentTab === 'inventory') renderInventoryTable();
             else if (currentTab === 'partner-inventory') renderPartnerInventoryTable();
+            else if (currentTab === 'parts') renderPartsTable();
             else if (currentTab === 'sales-history') window.renderSalesHistoryView();
             else if (currentTab === 'commission') window.renderCommissionReport();
             else if (currentTab === 'management' && mgmtPane === 'profit') window.renderProfitReport();
@@ -9977,8 +10035,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const list = products.filter(p => {
                 if (p.status === 'SOLD') return false;
                 if ((p.warehouse === 'PARTNER') !== isPartner) return false;
+                if (cfg.onlyParts ? p.brand !== 'Linh kiện' : (!isPartner && p.brand === 'Linh kiện')) return false;
                 const text = [p.name, p.brand, p.imei, p.appearance, p.condition, p.color].join(' ').toLowerCase();
-                const matchBrand = brandVal === 'ALL' || (brandVal === 'Khác' ? !STANDARD_BRANDS.includes(p.brand) : p.brand === brandVal);
+                const matchBrand = cfg.onlyParts || brandVal === 'ALL' || (brandVal === 'Khác' ? !STANDARD_BRANDS.includes(p.brand) : p.brand === brandVal);
                 return text.includes(searchVal) && matchBrand;
             });
 
@@ -9994,10 +10053,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 NAME_DESC: (a, b) => fullName(b).localeCompare(fullName(a), 'vi')
             };
             list.sort(sorters[cfg.sortMode] || sorters.DATE_DESC);
-            lastStockLists[cfg.warehouse] = list;
+            if (!cfg.onlyParts) lastStockLists[cfg.warehouse] = list;
 
             const badge = document.getElementById(cfg.badgeId);
-            if (badge) badge.innerText = `(${list.length} máy)`;
+            if (badge && !cfg.onlyParts) badge.innerText = `(${list.length} máy)`;
 
             const tbody = document.getElementById(cfg.tbodyId);
             const empty = document.getElementById(cfg.emptyId);
@@ -10059,28 +10118,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <button onclick="openSellModal('${p.id}')" class="btn-sell px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_6px_14px_-8px_rgba(16,185,129,0.9)] transition flex items-center gap-1.5 mx-auto"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                     </td>
                 </tr>`;
-            // Kho cửa hàng: linh kiện tách ra khung riêng, luôn nằm dưới danh sách điện thoại
-            const isPart = p => p.brand === 'Linh kiện';
-            const phones = isPartner ? list : list.filter(p => !isPart(p));
-            const parts = isPartner ? [] : list.filter(isPart);
-            if (cards) cards.innerHTML = phones.map(cardOf).join('');
-            tbody.innerHTML = phones.map(rowOf).join('');
-            if (empty) empty.classList.toggle('hidden', phones.length > 0);
-            if (!isPartner) {
-                const sec = document.getElementById('parts-section');
-                if (sec) sec.classList.toggle('hidden', parts.length === 0);
-                // đang lọc riêng "Linh kiện" thì ẩn khung điện thoại trống
-                const ps = document.getElementById('phone-section');
-                if (ps) ps.classList.toggle('hidden', phones.length === 0 && parts.length > 0);
+            if (cfg.onlyParts) {
                 const pt = document.getElementById('parts-table-body'), pc = document.getElementById('parts-table-body-cards');
-                if (pt) pt.innerHTML = parts.map(rowOf).join('');
-                if (pc) pc.innerHTML = parts.map(cardOf).join('');
+                if (pt) pt.innerHTML = list.map(rowOf).join('');
+                if (pc) pc.innerHTML = list.map(cardOf).join('');
+                const pe = document.getElementById('parts-empty-state'); if (pe) pe.classList.toggle('hidden', list.length > 0);
                 const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
-                set('cap-phone-count', `(${phones.length} máy)`);
-                set('cap-parts-count', `(${parts.length} món)`);
-                if (badge) badge.innerText = `(${phones.length} máy${parts.length ? ` · ${parts.length} linh kiện` : ''})`;
-                lastStockLists[cfg.warehouse] = phones; // "Copy list" chỉ lấy điện thoại
+                set('cap-parts-count', `(${list.length} món)`); set('badge-parts-count', `(${list.length} món)`);
                 document.querySelectorAll('#parts-section .col-import-price').forEach(el => el.style.display = perm.canViewCosts ? '' : 'none');
+                return;
+            }
+            if (cards) cards.innerHTML = list.map(cardOf).join('');
+            tbody.innerHTML = list.map(rowOf).join('');
+            if (empty) empty.classList.toggle('hidden', list.length > 0);
+            if (!isPartner) {
+                const el = document.getElementById('cap-phone-count'); if (el) el.innerText = `(${list.length} máy)`;
             }
         }
 
@@ -10089,13 +10141,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const sel = document.getElementById('form-brand');
             const opt = sel && sel.querySelector('option[data-store-only]');
             if (!opt) return;
-            opt.hidden = wh === 'PARTNER';
-            if (wh === 'PARTNER' && sel.value === opt.value) { sel.value = ''; if (window.handleBrandChange) window.handleBrandChange(); }
+            const partsMode = window.__stockMode === 'PARTS';
+            // Kho Linh Kiện: chỉ có "Linh kiện". Kho điện thoại / liên kết: không có "Linh kiện"
+            [...sel.options].forEach(o => { o.hidden = partsMode ? o !== opt : (o === opt); });
+            if (partsMode) { if (sel.value !== opt.value) sel.value = opt.value; }
+            else if (sel.value === opt.value) { sel.value = 'iPhone'; if (window.handleBrandChange) window.handleBrandChange(); }
         };
 
         function renderInventoryTable() {
             updateSortIcons();
             renderStockTable({ warehouse: 'STORE', searchId: 'search-input', brandId: 'filter-brand', sortMode, badgeId: 'badge-available-count', tbodyId: 'product-table-body', emptyId: 'empty-state' });
+        }
+
+        let partsSortMode = 'DATE_DESC';
+        window.togglePartsSort = function (col) {
+            const map = { date: ['DATE_DESC', 'DATE_ASC'], name: ['NAME_ASC', 'NAME_DESC'], price: ['PRICE_DESC', 'PRICE_ASC'] }[col];
+            if (!map) return;
+            partsSortMode = partsSortMode === map[0] ? map[1] : map[0];
+            const sel = document.getElementById('parts-filter-sort'); if (sel) sel.value = partsSortMode;
+            renderPartsTable();
+        };
+        function renderPartsTable() {
+            const sel = document.getElementById('parts-filter-sort'); if (sel) partsSortMode = sel.value || partsSortMode;
+            renderStockTable({ warehouse: 'STORE', onlyParts: true, searchId: 'parts-search-input', brandId: '__none', sortMode: partsSortMode, badgeId: '__none', tbodyId: 'parts-table-body', emptyId: '__none' });
         }
 
         function renderPartnerInventoryTable() {
