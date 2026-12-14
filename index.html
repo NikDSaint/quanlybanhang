@@ -4635,6 +4635,27 @@ html:not(.dark) body.app-bg::after { display: none !important; }
                     </div>
                 </div>
 
+                <div id="part-fields-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Linh Kiện <span class="text-rose-500">*</span></label>
+                        <select id="form-part-type" onchange="handlePartTypeChange()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-bold text-slate-800">
+                            <option value="Màn hình">Màn hình</option>
+                            <option value="Pin">Pin</option>
+                            <option value="Loa ngoài">Loa ngoài</option>
+                            <option value="Loa trong">Loa trong</option>
+                            <option value="Camera">Camera</option>
+                            <option value="Vỏ">Vỏ</option>
+                            <option value="CUSTOM">Khác (Tự ghi)</option>
+                        </select>
+                        <input type="text" id="form-part-type-custom" placeholder="Nhập loại linh kiện..." class="hidden mt-2 w-full px-3 py-1.5 text-xs border border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Hãng</label>
+                        <input type="text" id="form-part-brand" list="part-brand-list" autocomplete="off" placeholder="VD: Pisen, Zin, iPhone..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-semibold">
+                        <datalist id="part-brand-list"></datalist>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Hãng Sản Xuất <span class="text-rose-500">*</span></label>
@@ -8125,6 +8146,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             const bsel = document.getElementById('form-brand');
             if (bsel) bsel.value = window.__stockMode === 'PARTS' ? 'Linh kiện' : (bsel.value === 'Linh kiện' ? 'iPhone' : bsel.value);
+            setPartFields('', '');
             window.syncPartsBrandOption && window.syncPartsBrandOption();
             window.applyPartsMode(false);
             const modal = document.getElementById('product-modal');
@@ -8135,13 +8157,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const PARTS_HIDE_IDS = ['form-warehouse', 'form-imei', 'form-ram', 'form-storage', 'form-battery', 'form-appearance', 'form-color', 'form-accessories'];
         window.applyPartsMode = function(clearValues) {
             const isPart = document.getElementById('form-brand')?.value === 'Linh kiện';
+            document.getElementById('part-fields-row')?.classList.toggle('hidden', !isPart);
+            document.getElementById('form-brand')?.parentElement?.classList.toggle('hidden', isPart);
+            if (isPart) window.fillPartBrandList && window.fillPartBrandList();
             PARTS_HIDE_IDS.forEach(id => {
                 const el = document.getElementById(id);
                 const wrap = el && el.parentElement;
                 if (wrap) wrap.classList.toggle('hidden', isPart);
             });
             // hàng nào bị ẩn hết ô thì ẩn cả hàng
-            const rows = new Set(PARTS_HIDE_IDS.map(id => document.getElementById(id)?.parentElement?.parentElement).filter(Boolean));
+            const rows = new Set([...PARTS_HIDE_IDS, 'form-brand'].map(id => document.getElementById(id)?.parentElement?.parentElement).filter(Boolean));
             rows.forEach(r => r.classList.toggle('hidden', isPart && [...r.children].every(c => c.classList.contains('hidden'))));
             // hàng còn 2 ô thì chia đôi cho cân (ô Tên không bị hẹp); Ngày nhập dàn hết hàng
             rows.forEach(r => {
@@ -8151,7 +8176,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const title = document.getElementById('modal-title');
             if (title && !document.getElementById('form-product-id')?.value) title.innerText = isPart ? 'Thêm Linh Kiện Vào Kho' : (document.getElementById('form-warehouse')?.value === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho Điện Thoại');
             const nameInput = document.getElementById('form-name');
-            if (nameInput) nameInput.placeholder = isPart ? 'VD: Màn hình iPhone 12 Pro Zin...' : 'Nhập tên máy...';
+            if (nameInput) nameInput.placeholder = isPart ? 'VD: Pin iPhone 11, Màn iPhone 12 Pro...' : 'Nhập tên máy...';
             const condLabel = document.getElementById('form-condition')?.parentElement?.querySelector('label');
             if (condLabel) condLabel.textContent = isPart ? 'Tình Trạng' : 'Tình Trạng Khác';
             if (isPart) {
@@ -8163,6 +8188,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 }
             }
         };
+
+        // ===== Linh kiện: loại linh kiện + hãng (hãng tự ghi, tự lưu để chọn lại lần sau) =====
+        const PART_TYPES = ['Màn hình', 'Pin', 'Loa ngoài', 'Loa trong', 'Camera', 'Vỏ'];
+        window.handlePartTypeChange = function () {
+            const sel = document.getElementById('form-part-type'), inp = document.getElementById('form-part-type-custom');
+            if (!sel || !inp) return;
+            inp.classList.toggle('hidden', sel.value !== 'CUSTOM');
+            if (sel.value === 'CUSTOM') inp.focus();
+        };
+        function savedPartBrands() {
+            let a = [];
+            try { a = JSON.parse(localStorage.getItem('aistore_part_brands') || '[]'); } catch (e) {}
+            products.forEach(p => { if (p.partBrand) a.push(p.partBrand); });
+            const seen = new Set();
+            return a.map(x => String(x).trim()).filter(x => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase())).sort((x, y) => x.localeCompare(y, 'vi'));
+        }
+        window.fillPartBrandList = function () {
+            const dl = document.getElementById('part-brand-list');
+            if (dl) dl.innerHTML = savedPartBrands().map(b => `<option value="${escapeHtml(b)}"></option>`).join('');
+        };
+        function rememberPartBrand(b) {
+            b = (b || '').trim(); if (!b) return;
+            let a = [];
+            try { a = JSON.parse(localStorage.getItem('aistore_part_brands') || '[]'); } catch (e) {}
+            if (!a.some(x => String(x).toLowerCase() === b.toLowerCase())) { a.push(b); localStorage.setItem('aistore_part_brands', JSON.stringify(a)); }
+        }
+        function setPartFields(type, brand) {
+            const sel = document.getElementById('form-part-type'), inp = document.getElementById('form-part-type-custom'), br = document.getElementById('form-part-brand');
+            if (sel) {
+                if (!type || PART_TYPES.includes(type)) { sel.value = type || 'Màn hình'; if (inp) { inp.value = ''; inp.classList.add('hidden'); } }
+                else { sel.value = 'CUSTOM'; if (inp) { inp.value = type; inp.classList.remove('hidden'); } }
+            }
+            if (br) br.value = brand || '';
+        }
+        function readPartType() {
+            const sel = document.getElementById('form-part-type');
+            if (!sel) return '';
+            return sel.value === 'CUSTOM' ? (document.getElementById('form-part-type-custom')?.value.trim() || 'Khác') : sel.value;
+        }
 
         window.handleBrandChange = function() {
             const sel = document.getElementById('form-brand');
@@ -8212,6 +8276,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const p = products.find(prod => prod.id === id);
             if (!p) return;
             window.__stockMode = p.brand === 'Linh kiện' ? 'PARTS' : 'PHONE';
+            setPartFields(p.partType || '', p.partBrand || '');
 
             const title = document.getElementById('modal-title');
             if (title) title.innerText = p.brand === 'Linh kiện' ? 'Chỉnh Sửa Linh Kiện' : 'Chỉnh Sửa Thông Tin Máy';
@@ -8333,6 +8398,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 imei: document.getElementById('form-imei')?.value.trim() || '',
                 condition: document.getElementById('form-condition')?.value.trim() || '',
                 accessories: document.getElementById('form-accessories')?.value.trim() || '',
+                partType: brandVal === 'Linh kiện' ? readPartType() : '',
+                partBrand: brandVal === 'Linh kiện' ? (document.getElementById('form-part-brand')?.value.trim() || '') : '',
                 importedAt: importDateVal,
                 seller: existingProd ? existingProd.seller || '' : '',
                 customerName: existingProd ? existingProd.customerName || '' : '',
@@ -8340,6 +8407,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 soldAt: existingProd ? existingProd.soldAt || '' : ''
             };
 
+            if (newProd.partBrand) rememberPartBrand(newProd.partBrand);
             const idx = products.findIndex(p => p.id === id);
             if (idx >= 0) {
                 const existingProd = products[idx];
@@ -10122,7 +10190,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 if (p.status === 'SOLD') return false;
                 if ((p.warehouse === 'PARTNER') !== isPartner) return false;
                 if (cfg.onlyParts ? p.brand !== 'Linh kiện' : (!isPartner && p.brand === 'Linh kiện')) return false;
-                const text = [p.name, p.brand, p.imei, p.appearance, p.condition, p.color].join(' ').toLowerCase();
+                const text = [p.name, p.brand, p.imei, p.appearance, p.condition, p.color, p.partType, p.partBrand].join(' ').toLowerCase();
                 const matchBrand = cfg.onlyParts || brandVal === 'ALL' || (brandVal === 'Khác' ? !STANDARD_BRANDS.includes(p.brand) : p.brand === brandVal);
                 return text.includes(searchVal) && matchBrand;
             });
@@ -10160,6 +10228,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <div class="min-w-0">
                                 <div class="text-[15px] font-extrabold text-slate-900 leading-tight">${escapeHtml(fullName(p))}</div>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+                                    ${p.partType ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700">${escapeHtml(p.partType)}</span>` : ''}${p.partBrand ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600">${escapeHtml(p.partBrand)}</span>` : ''}
                                     ${p.ram || p.storage ? `<span class="font-semibold">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}
                                     ${p.imei ? `<span class="bg-slate-100 text-slate-600 px-1.5 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
                                     <span><i class="fa-regular fa-calendar mr-0.5"></i>${formatDateVN(p.importedAt)}</span>
@@ -10192,6 +10261,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <td class="py-3 px-4">
                         <div class="text-sm font-bold text-slate-900">${escapeHtml(fullName(p))}</div>
                         <div class="flex items-center gap-2 mt-0.5">
+                            ${p.partType ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700">${escapeHtml(p.partType)}</span>` : ''}${p.partBrand ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600">${escapeHtml(p.partBrand)}</span>` : ''}
                             ${p.ram || p.storage ? `<span class="text-xs text-slate-400">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}
                             ${p.imei ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
                             ${p.appearance || p.condition ? `<span class="text-[11px] text-slate-500 truncate max-w-[160px]" title="${escapeHtml(p.appearance || p.condition)}">${escapeHtml(p.appearance || p.condition)}</span>` : ''}
