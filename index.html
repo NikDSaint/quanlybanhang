@@ -3173,6 +3173,22 @@ html:not(.dark) body.app-bg::after { display: none !important; }
 #mobile-nav .mnav-btn span { font-size: 10.5px !important; }
 html body .store-tags.store-tags .mg-sub i.fa-mobile-screen-button { color: #f97316 !important; }
 html body .store-tags.store-tags .mg-sub i.fa-microchip { color: #14b8a6 !important; }
+
+/* Thông báo dạng khung nhỏ bung từ nút chuông */
+html body #notif-modal.notif-pop.notif-pop { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; animation: none !important; }
+html body #notif-modal.notif-pop > div { position: fixed !important; max-width: none !important; margin: 0 !important; border-radius: 22px !important; animation: notifPop .24s cubic-bezier(.2, .9, .3, 1.15) !important; }
+html body #notif-modal.notif-pop #notif-list { max-height: none !important; flex: 1 1 auto; min-height: 0; }
+html body #notif-modal.notif-pop > div > div:last-child { display: none !important; }
+@keyframes notifPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+html:not(.dark) body #notif-modal.notif-pop.notif-pop > div.bg-white.bg-white { background: linear-gradient(160deg, #ffffff 0%, #fafaff 100%) !important; -webkit-backdrop-filter: blur(24px) saturate(170%) !important; backdrop-filter: blur(24px) saturate(170%) !important; }
+html body #notif-modal.notif-pop #notif-settings { background: transparent !important; }
+html body #notif-modal button[onclick="markAllNotificationsRead()"] { white-space: nowrap; }
+
+/* Lịch & thời tiết: trên máy tính trượt ra cạnh cột trái */
+html body #weather-modal.wx-side.wx-side { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; animation: none !important; }
+html body #weather-modal.wx-side > div { position: fixed !important; margin: 0 !important; overflow-y: auto; animation: wxSlide .3s cubic-bezier(.2, .9, .3, 1.1) !important;
+    box-shadow: 0 30px 70px -24px rgba(50, 40, 100, .45), 0 4px 14px rgba(50, 40, 100, .12) !important; }
+@keyframes wxSlide { from { opacity: 0; transform: translateX(-28px) scale(.92); } to { opacity: 1; transform: none; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3224,7 +3240,7 @@ html body .store-tags.store-tags .mg-sub i.fa-microchip { color: #14b8a6 !import
                 </div>
                 <!-- 2 nút xếp dọc: chuông thông báo (trên), giao diện sáng / tối (dưới) -->
                 <div class="side-tools flex flex-col items-center gap-1.5 shrink-0">
-                    <button id="btn-notifications" onclick="openNotificationsModal()" title="Xem thông báo" class="w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition">
+                    <button id="btn-notifications" onclick="openNotificationsModal(this)" title="Xem thông báo" class="w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition">
                         <i class="fa-regular fa-bell text-[15px]"></i>
                         <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[9px] font-black rounded-full flex items-center justify-center hidden animate-pulse shadow-sm ring-2 ring-white">0</span>
                     </button>
@@ -3235,7 +3251,7 @@ html body .store-tags.store-tags .mg-sub i.fa-microchip { color: #14b8a6 !import
             </div>
 
             <!-- 2. Ngày giờ + thời tiết Hòa Bình (gọn) -->
-            <div class="sw-card shrink-0 cursor-pointer" data-sky="day" title="Bấm để xem lịch và thời tiết chi tiết" onclick="openWeatherModal()">
+            <div class="sw-card shrink-0 cursor-pointer" data-sky="day" title="Bấm để xem lịch và thời tiết chi tiết" onclick="openWeatherModal(this)">
                 <div class="sw-panel px-3 py-2.5">
                     <div class="grid grid-cols-[auto_minmax(0,1fr)] gap-2.5">
                         <!-- cột trái: giờ + thứ, ngày dương, ngày âm -->
@@ -3344,7 +3360,7 @@ html body .store-tags.store-tags .mg-sub i.fa-microchip { color: #14b8a6 !import
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
         <button type="button" onclick="openThemeMenu(this)" class="theme-btn m-tool-theme relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
-        <button onclick="openNotificationsModal()" class="m-tool-bell relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Thông báo">
+        <button onclick="openNotificationsModal(this)" class="m-tool-bell relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Thông báo">
             <i class="fa-regular fa-bell"></i>
             <span id="m-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-rose-500 text-white text-[9px] font-black rounded-full items-center justify-center">0</span>
         </button>
@@ -3581,7 +3597,7 @@ html body .store-tags.store-tags .mg-sub i.fa-microchip { color: #14b8a6 !import
                                     </th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition" onclick="togglePartsSort('name')" title="Bấm để sắp xếp theo tên sản phẩm">
                                         <div class="flex items-center space-x-1.5">
-                                            <span>Sản Phẩm & Cấu Hình / IMEI</span>
+                                            <span>Tên Sản Phẩm</span>
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right col-import-price whitespace-nowrap">Giá Nhập</th>
@@ -5627,13 +5643,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             } catch (e) {}
         }
 
-        window.openNotificationsModal = function() {
+        // Thông báo: bung ra thành khung nhỏ ngay cạnh nút chuông (không ra giữa màn hình)
+        window.openNotificationsModal = function(anchor) {
             const modal = document.getElementById('notif-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                window.markAllNotificationsRead();
-            }
+            if (!modal) return;
+            const panel = modal.firstElementChild;
+            modal.classList.toggle('notif-pop', !!anchor);
+            if (anchor && panel) {
+                const r = anchor.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, gap = 10;
+                const w = Math.min(380, vw - 16);
+                let left, top, ox, oy;
+                if (r.left < vw / 2 && vw >= 768) {            // chuông ở cột trái (máy tính): bung sang phải
+                    left = r.right + gap; top = Math.max(8, r.top - 8);
+                    ox = '0px'; oy = (r.top + r.height / 2 - top) + 'px';
+                } else {                                     // chuông trên thanh đầu (điện thoại): bung xuống dưới
+                    left = Math.min(Math.max(8, r.left + r.width / 2 - w + 28), vw - w - 8); top = r.bottom + gap;
+                    ox = (r.left + r.width / 2 - left) + 'px'; oy = '0px';
+                }
+                panel.style.left = left + 'px'; panel.style.top = top + 'px'; panel.style.width = w + 'px';
+                panel.style.maxHeight = Math.max(260, vh - top - 16) + 'px';
+                panel.style.transformOrigin = `${ox} ${oy}`;
+            } else if (panel) { ['left', 'top', 'width', 'maxHeight', 'transformOrigin'].forEach(k => panel.style[k] = ''); }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            window.markAllNotificationsRead();
         };
 
         window.closeNotificationsModal = function() {
@@ -6241,7 +6274,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             const p = products.find(x => x.id === id);
                             if (!p) return;
                             const prev = prevById.get(id);
-                            const name = `${p.brand} ${p.name}`.trim();
+                            const name = `${prodTitle(p)}`.trim();
                             const becameSold = p.status === 'SOLD' && (!prev || prev.status !== 'SOLD');
                             if ((change.type === 'added' || change.type === 'modified') && becameSold) {
                                 if (!isOrderInUserScope(p)) return;
@@ -6787,14 +6820,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 soldList.sort((a, b) => (a.sellingPrice || 0) - (b.sellingPrice || 0));
             } else if (soldSortMode === 'NAME_ASC') {
                 soldList.sort((a, b) => {
-                    const nameA = `${a.brand || ''} ${a.name || ''}`.trim();
-                    const nameB = `${b.brand || ''} ${b.name || ''}`.trim();
+                    const nameA = prodTitle(a);
+                    const nameB = prodTitle(b);
                     return nameA.localeCompare(nameB, 'vi');
                 });
             } else if (soldSortMode === 'NAME_DESC') {
                 soldList.sort((a, b) => {
-                    const nameA = `${a.brand || ''} ${a.name || ''}`.trim();
-                    const nameB = `${b.brand || ''} ${b.name || ''}`.trim();
+                    const nameA = prodTitle(a);
+                    const nameB = prodTitle(b);
                     return nameB.localeCompare(nameA, 'vi');
                 });
             } else if (soldSortMode === 'SELLER_ASC') {
@@ -7217,7 +7250,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const inputId = document.getElementById('edit-cust-prod-id');
             if (inputId) inputId.value = p.id;
             const titleEl = document.getElementById('edit-cust-prod-title');
-            if (titleEl) titleEl.innerText = `${p.brand} ${p.name}`;
+            if (titleEl) titleEl.innerText = `${prodTitle(p)}`;
             const inputName = document.getElementById('edit-cust-name');
             if (inputName) inputName.value = p.customerName || 'Khách Lẻ';
             const inputPhone = document.getElementById('edit-cust-phone');
@@ -7248,7 +7281,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const commEl = document.getElementById('edit-sold-comm-display');
 
             if (inputId) inputId.value = p.id;
-            if (titleEl) titleEl.innerText = `${p.brand} ${p.name}`;
+            if (titleEl) titleEl.innerText = `${prodTitle(p)}`;
             if (inputPrice) inputPrice.value = new Intl.NumberFormat('vi-VN').format(p.sellingPrice || 0);
             if (costEl) costEl.innerText = formatVND(p.importPrice);
             if (commEl) commEl.innerText = formatVND(p.commission);
@@ -7912,7 +7945,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!p) return;
             pendingDeleteId = id;
             const nameEl = document.getElementById('confirm-delete-prod-name');
-            if (nameEl) nameEl.innerText = `"${p.brand} ${p.name}"`;
+            if (nameEl) nameEl.innerText = `"${prodTitle(p)}"`;
             const modal = document.getElementById('confirm-delete-modal');
             if (modal) {
                 modal.classList.remove('hidden');
@@ -7933,7 +7966,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!pendingDeleteId) return;
             const id = pendingDeleteId;
             const p = products.find(prod => prod.id === id);
-            const prodName = p ? `${p.brand} ${p.name}` : 'máy';
+            const prodName = p ? `${prodTitle(p)}` : 'máy';
 
             window.closeConfirmDeleteModal();
             window.closeDetailModal();
@@ -7964,7 +7997,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!p || p.status !== 'SOLD') return;
             pendingCancelOrderId = id;
             const nameEl = document.getElementById('cancel-order-prod-name');
-            if (nameEl) nameEl.innerText = `"${p.brand} ${p.name}" (Bán bởi: ${p.seller || '--'})`;
+            if (nameEl) nameEl.innerText = `"${prodTitle(p)}" (Bán bởi: ${p.seller || '--'})`;
             const modal = document.getElementById('confirm-cancel-order-modal');
             if (modal) {
                 modal.classList.remove('hidden');
@@ -7990,7 +8023,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!p) return;
 
             const oldSeller = p.seller || 'Nhân viên';
-            const prodName = `${p.brand} ${p.name}`;
+            const prodName = `${prodTitle(p)}`;
 
             // Nếu là đơn bán tạo từ Kho Liên Kết (bản ghi bán riêng), xóa bỏ bản ghi bán này
             if (p.isPartnerSaleClone) {
@@ -8074,7 +8107,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             // Chỉ là con số (VD 99, 98,9) thì thêm dấu %
             const withPercent = v => { const t = String(v).trim(); return /^\d+([.,]\d+)?$/.test(t) ? t + '%' : t; };
             const lines = [
-                `#${`${p.brand || ''} ${p.name || ''}`.trim()}${ramRom ? ` - ${ramRom}` : ''}`,
+                `#${prodTitle(p)}${ramRom ? ` - ${ramRom}` : ''}`,
                 p.appearance ? `✨ Hình thức ${withPercent(p.appearance)}` : '',
                 battery ? `🔋 Pin ${withPercent(battery)}` : '',
                 `✅ Đã test mọi chức năng hoàn hảo`,
@@ -8187,7 +8220,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const title = document.getElementById('modal-title');
             if (title && !document.getElementById('form-product-id')?.value) title.innerText = isPart ? 'Thêm Linh Kiện Vào Kho' : (document.getElementById('form-warehouse')?.value === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho Cửa Hàng');
             const nameInput = document.getElementById('form-name');
-            if (nameInput) nameInput.placeholder = isPart ? 'VD: Pin iPhone 11, Màn iPhone 12 Pro...' : 'Nhập tên máy...';
+            if (nameInput) nameInput.placeholder = isPart ? 'VD: iPhone X, iPhone 12 Pro...' : 'Nhập tên máy...';
             const condLabel = document.getElementById('form-condition')?.parentElement?.querySelector('label');
             if (condLabel) condLabel.textContent = isPart ? 'Tình Trạng' : 'Tình Trạng Khác';
             if (isPart) {
@@ -8735,8 +8768,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
                 const discountTxt = finalPrice < listedPrice ? ` giá ${formatVND(finalPrice)} (bớt ${formatVND(listedPrice - finalPrice)})` : ` giá ${formatVND(finalPrice)}`;
                 const notifMsg = sponsorManagerName
-                    ? `Nhân viên ${seller} vừa xuất bán ${p.brand} ${p.name}${discountTxt}. Quản lý bảo trợ ${sponsorManagerName} nhận ${formatVND(managerCommission)}.`
-                    : `Nhân viên ${seller} vừa xuất bán ${p.brand} ${p.name}${discountTxt}.`;
+                    ? `Nhân viên ${seller} vừa xuất bán ${prodTitle(p)}${discountTxt}. Quản lý bảo trợ ${sponsorManagerName} nhận ${formatVND(managerCommission)}.`
+                    : `Nhân viên ${seller} vừa xuất bán ${prodTitle(p)}${discountTxt}.`;
                 window.pushNotification('Đã chốt đơn', notifMsg, 'sell');
                 
                 window.closeSellModal();
@@ -8871,7 +8904,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 showToast(hut.length
                     ? `Không máy nào cần sửa. ${hut.length} máy có mức lãi không nằm trong bảng.`
                     : 'Mọi máy trong kho đã đúng bảng hoa hồng');
-                if (hut.length) console.table(hut.map(x => ({ may: x.p.brand + ' ' + x.p.name, lai: x.lai })));
+                if (hut.length) console.table(hut.map(x => ({ may: prodTitle(x.p), lai: x.lai })));
                 return;
             }
             const xem = doi.slice(0, 6).map(x => `• ${x.p.brand} ${x.p.name}: ${formatVND(x.cu)} → ${formatVND(x.c)}`).join('\n');
@@ -9309,7 +9342,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (custNameEl) custNameEl.innerText = p.customerName || 'Khách Lẻ';
             if (custPhoneEl) custPhoneEl.innerText = p.customerPhone || '--';
             if (sellerEl) sellerEl.innerText = p.seller || '--';
-            if (prodNameEl) prodNameEl.innerText = `${p.brand} ${p.name}`;
+            if (prodNameEl) prodNameEl.innerText = `${prodTitle(p)}`;
             if (prodCondEl) prodCondEl.innerText = `${p.imei ? 'IMEI: ' + p.imei + ' | ' : ''}${p.appearance || p.condition || 'Zin keng'}`;
             if (prodPriceEl) prodPriceEl.innerText = formatVND(p.sellingPrice);
             if (totalPriceEl) totalPriceEl.innerText = formatVND(p.sellingPrice);
@@ -10124,6 +10157,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         // Vẽ bảng máy còn hàng cho Kho Cửa Hàng hoặc Kho Liên Kết (dùng chung một hàm)
+        // Tên hiển thị: điện thoại = "Hãng Tên"; linh kiện = "Loại Hãng Tên" (vd: Màn hình HD iPhone X)
+        function prodTitle(p) {
+            if (!p) return '';
+            if (p.brand !== 'Linh kiện') return `${p.brand || ''} ${p.name || ''}`.trim();
+            const name = (p.name || '').trim(), low = name.toLowerCase();
+            const parts = [];
+            if (p.partType && !low.startsWith(p.partType.toLowerCase())) parts.push(p.partType);
+            if (p.partBrand && !low.includes(p.partBrand.toLowerCase())) parts.push(p.partBrand);
+            parts.push(name);
+            return parts.join(' ').replace(/\s+/g, ' ').trim();
+        }
+        window.prodTitle = prodTitle;
         const STANDARD_BRANDS = ['iPhone', 'Samsung', 'Xiaomi', 'Redmi', 'POCO', 'Huawei', 'Honor', 'Vivo', 'iQOO', 'OPPO', 'Realme', 'Linh kiện'];
 
         // Danh sách máy đang hiển thị ở mỗi kho (theo bộ lọc / sắp xếp hiện tại) để nút "Copy list" dùng
@@ -10149,7 +10194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             const lines = list.map(p => {
                 const spec = [p.ram, p.storage].filter(Boolean).join('/');
-                const name = `${p.brand || ''} ${p.name || ''}`.trim() + (spec ? ` ${spec}` : '');
+                const name = prodTitle(p) + (spec ? ` ${spec}` : '');
                 return `📱 ${name} 👉 💰 ${maskPrice(p.sellingPrice)}`;
             });
             const text = lines.join('\n') +
@@ -10206,7 +10251,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return text.includes(searchVal) && matchBrand;
             });
 
-            const fullName = p => p.brand === 'Linh kiện' ? (p.name || '').trim() : `${p.brand || ''} ${p.name || ''}`.trim();
+            const fullName = p => prodTitle(p);
             const sorters = {
                 // Mới nhất = máy vừa thêm vào kho lên đầu (theo thời điểm thêm, ghi trong mã máy),
                 // máy không có thời điểm thêm thì xếp theo ngày nhập
@@ -10239,7 +10284,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <div class="min-w-0">
                                 <div class="text-[15px] font-extrabold text-slate-900 leading-tight">${escapeHtml(fullName(p))}</div>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
-                                    ${p.partType ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700">${escapeHtml(p.partType)}</span>` : ''}${p.partBrand ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600">${escapeHtml(p.partBrand)}</span>` : ''}
+                                    
                                     ${p.ram || p.storage ? `<span class="font-semibold">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}
                                     ${p.imei ? `<span class="bg-slate-100 text-slate-600 px-1.5 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
                                     <span><i class="fa-regular fa-calendar mr-0.5"></i>${formatDateVN(p.importedAt)}</span>
@@ -10272,7 +10317,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <td class="py-3 px-4">
                         <div class="text-sm font-bold text-slate-900">${escapeHtml(fullName(p))}</div>
                         <div class="flex items-center gap-2 mt-0.5">
-                            ${p.partType ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700">${escapeHtml(p.partType)}</span>` : ''}${p.partBrand ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600">${escapeHtml(p.partBrand)}</span>` : ''}
+                            
                             ${p.ram || p.storage ? `<span class="text-xs text-slate-400">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}
                             ${p.imei ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
                             ${p.appearance || p.condition ? `<span class="text-[11px] text-slate-500 truncate max-w-[160px]" title="${escapeHtml(p.appearance || p.condition)}">${escapeHtml(p.appearance || p.condition)}</span>` : ''}
@@ -10837,10 +10882,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             else { calM += step; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } }
             renderCal();
         };
-        window.openWeatherModal = function () {
+        window.openWeatherModal = function (anchor) {
             const t = todayVN(); calY = t.y; calM = t.m;
             renderToday(); renderWeek(); renderCal();
-            document.getElementById('weather-modal').classList.remove('hidden');
+            const wm = document.getElementById('weather-modal'), panel = wm.firstElementChild;
+            // Máy tính: bấm ô thời tiết ở cột trái -> popup trượt ra ngay cạnh cột trái
+            const side = anchor && window.innerWidth >= 768 && anchor.closest('aside');
+            wm.classList.toggle('wx-side', !!side);
+            if (panel) {
+                if (side) {
+                    const a = side.getBoundingClientRect(), r = anchor.getBoundingClientRect(), vh = window.innerHeight;
+                    const left = a.right + 14, top = Math.max(12, a.top);
+                    panel.style.left = left + 'px'; panel.style.top = top + 'px';
+                    panel.style.maxHeight = (vh - top - 12) + 'px';
+                    panel.style.transformOrigin = `0px ${r.top + r.height / 2 - top}px`;
+                } else ['left', 'top', 'maxHeight', 'transformOrigin'].forEach(k => panel.style[k] = '');
+            }
+            wm.classList.remove('hidden');
             loadWeather().then(() => { if (!document.getElementById('weather-modal').classList.contains('hidden')) { renderToday(); renderWeek(); } });
         };
         window.closeWeatherModal = function () { const m = document.getElementById('weather-modal'); if (m) m.classList.add('hidden'); };
