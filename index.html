@@ -3080,6 +3080,33 @@ html body #side-nav#side-nav#side-nav#side-nav #tab-parts-btn i, html body #mobi
 html body main #view-parts#view-parts .page-icon.page-icon.page-icon i { color: #14b8a6 !important; }
 /* thanh dock 7 mục: chữ nhỏ lại chút cho vừa */
 #mobile-nav .mnav-btn span { font-size: 10px !important; letter-spacing: -.1px; white-space: nowrap; }
+
+/* Nền: tăng xanh lá, hồng, tím */
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(40% 36% at 6% 8%, rgba(120, 215, 155, .62) 0%, rgba(120, 215, 155, 0) 70%),
+        radial-gradient(34% 32% at 94% 8%, rgba(200, 160, 255, .55) 0%, rgba(200, 160, 255, 0) 70%),
+        radial-gradient(38% 32% at 48% 44%, rgba(245, 160, 215, .46) 0%, rgba(245, 160, 215, 0) 70%),
+        radial-gradient(42% 38% at 88% 58%, rgba(130, 215, 165, .55) 0%, rgba(130, 215, 165, 0) 70%),
+        radial-gradient(38% 34% at 10% 66%, rgba(190, 150, 255, .50) 0%, rgba(190, 150, 255, 0) 70%),
+        radial-gradient(42% 36% at 36% 96%, rgba(255, 160, 210, .52) 0%, rgba(255, 160, 210, 0) 70%),
+        radial-gradient(36% 32% at 84% 98%, rgba(175, 135, 250, .50) 0%, rgba(175, 135, 250, 0) 70%),
+        radial-gradient(30% 26% at 62% 18%, rgba(150, 225, 180, .40) 0%, rgba(150, 225, 180, 0) 70%),
+        linear-gradient(160deg, #eef8f1 0%, #f5f0f6 45%, #f6eef6 75%, #f1edfa 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+            radial-gradient(90% 22% at 0% 2%, rgba(120, 215, 155, .60) 0%, rgba(120, 215, 155, 0) 70%),
+            radial-gradient(80% 22% at 100% 8%, rgba(200, 160, 255, .55) 0%, rgba(200, 160, 255, 0) 70%),
+            radial-gradient(90% 22% at 30% 38%, rgba(245, 160, 215, .46) 0%, rgba(245, 160, 215, 0) 70%),
+            radial-gradient(90% 24% at 100% 54%, rgba(130, 215, 165, .55) 0%, rgba(130, 215, 165, 0) 70%),
+            radial-gradient(90% 22% at 0% 70%, rgba(190, 150, 255, .50) 0%, rgba(190, 150, 255, 0) 70%),
+            radial-gradient(90% 22% at 20% 96%, rgba(255, 160, 210, .52) 0%, rgba(255, 160, 210, 0) 70%),
+            radial-gradient(90% 22% at 100% 88%, rgba(175, 135, 250, .50) 0%, rgba(175, 135, 250, 0) 70%),
+            linear-gradient(180deg, #eef8f1 0%, #f5f0f6 45%, #f6eef6 75%, #f1edfa 100%) !important;
+    }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
