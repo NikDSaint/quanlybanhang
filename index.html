@@ -3107,6 +3107,65 @@ html:not(.dark) body.app-bg::before {
             linear-gradient(180deg, #eef8f1 0%, #f5f0f6 45%, #f6eef6 75%, #f1edfa 100%) !important;
     }
 }
+
+/* Nền: nhiều xanh lá, các màu tản đều mỗi nơi một chút */
+html:not(.dark) body.app-bg::before {
+    background:
+        radial-gradient(34% 30% at 6% 8%, rgba(120, 215, 155, 0.6) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(22% 18% at 28% 4%, rgba(190, 150, 255, 0.4) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(24% 20% at 52% 10%, rgba(120, 215, 155, 0.45) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(22% 20% at 76% 4%, rgba(245, 160, 215, 0.4) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(26% 24% at 95% 14%, rgba(190, 150, 255, 0.5) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(22% 20% at 18% 28%, rgba(245, 160, 215, 0.4) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(24% 20% at 42% 30%, rgba(150, 230, 200, 0.45) 0%, rgba(150, 230, 200, 0) 72%),
+        radial-gradient(22% 20% at 66% 26%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(24% 22% at 88% 36%, rgba(150, 230, 200, 0.42) 0%, rgba(150, 230, 200, 0) 72%),
+        radial-gradient(26% 22% at 4% 46%, rgba(190, 150, 255, 0.45) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(24% 22% at 30% 52%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(22% 20% at 54% 48%, rgba(245, 160, 215, 0.42) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(26% 22% at 78% 56%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(20% 18% at 98% 62%, rgba(160, 205, 250, 0.35) 0%, rgba(160, 205, 250, 0) 72%),
+        radial-gradient(24% 22% at 14% 72%, rgba(150, 230, 200, 0.45) 0%, rgba(150, 230, 200, 0) 72%),
+        radial-gradient(24% 20% at 40% 74%, rgba(190, 150, 255, 0.42) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(22% 20% at 64% 72%, rgba(120, 215, 155, 0.48) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(24% 22% at 88% 80%, rgba(245, 160, 215, 0.45) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(26% 22% at 6% 94%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(24% 20% at 28% 96%, rgba(245, 160, 215, 0.45) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(24% 22% at 52% 92%, rgba(120, 215, 155, 0.48) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(24% 20% at 76% 98%, rgba(190, 150, 255, 0.48) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(20% 18% at 96% 90%, rgba(120, 215, 155, 0.45) 0%, rgba(120, 215, 155, 0) 72%),
+        linear-gradient(160deg, #eef8f1 0%, #f3f4f2 45%, #f5f0f5 75%, #eff3f4 100%) !important;
+}
+@media (max-width: 767px) {
+    html:not(.dark) body.app-bg::before {
+        background:
+        radial-gradient(88% 16% at 6% 8%, rgba(120, 215, 155, 0.6) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(57% 10% at 28% 4%, rgba(190, 150, 255, 0.4) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(62% 11% at 52% 10%, rgba(120, 215, 155, 0.45) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(57% 11% at 76% 4%, rgba(245, 160, 215, 0.4) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(68% 13% at 95% 14%, rgba(190, 150, 255, 0.5) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(57% 11% at 18% 28%, rgba(245, 160, 215, 0.4) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(62% 11% at 42% 30%, rgba(150, 230, 200, 0.45) 0%, rgba(150, 230, 200, 0) 72%),
+        radial-gradient(57% 11% at 66% 26%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(62% 12% at 88% 36%, rgba(150, 230, 200, 0.42) 0%, rgba(150, 230, 200, 0) 72%),
+        radial-gradient(68% 12% at 4% 46%, rgba(190, 150, 255, 0.45) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(62% 12% at 30% 52%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(57% 11% at 54% 48%, rgba(245, 160, 215, 0.42) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(68% 12% at 78% 56%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(52% 10% at 98% 62%, rgba(160, 205, 250, 0.35) 0%, rgba(160, 205, 250, 0) 72%),
+        radial-gradient(62% 12% at 14% 72%, rgba(150, 230, 200, 0.45) 0%, rgba(150, 230, 200, 0) 72%),
+        radial-gradient(62% 11% at 40% 74%, rgba(190, 150, 255, 0.42) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(57% 11% at 64% 72%, rgba(120, 215, 155, 0.48) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(62% 12% at 88% 80%, rgba(245, 160, 215, 0.45) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(68% 12% at 6% 94%, rgba(120, 215, 155, 0.5) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(62% 11% at 28% 96%, rgba(245, 160, 215, 0.45) 0%, rgba(245, 160, 215, 0) 72%),
+        radial-gradient(62% 12% at 52% 92%, rgba(120, 215, 155, 0.48) 0%, rgba(120, 215, 155, 0) 72%),
+        radial-gradient(62% 11% at 76% 98%, rgba(190, 150, 255, 0.48) 0%, rgba(190, 150, 255, 0) 72%),
+        radial-gradient(52% 10% at 96% 90%, rgba(120, 215, 155, 0.45) 0%, rgba(120, 215, 155, 0) 72%),
+        linear-gradient(180deg, #eef8f1 0%, #f3f4f2 45%, #f5f0f5 75%, #eff3f4 100%) !important;
+    }
+}
+html:not(.dark) body.app-bg::after { display: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
