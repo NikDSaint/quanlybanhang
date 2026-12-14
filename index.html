@@ -3208,6 +3208,40 @@ html body .store-seg .seg-btn i.fa-microchip { color: #14b8a6 !important; }
 html body #detail-modal.dt-anchor.dt-anchor { background: rgba(30, 25, 60, .08) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; animation: none !important; }
 html body #detail-modal.dt-anchor > div { position: fixed !important; max-width: none !important; margin: 0 !important; max-height: calc(100vh - 24px) !important; animation: notifPop .26s cubic-bezier(.2, .9, .3, 1.12) !important;
     box-shadow: 0 30px 70px -24px rgba(50, 40, 100, .45), 0 4px 14px rgba(50, 40, 100, .12) !important; }
+
+/* icon thời tiết hạ xuống một chút */
+body .sw-card .sw-fx-in:not(.sw-mbig) { transform: translateY(.14em); }
+body.wx-frost .sw-card .sw-fx-in.sw-mbig.sw-mbig.sw-mbig, .sw-card .sw-fx-in.sw-mbig.sw-mbig.sw-mbig { transform: translateY(.2em) !important; }
+
+/* Popup xem sản phẩm trên máy tính: bố cục giống điện thoại */
+@media (min-width: 640px) {
+    html body #detail-modal > div { max-width: 440px !important; }
+    html body #detail-modal.dt-anchor > div { width: 440px !important; }
+    #detail-modal > div > div:first-child > div:first-child { flex-direction: column; align-items: flex-start; gap: 6px; }
+    #detail-modal h2 { font-size: 22px !important; }
+    #detail-modal #dt-warehouse-badge { font-size: 11px !important; padding: 3px 10px !important; }
+    #detail-modal #dt-status-badge { font-size: 13px !important; padding: 5px 12px !important; }
+    #detail-modal > div > div:nth-child(2) { padding: 20px 22px !important; }
+    #detail-modal > div > div:nth-child(2) > .grid.grid-cols-3 > div { padding: 12px 8px !important; }
+    #detail-modal > div > div:nth-child(2) > .grid.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    #detail-modal > div > div:nth-child(2) > .grid.grid-cols-2 > div { padding: 14px !important; }
+    #detail-modal > div > div:nth-child(2) > .grid.grid-cols-2 > div:last-child { grid-column: span 2 / span 2 !important; }
+    #detail-modal > div > div:nth-child(2) span.uppercase { font-size: 11px !important; }
+    #detail-modal :is(#dt-imei, #dt-ram, #dt-storage) { font-size: 14px !important; }
+    #detail-modal :is(#dt-import-price, #dt-selling-price, #dt-commission) { font-size: 17px !important; }
+    #detail-modal #dt-condition { font-size: 13.5px !important; }
+    #detail-modal > div > div:last-child button { font-size: 13px !important; padding: 9px 16px !important; }
+}
+
+/* Điện thoại: icon thời tiết to, hạ thấp, nằm dưới lớp chữ */
+.sw-card .sw-rcol { position: relative; }
+.sw-card .sw-rcol > :not([data-sw="fx"]) { position: relative; z-index: 1; }
+.sw-card .sw-rcol > div:first-child { position: static; }
+.sw-card .sw-rcol [data-sw="temp"] { position: relative; z-index: 1; }
+body.wx-frost .sw-card .sw-rcol .sw-fx-in.sw-mbig.sw-mbig.sw-mbig.sw-mbig, .sw-card .sw-rcol .sw-fx-in.sw-mbig.sw-mbig.sw-mbig.sw-mbig {
+    position: absolute !important; right: -8px; top: .42em; z-index: 0 !important;
+    height: 2.15em !important; margin: 0 !important; transform: none !important; opacity: .95; pointer-events: none;
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -7864,8 +7898,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const ram = document.getElementById('dt-ram');
             const storage = document.getElementById('dt-storage');
 
-            if (brandBadge) brandBadge.innerText = p.brand || 'Khác';
-            if (productName) productName.innerText = p.name || '--';
+            const isPartDt = p.brand === 'Linh kiện';
+            if (brandBadge) { brandBadge.innerText = isPartDt ? '' : (p.brand || 'Khác'); brandBadge.style.display = isPartDt ? 'none' : ''; }
+            if (productName) productName.innerText = (isPartDt ? prodTitle(p) : p.name) || '--';
             if (brand) brand.innerText = p.brand || '--';
             if (ram) ram.innerText = p.ram || '--';
             if (storage) storage.innerText = p.storage || '--';
@@ -8607,7 +8642,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const custPhone = document.getElementById('sell-customer-phone');
 
             if (idInput) idInput.value = p.id;
-            if (titleEl) titleEl.innerText = `${p.brand} - ${p.name}`;
+            if (titleEl) titleEl.innerText = p.brand === 'Linh kiện' ? prodTitle(p) : `${p.brand} - ${p.name}`;
             if (infoEl) infoEl.innerText = `Giá bán: ${formatVND(p.sellingPrice)} | Hoa hồng: ${formatVND(p.commission)}`;
             if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
             sellListedPrice = Number(p.sellingPrice) || 0;
@@ -11393,7 +11428,7 @@ window.openThemeMenu = function (btn) {
         var eye = (Date.now() - lastAt < 800) ? lastEye : null;
         var vw = window.innerWidth, vh = window.innerHeight;
         if (eye && vw >= 768 && eye.isConnected) {
-            var r = eye.getBoundingClientRect(), w = Math.min(512, vw - 24);
+            var r = eye.getBoundingClientRect(), w = Math.min(440, vw - 24);
             var left = r.right + 14;
             if (left + w > vw - 12) left = Math.max(12, r.left - 14 - w);   // không đủ chỗ bên phải thì sang trái
             modal.classList.add('dt-anchor');
