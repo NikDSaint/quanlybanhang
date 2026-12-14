@@ -3191,6 +3191,18 @@ html body #weather-modal.wx-side > div { position: fixed !important; margin: 0 !
 @keyframes wxSlide { from { opacity: 0; transform: translateX(-28px) scale(.92); } to { opacity: 1; transform: none; } }
 
 #theme-menu.side-pop { animation: notifPop .24s cubic-bezier(.2, .9, .3, 1.15); border-radius: 22px !important; padding: 8px !important; }
+
+/* Viên trượt 2 tab: nhún nhẹ, không văng quá mép */
+.seg-thumb.seg-thumb { transition: transform .32s cubic-bezier(.3, 1.08, .5, 1) !important; }
+@keyframes segSoft { 0% { scale: 1 1; } 40% { scale: 1.04 .96; } 100% { scale: 1 1; } }
+.seg.moving .seg-thumb.seg-thumb { animation: segSoft .4s ease-out !important; }
+.seg { overflow: hidden; }
+/* tag Điện Thoại / Linh Kiện không trồi lên khi chuyển, để thấy viên trượt */
+main > [id^="view-"]:not(.hidden) > .store-seg { animation: none !important; }
+.store-seg .seg-btn i { color: inherit; }
+html body .store-seg .seg-btn i.fa-mobile-screen-button { color: #f97316 !important; }
+html body .store-seg .seg-btn i.fa-microchip { color: #14b8a6 !important; }
+@media (min-width: 768px) { .store-seg { min-width: 320px; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3421,9 +3433,10 @@ html body #weather-modal.wx-side > div { position: fixed !important; margin: 0 !
 
             <!-- VIEW 1: TỔNG QUAN KHO -->
             <div id="view-inventory" class="space-y-4">
-                <div class="store-tags mg-subtabs">
-                    <button type="button" onclick="switchTab('inventory')" class="mg-sub on"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
-                    <button type="button" onclick="switchTab('parts')" class="mg-sub"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
+                <div class="seg store-seg w-full md:w-auto" data-active="items">
+                    <span class="seg-thumb" aria-hidden="true"></span>
+                    <button type="button" onclick="switchTab('inventory')" class="seg-btn active"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
+                    <button type="button" onclick="switchTab('parts')" class="seg-btn"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
@@ -3549,9 +3562,10 @@ html body #weather-modal.wx-side > div { position: fixed !important; margin: 0 !
 
             <!-- VIEW: KHO LINH KIỆN -->
             <div id="view-parts" class="space-y-4 hidden">
-                <div class="store-tags mg-subtabs">
-                    <button type="button" onclick="switchTab('inventory')" class="mg-sub"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
-                    <button type="button" onclick="switchTab('parts')" class="mg-sub on"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
+                <div class="seg store-seg w-full md:w-auto" data-active="customers">
+                    <span class="seg-thumb" aria-hidden="true"></span>
+                    <button type="button" onclick="switchTab('inventory')" class="seg-btn"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
+                    <button type="button" onclick="switchTab('parts')" class="seg-btn active"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
@@ -6677,6 +6691,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 else { mgmtPane = 'profit'; tabName = 'management'; }
             }
 
+            // 2 tag Điện Thoại / Linh Kiện: viên trượt từ vị trí cũ sang vị trí mới
+            if ((currentTab === 'inventory' && tabName === 'parts') || (currentTab === 'parts' && tabName === 'inventory')) {
+                const seg = document.querySelector(`#view-${tabName} .store-seg`);
+                if (seg) {
+                    seg.dataset.active = tabName === 'parts' ? 'items' : 'customers';
+                    void seg.offsetWidth;
+                    requestAnimationFrame(() => {
+                        seg.dataset.active = tabName === 'parts' ? 'customers' : 'items';
+                        seg.classList.remove('moving'); void seg.offsetWidth; seg.classList.add('moving');
+                        clearTimeout(seg._t); seg._t = setTimeout(() => seg.classList.remove('moving'), 520);
+                    });
+                }
+            }
             currentTab = tabName;
             const tabIconColors = {
                 'inventory': { active: 'text-orange-500', inactive: 'text-orange-500' },
