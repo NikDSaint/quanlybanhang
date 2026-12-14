@@ -3189,6 +3189,8 @@ html body #weather-modal.wx-side.wx-side { background: transparent !important; -
 html body #weather-modal.wx-side > div { position: fixed !important; margin: 0 !important; overflow-y: auto; animation: wxSlide .3s cubic-bezier(.2, .9, .3, 1.1) !important;
     box-shadow: 0 30px 70px -24px rgba(50, 40, 100, .45), 0 4px 14px rgba(50, 40, 100, .12) !important; }
 @keyframes wxSlide { from { opacity: 0; transform: translateX(-28px) scale(.92); } to { opacity: 1; transform: none; } }
+
+#theme-menu.side-pop { animation: notifPop .24s cubic-bezier(.2, .9, .3, 1.15); border-radius: 22px !important; padding: 8px !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -5653,9 +5655,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const r = anchor.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, gap = 10;
                 const w = Math.min(380, vw - 16);
                 let left, top, ox, oy;
-                if (r.left < vw / 2 && vw >= 768) {            // chuông ở cột trái (máy tính): bung sang phải
-                    left = r.right + gap; top = Math.max(8, r.top - 8);
-                    ox = '0px'; oy = (r.top + r.height / 2 - top) + 'px';
+                const side = vw >= 768 && anchor.closest('aside');
+                if (side) {                                  // chuông ở cột trái (máy tính): ra cạnh cột trái, ngang popup lịch
+                    const a = side.getBoundingClientRect();
+                    left = a.right + 14; top = Math.max(12, a.top);
+                    ox = (r.left - left) + 'px'; oy = (r.top + r.height / 2 - top) + 'px';
                 } else {                                     // chuông trên thanh đầu (điện thoại): bung xuống dưới
                     left = Math.min(Math.max(8, r.left + r.width / 2 - w + 28), vw - w - 8); top = r.bottom + gap;
                     ox = (r.left + r.width / 2 - left) + 'px'; oy = '0px';
@@ -11319,6 +11323,23 @@ window.openThemeMenu = function (btn) {
             var nowOn = !document.documentElement.classList.contains('lg-solid');
             window.setGlassSolid(nowOn); b.classList.toggle('on', nowOn);
         });
+    };
+})();
+</script>
+
+<script>
+/* Menu giao diện sáng / tối: trên máy tính ra cạnh cột trái, ngang popup lịch & thông báo */
+(function () {
+    var orig = window.openThemeMenu; if (!orig) return;
+    window.openThemeMenu = function (btn) {
+        orig(btn);
+        var menu = document.getElementById('theme-menu'), side = btn && btn.closest && btn.closest('aside');
+        if (!menu || !side || window.innerWidth < 768) return;
+        var a = side.getBoundingClientRect(), r = btn.getBoundingClientRect();
+        var left = a.right + 14, top = Math.max(12, a.top);
+        menu.style.left = left + 'px'; menu.style.top = top + 'px'; menu.style.width = '300px';
+        menu.style.transformOrigin = (r.left - left) + 'px ' + (r.top + r.height / 2 - top) + 'px';
+        menu.classList.add('side-pop');
     };
 })();
 </script>
