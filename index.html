@@ -3203,6 +3203,11 @@ main > [id^="view-"]:not(.hidden) > .store-seg { animation: none !important; }
 html body .store-seg .seg-btn i.fa-mobile-screen-button { color: #f97316 !important; }
 html body .store-seg .seg-btn i.fa-microchip { color: #14b8a6 !important; }
 @media (min-width: 768px) { .store-seg { min-width: 320px; } }
+
+/* Popup chi tiết bung từ nút con mắt */
+html body #detail-modal.dt-anchor.dt-anchor { background: rgba(30, 25, 60, .08) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; animation: none !important; }
+html body #detail-modal.dt-anchor > div { position: fixed !important; max-width: none !important; margin: 0 !important; max-height: calc(100vh - 24px) !important; animation: notifPop .26s cubic-bezier(.2, .9, .3, 1.12) !important;
+    box-shadow: 0 30px 70px -24px rgba(50, 40, 100, .45), 0 4px 14px rgba(50, 40, 100, .12) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -11368,6 +11373,46 @@ window.openThemeMenu = function (btn) {
         menu.style.transformOrigin = (r.left - left) + 'px ' + (r.top + r.height / 2 - top) + 'px';
         menu.classList.add('side-pop');
     };
+})();
+</script>
+
+<script>
+/* Bấm con mắt (Xem): popup chi tiết bung ra ngay bên phải nút con mắt (máy tính) */
+(function () {
+    var lastEye = null, lastAt = 0;
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('button[onclick^="openDetailModal("]');
+        if (b) { lastEye = b; lastAt = Date.now(); }
+    }, true);
+    function install() {
+    var orig = window.openDetailModal; if (!orig || orig.__eye) return;
+    window.openDetailModal = function (id) {
+        var r0 = orig.apply(this, arguments);
+        var modal = document.getElementById('detail-modal'), panel = modal && modal.firstElementChild;
+        if (!panel) return r0;
+        var eye = (Date.now() - lastAt < 800) ? lastEye : null;
+        var vw = window.innerWidth, vh = window.innerHeight;
+        if (eye && vw >= 768 && eye.isConnected) {
+            var r = eye.getBoundingClientRect(), w = Math.min(512, vw - 24);
+            var left = r.right + 14;
+            if (left + w > vw - 12) left = Math.max(12, r.left - 14 - w);   // không đủ chỗ bên phải thì sang trái
+            modal.classList.add('dt-anchor');
+            panel.style.width = w + 'px'; panel.style.left = left + 'px'; panel.style.top = '0px';
+            var h = Math.min(panel.offsetHeight, vh - 24);
+            var top = Math.min(Math.max(12, r.top + r.height / 2 - 60), vh - h - 12);
+            panel.style.top = top + 'px';
+            panel.style.transformOrigin = (r.left + r.width / 2 - left) + 'px ' + (r.top + r.height / 2 - top) + 'px';
+            panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
+        } else {
+            modal.classList.remove('dt-anchor');
+            ['width', 'left', 'top', 'transformOrigin'].forEach(function (k) { panel.style[k] = ''; });
+        }
+        return r0;
+    };
+    window.openDetailModal.__eye = true;
+    }
+    if (document.readyState === 'complete') install(); else window.addEventListener('load', install);
+    document.addEventListener('DOMContentLoaded', install);
 })();
 </script>
 </body>
