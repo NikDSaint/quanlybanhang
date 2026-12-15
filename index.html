@@ -9883,12 +9883,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
-        // Tiếng "ting ting" ngắn
-        function playNotifSound() {
-            if (!isSoundOn()) return;
+        // Tiếng thông báo: "nokia" (tin nhắn Nokia, mặc định) hoặc "ting" (ting ting ngắn)
+        const NOTIF_TONE_KEY = 'aistore_notif_tone';
+        const getNotifTone = () => { try { return localStorage.getItem(NOTIF_TONE_KEY) || 'nokia'; } catch (e) { return 'nokia'; } };
+        let nokiaBuf = null, nokiaLoading = null;
+        function loadNokia() {
+            if (nokiaBuf || nokiaLoading || !audioCtx) return nokiaLoading;
+            nokiaLoading = fetch('/sounds/notify.mp3').then(r => r.arrayBuffer())
+                .then(ab => new Promise((res, rej) => audioCtx.decodeAudioData(ab, res, rej)))
+                .then(b => { nokiaBuf = b; return b; }).catch(() => { nokiaLoading = null; });
+            return nokiaLoading;
+        }
+        document.addEventListener('pointerdown', () => { unlockAudio(); loadNokia(); }, { passive: true, once: true });
+        function playNokia() {
+            const go = (b) => { const src = audioCtx.createBufferSource(); src.buffer = b; const g = audioCtx.createGain(); g.gain.value = 0.9; src.connect(g).connect(audioCtx.destination); src.start(); };
+            if (nokiaBuf) go(nokiaBuf);
+            else { const pr = loadNokia(); if (pr) pr.then(b => { if (b) go(b); else playTing(); }); else playTing(); }
+        }
+        function playNotifSound(force) {
+            if (!force && !isSoundOn()) return;
             try {
                 unlockAudio();
                 if (!audioCtx || audioCtx.state !== 'running') return;
+                if (getNotifTone() === 'nokia') playNokia(); else playTing();
+            } catch (e) {}
+        }
+        window.setNotifTone = function (t) {
+            try { localStorage.setItem(NOTIF_TONE_KEY, t); } catch (e) {}
+            playNotifSound(true); renderNotifSettings();
+        };
+        // Tiếng "ting ting" ngắn
+        function playTing() {
+            try {
                 const t0 = audioCtx.currentTime;
                 [[880, 0], [1318.5, 0.16]].forEach(([freq, delay]) => {
                     const osc = audioCtx.createOscillator();
@@ -9978,10 +10004,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${permBtn}
                 </div>
                 <div class="flex items-center justify-between gap-2 py-1.5">
-                    <div class="text-xs"><div class="font-bold text-slate-800"><i class="fa-solid fa-volume-high text-purple-600 mr-1.5"></i>Âm thanh thông báo</div><div class="text-[10px] text-slate-500">Kêu "ting ting" khi có đơn / máy mới</div></div>
+                    <div class="text-xs"><div class="font-bold text-slate-800"><i class="fa-solid fa-volume-high text-purple-600 mr-1.5"></i>Âm thanh thông báo</div><div class="text-[10px] text-slate-500">Kêu khi có đơn / máy mới</div></div>
                     <button onclick="toggleNotifSound()" class="w-11 h-6 rounded-full relative transition ${sound ? 'bg-purple-600' : 'bg-slate-300'}" title="Bật / tắt âm thanh">
                         <span class="absolute top-0.5 ${sound ? 'left-[22px]' : 'left-0.5'} w-5 h-5 rounded-full bg-white shadow transition-all"></span>
                     </button>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5">
+                    <div class="text-xs"><div class="font-bold text-slate-800"><i class="fa-solid fa-music text-purple-600 mr-1.5"></i>Tiếng chuông</div><div class="text-[10px] text-slate-500">Bấm để chọn & nghe thử</div></div>
+                    <div class="flex gap-1.5">
+                        ${[['nokia', 'Nokia SMS'], ['ting', 'Ting ting']].map(([k, l]) => `<button type="button" onclick="setNotifTone('${k}')" class="no-glass px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${getNotifTone() === k ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${getNotifTone() === k ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-solid fa-play mr-1 text-[9px]"></i>'}${l}</button>`).join('')}
+                    </div>
                 </div>`;
         }
 

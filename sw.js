@@ -3,13 +3,14 @@
 // - Chỉ dùng bản lưu sẵn khi mất mạng, để app vẫn mở được
 // - Không đụng tới dữ liệu Firebase (Firebase tự đồng bộ)
 // Khi sửa tệp này, tăng số phiên bản để máy người dùng nhận bản mới.
-const CACHE = 'aistore-v6-93';
+const CACHE = 'aistore-v6-94';
 const CORE = [
   '/',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/icons/favicon.png'
+  '/icons/favicon.png',
+  '/sounds/notify.mp3'
 ];
 
 self.addEventListener('install', (event) => {
