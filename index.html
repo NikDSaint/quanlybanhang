@@ -3316,6 +3316,32 @@ aside .side-tools > button { width: 32px !important; height: 32px !important; }
 aside .side-brand .logo-full { height: 46px !important; }
 .side-quick { white-space: nowrap; font-size: 11px; }
 aside .sw-compact .sw-val > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* 4 nút tròn bên phải logo (2 hàng) */
+aside .side-quad.side-quad.side-quad.side-quad { display: grid !important; grid-template-columns: 32px 32px; gap: 6px !important; flex-direction: initial !important; }
+aside .side-quad > button { width: 32px !important; height: 32px !important; border-radius: 9999px !important; margin: 0 !important; }
+aside .side-av-btn { padding: 2px !important; background: linear-gradient(180deg,#fff,rgba(255,255,255,.7)); border: 1px solid #fff; box-shadow: 0 4px 10px -6px rgba(60,50,110,.5); }
+aside .side-av-btn #user-avatar { border-radius: 9999px !important; overflow: hidden; font-size: 11px; }
+aside .side-av-btn #user-avatar img { border-radius: 9999px; width: 100%; height: 100%; object-fit: cover; }
+html.dark aside .side-av-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); }
+aside .side-brand .logo-full { height: 72px !important; }
+/* nút thu gọn tròn nằm trên mép phải cột */
+.side-collapse-fab.side-collapse-fab.side-collapse-fab { position: fixed !important; z-index: 45; top: 50vh; transform: translateY(-50%); left: calc(12px + 224px - 14px);
+    width: 28px; height: 28px; border-radius: 9999px; align-items: center; justify-content: center; font-size: 11px; color: #6366f1;
+    background: linear-gradient(180deg,#fff,rgba(255,255,255,.85)); border: 1px solid rgba(255,255,255,.95);
+    box-shadow: 0 6px 16px -6px rgba(60,50,110,.45), inset 0 1px 0 #fff; transition: left .3s ease, transform .2s, color .2s; }
+.side-collapse-fab.side-collapse-fab:hover { color: #4338ca; transform: translateY(-50%) scale(1.1); }
+@media (min-width: 1024px) { .side-collapse-fab { left: calc(12px + 240px - 14px); } }
+html.side-mini .side-collapse-fab.side-collapse-fab { left: calc(12px + 78px - 14px); }
+html.side-mini .side-collapse-fab i { transform: rotate(180deg); }
+html.dark .side-collapse-fab.side-collapse-fab.side-collapse-fab.side-collapse-fab { background: #2a2a35; border-color: rgba(255,255,255,.12); color: #a5b4fc; }
+@media (min-width: 768px) {
+    html.side-mini aside .side-quad.side-quad.side-quad.side-quad { grid-template-columns: 32px; }
+}
+
+html body aside .side-brand.side-brand.side-brand { justify-content: space-between !important; }
+html body aside .side-brand.side-brand .side-quad.side-quad.side-quad.side-quad { margin-left: auto !important; margin-right: 0 !important; transform: none !important; }
+@media (min-width: 768px) { html.side-mini body aside .side-brand.side-brand .side-quad.side-quad.side-quad.side-quad { margin-left: 0 !important; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3358,13 +3384,14 @@ aside .sw-compact .sw-val > span { display: inline-flex; align-items: center; ga
     <aside class="hidden md:flex md:w-56 lg:w-60 bg-white/95 backdrop-blur border border-slate-200/80 rounded-3xl overflow-hidden shrink-0 flex-col md:ml-3 md:my-3 h-[calc(100vh-1.5rem)] sticky top-3 z-30 shadow-[0_8px_30px_-12px_rgba(76,29,149,0.18)]">
         <div class="p-3 md:p-3.5 flex-1 flex flex-col space-y-3 overflow-y-auto custom-scrollbar">
 
-            <!-- 1. Logo ngang + chuông, giao diện cùng một hàng -->
+            <!-- 1. Logo + 4 nút tròn (chuông, giao diện / ảnh đại diện, đăng xuất) -->
             <div class="side-brand flex items-center gap-2 pb-2.5 border-b border-slate-100 shrink-0">
                 <div class="brand-logo relative flex-1 min-w-0 flex items-center">
-                    <img src="/icons/logo-ngang.png?v=1" alt="A.I Store - Bán hàng" class="logo-full h-[40px] w-auto max-w-full object-contain">
+                    <img src="/icons/logo-wide.png?v=6" alt="A.I Store - Bán hàng" class="logo-full block dark:hidden h-[72px] w-auto max-w-full object-contain">
+                    <img src="/icons/logo-wide-dark.png?v=6" alt="A.I Store - Bán hàng" class="logo-full hidden dark:block h-[72px] w-auto max-w-full object-contain">
                     <img src="/icons/favicon.png?v=12" alt="A.I Store" class="logo-mini hidden w-9 h-9 object-contain">
                 </div>
-                <div class="side-tools flex items-center gap-1.5 shrink-0">
+                <div class="side-tools side-quad shrink-0">
                     <button id="btn-notifications" onclick="openNotificationsModal(this)" title="Xem thông báo" class="w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition">
                         <i class="fa-regular fa-bell text-[15px]"></i>
                         <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[9px] font-black rounded-full flex items-center justify-center hidden animate-pulse shadow-sm ring-2 ring-white">0</span>
@@ -3372,6 +3399,13 @@ aside .sw-compact .sw-val > span { display: inline-flex; align-items: center; ga
                     <button type="button" onclick="openThemeMenu(this)" class="theme-btn w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition" title="Giao diện">
                         <i class="fa-solid fa-circle-half-stroke text-[14px]"></i>
                     </button>
+                    <button id="user-badge" type="button" onclick="openProfileModal()" title="Tài khoản của bạn — bấm để đổi ảnh, mật khẩu" class="no-glass side-av-btn">
+                        <div id="user-avatar" class="w-full h-full rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-black flex items-center justify-center text-xs">A</div>
+                    </button>
+                    <button id="btn-auth-action" type="button" onclick="handleAuthActionClick()" title="Đăng xuất" aria-label="Đăng xuất" class="side-out-btn rounded-full bg-rose-50 text-rose-600 hover:text-rose-700 flex items-center justify-center transition">
+                        <i class="fa-solid fa-right-from-bracket text-[12px]"></i>
+                    </button>
+                    <span class="hidden"><span id="user-name-display">Chưa đăng nhập</span><span id="user-role-badge">—</span></span>
                 </div>
             </div>
 
@@ -3456,7 +3490,7 @@ aside .sw-compact .sw-val > span { display: inline-flex; align-items: center; ga
                 </div>
                 <div class="grid grid-cols-2 gap-2 mt-2">
                     <div><p class="text-[10px] text-slate-500 font-semibold">Đã bán</p><p class="text-lg font-black text-slate-800 leading-tight"><span id="st-today-units">0</span> <span class="text-[11px] font-bold text-slate-400">máy</span></p></div>
-                    <div id="st-today-rev-wrap"><p class="text-[10px] text-slate-500 font-semibold">Doanh thu</p><p id="st-today-rev" class="text-[15px] font-black text-emerald-600 leading-tight tabular-nums mt-0.5">0 ₫</p></div>
+                    <div id="st-today-rev-wrap"><p class="text-[10px] text-slate-500 font-semibold">Doanh thu</p><p id="st-today-rev" class="text-[13.5px] font-black text-emerald-600 leading-tight tabular-nums mt-1 whitespace-nowrap">0 ₫</p></div>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 mt-2.5">
                     <button id="st-quick-add" type="button" onclick="openAddModal()" class="no-glass side-quick"><i class="fa-solid fa-plus text-sky-500"></i>Thêm máy</button>
@@ -3464,35 +3498,9 @@ aside .sw-compact .sw-val > span { display: inline-flex; align-items: center; ga
                 </div>
             </div>
 
-            <!-- Tài khoản: ở đáy cột -->
-            <div class="side-account pt-2.5 border-t border-slate-100 shrink-0">
-                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-1.5">
-                    <button id="user-badge" type="button" onclick="openProfileModal()" title="Bấm vào để quản lý tài khoản & đổi mật khẩu" class="no-glass flex-1 min-w-0 flex items-center space-x-2.5 p-1 rounded-xl hover:bg-white/80 cursor-pointer text-left transition group">
-                        <div id="user-avatar" class="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-black flex items-center justify-center text-xs shadow-sm group-hover:scale-105 transition-transform shrink-0">
-                            A
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-1">
-                                <p id="user-name-display" class="text-xs font-bold leading-tight text-slate-800 truncate">Chưa đăng nhập</p>
-                                <i class="fa-solid fa-gear text-[9px] text-slate-400 group-hover:text-purple-600 transition-colors shrink-0"></i>
-                            </div>
-                            <span id="user-role-badge" class="mt-0.5 text-[8.5px] font-black px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 inline-block uppercase tracking-wider">
-                                —
-                            </span>
-                        </div>
-                    </button>
-                    <button id="btn-auth-action" type="button" onclick="handleAuthActionClick()" title="Đăng xuất" aria-label="Đăng xuất" class="w-8 h-8 shrink-0 rounded-full bg-rose-50 text-rose-600 hover:text-rose-700 flex items-center justify-center transition">
-                        <i class="fa-solid fa-right-from-bracket text-[12px]"></i>
-                    </button>
-                </div>
-            </div>
-
-            <button type="button" id="side-collapse" onclick="toggleSideMini()" class="no-glass side-collapse shrink-0" title="Thu gọn / mở rộng cột">
-                <i class="fa-solid fa-angles-left"></i><span>Thu gọn</span>
-            </button>
-
         </div>
     </aside>
+    <button type="button" id="side-collapse" onclick="toggleSideMini()" class="no-glass side-collapse-fab hidden md:flex" title="Thu gọn cột" aria-label="Thu gọn / mở rộng cột"><i class="fa-solid fa-chevron-left"></i></button>
 
     <!-- THANH TRÊN (điện thoại) -->
     <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-3 py-2 flex items-center gap-2.5">
@@ -11711,6 +11719,7 @@ window.openThemeMenu = function (btn) {
 
 <script>
 /* Thu gọn cột trái thành chỉ còn icon */
+(function(){ function mv(){ var b=document.getElementById('side-collapse'); if(b&&b.parentNode!==document.body) document.body.appendChild(b); } if(document.readyState!=='loading') mv(); else document.addEventListener('DOMContentLoaded', mv); })();
 window.toggleSideMini = function () {
     var on = !document.documentElement.classList.contains('side-mini');
     document.documentElement.classList.toggle('side-mini', on);
