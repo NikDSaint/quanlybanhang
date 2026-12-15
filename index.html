@@ -6339,12 +6339,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         snapshot.docChanges().forEach(change => {
                             if (change.doc.metadata.hasPendingWrites) return;
                             const id = change.doc.data().id || change.doc.id;
+                            const prev = prevById.get(id);
+                            // Bị xoá: huỷ đơn bán từ Kho Liên Kết, hoặc xoá máy khỏi kho
+                            if (change.type === 'removed') {
+                                if (!prev) return;
+                                const nm = prodTitle(prev);
+                                if (prev.status === 'SOLD') { if (isOrderInUserScope(prev)) notifyFromOtherDevice('Hủy đơn', `Đơn ${nm} (bán bởi ${prev.seller || 'Nhân viên'}) vừa bị hủy.`, 'cancel'); }
+                                else notifyFromOtherDevice('Đã xóa máy', `${nm} vừa bị xóa khỏi kho.`, 'system');
+                                return;
+                            }
                             const p = products.find(x => x.id === id);
                             if (!p) return;
-                            const prev = prevById.get(id);
                             const name = `${prodTitle(p)}`.trim();
                             const becameSold = p.status === 'SOLD' && (!prev || prev.status !== 'SOLD');
-                            if ((change.type === 'added' || change.type === 'modified') && becameSold) {
+                            if (change.type === 'modified' && prev && prev.status === 'SOLD' && p.status !== 'SOLD') {
+                                if (isOrderInUserScope(prev)) notifyFromOtherDevice('Hủy đơn', `Đơn ${name} (bán bởi ${prev.seller || 'Nhân viên'}) vừa bị hủy, máy đã về lại kho.`, 'cancel');
+                            } else if (change.type === 'modified' && prev && !becameSold && changeSummary(prev, p)) {
+                                if (p.status === 'SOLD') { if (isOrderInUserScope(p)) notifyFromOtherDevice('Sửa đơn', `Đơn ${name} vừa được sửa: ${changeSummary(prev, p)}.`, 'edit'); }
+                                else notifyFromOtherDevice('Sửa thông tin máy', `${name} vừa được sửa: ${changeSummary(prev, p)}.`, 'edit');
+                            } else if ((change.type === 'added' || change.type === 'modified') && becameSold) {
                                 if (!isOrderInUserScope(p)) return;
                                 notifyFromOtherDevice('Đã chốt đơn', `${p.seller || 'Nhân viên'} vừa bán ${name} giá ${formatVND(p.sellingPrice)}.`, 'sell');
                             } else if (change.type === 'added' && p.status !== 'SOLD' && !prev) {
@@ -8148,7 +8161,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 } catch (e) {}
             }
 
-            window.pushNotification('Hủy đơn bán máy', `Đơn máy "${prodName}" (bán bởi ${oldSeller}) đã được hủy. Toàn bộ chiết khấu đã được thu hồi.`, 'system');
+            window.pushNotification('Hủy đơn bán máy', `Đơn máy "${prodName}" (bán bởi ${oldSeller}) đã được hủy. Toàn bộ chiết khấu đã được thu hồi.`, 'cancel');
 
             window.closeCancelOrderModal();
             window.renderApp();
@@ -8430,6 +8443,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
             const nameInput = document.getElementById('form-name');
             if (nameInput) nameInput.value = p.name || '';
+            // RAM / bộ nhớ: chọn lại đúng giá trị đã lưu (không có trong danh sách thì điền vào ô tự ghi)
+            [['form-ram', 'form-ram-custom', p.ram], ['form-storage', 'form-storage-custom', p.storage]].forEach(([sid, cid, v]) => {
+                const sel = document.getElementById(sid), cus = document.getElementById(cid);
+                if (!sel) return;
+                v = (v || '').trim();
+                const has = [...sel.options].some(o => o.value === v);
+                if (!v || has) { sel.value = v; if (cus) { cus.value = ''; cus.classList.add('hidden'); } }
+                else { sel.value = 'CUSTOM'; if (cus) { cus.value = v; cus.classList.remove('hidden'); } }
+            });
             const appInput = document.getElementById('form-appearance');
             if (appInput) appInput.value = p.appearance || '';
             const colorInput = document.getElementById('form-color');
@@ -8581,10 +8603,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     managerId: sponsorManagerId,
                     managerCommission: managerCommission
                 };
+                const chg = changeSummary(existingProd, products[idx]);
+                if (existingProd.status === 'SOLD') window.pushNotification('Sửa đơn', `Đơn ${prodTitle(products[idx])} đã được sửa${chg ? ': ' + chg : ''}.`, 'edit');
+                else window.pushNotification('Sửa thông tin máy', `${prodTitle(products[idx])} đã được sửa${chg ? ': ' + chg : ''}.`, 'edit');
             } else {
                 products.unshift(newProd);
                 const whName = warehouseVal === 'PARTNER' ? 'Kho Liên Kết' : (document.getElementById('form-brand')?.value === 'Linh kiện' ? 'Kho Linh Kiện' : 'Kho Cửa Hàng');
-                window.pushNotification('Thêm máy mới', `Máy ${newProd.brand} ${newProd.name} vừa được nhập vào ${whName}.`, 'add');
+                window.pushNotification('Thêm máy mới', `${prodTitle(newProd)} vừa được nhập vào ${whName}.`, 'add');
             }
 
             localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products));
@@ -9845,7 +9870,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <div class="p-3 ${readIds.has(String(n.id)) ? 'bg-white opacity-80' : 'bg-indigo-50/40 font-semibold'} hover:bg-slate-50 transition rounded-xl">
                         <div class="flex gap-3">
                             <div class="mt-0.5 text-lg w-6 text-center shrink-0">
-                                ${n.type === 'add' ? '<i class="fa-solid fa-box text-emerald-500"></i>' : (n.type === 'sell' ? '<i class="fa-solid fa-hand-holding-dollar text-indigo-500"></i>' : '<i class="fa-solid fa-bell text-amber-500"></i>')}
+                                ${n.type === 'add' ? '<i class="fa-solid fa-box text-emerald-500"></i>' : n.type === 'sell' ? '<i class="fa-solid fa-hand-holding-dollar text-indigo-500"></i>' : n.type === 'edit' ? '<i class="fa-solid fa-pen-to-square text-sky-500"></i>' : n.type === 'cancel' ? '<i class="fa-solid fa-rotate-left text-rose-500"></i>' : '<i class="fa-solid fa-bell text-amber-500"></i>'}
                             </div>
                             <div class="flex-1 min-w-0">
                                 <h5 class="text-xs font-bold text-slate-800 truncate">${escapeHtml(n.title)}</h5>
@@ -10287,6 +10312,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return parts.join(' ').replace(/\s+/g, ' ').trim();
         }
         window.prodTitle = prodTitle;
+        // Tóm tắt những gì đã đổi giữa 2 bản ghi (dùng cho thông báo "Sửa đơn" / "Sửa thông tin máy")
+        function changeSummary(a, b) {
+            if (!a || !b) return '';
+            const money = v => formatVND(Number(v) || 0);
+            const F = [
+                ['Tên', x => prodTitle(x)], ['Giá bán', x => money(x.sellingPrice)], ['Giá nhập', x => money(x.importPrice)],
+                ['Hoa hồng', x => money(x.commission)], ['Người bán', x => x.seller || ''], ['Khách', x => [x.customerName, x.customerPhone].filter(Boolean).join(' - ')],
+                ['IMEI', x => x.imei || ''], ['RAM/Bộ nhớ', x => [x.ram, x.storage].filter(Boolean).join('/')], ['Tình trạng', x => x.condition || ''],
+                ['Kho', x => x.warehouse === 'PARTNER' ? 'Kho Liên Kết' : 'Kho Cửa Hàng']
+            ];
+            const out = [];
+            F.forEach(([label, get]) => { const u = get(a), v = get(b); if (String(u) !== String(v)) out.push(label === 'Tình trạng' || label === 'Tên' ? `${label}` : `${label} ${u || '—'} → ${v || '—'}`); });
+            return out.slice(0, 3).join(', ') + (out.length > 3 ? '…' : '');
+        }
         const STANDARD_BRANDS = ['iPhone', 'Samsung', 'Xiaomi', 'Redmi', 'POCO', 'Huawei', 'Honor', 'Vivo', 'iQOO', 'OPPO', 'Realme', 'Linh kiện'];
 
         // Danh sách máy đang hiển thị ở mỗi kho (theo bộ lọc / sắp xếp hiện tại) để nút "Copy list" dùng
