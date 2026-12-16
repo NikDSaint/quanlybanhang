@@ -3374,6 +3374,69 @@ html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { col
     html.side-switching .nav-thumb { transition: none !important; }
 }
 @keyframes sideSwIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+/* thanh chọn Điện Thoại / Linh Kiện nằm ở đầu bảng (thay dòng tiêu đề cũ) */
+main .seg-cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 6px; }
+main .seg-cap .seg { margin: 0 !important; }
+main .seg-cap .seg-cap-n { font-size: 12px; font-weight: 700; color: #8a94a6; white-space: nowrap; }
+@media (max-width: 767px) { main .seg-cap { padding: 10px 10px 4px; } main .seg-cap .seg { flex: 1; } }
+
+/* ===== Giữ hàng (cọc / ship) ===== */
+.btn-hold { background: #fff7e6; color: #d97706; }
+.btn-hold:hover { background: #ffedc2; }
+html.dark .btn-hold { background: rgba(245,158,11,.14); color: #fbbf24; }
+.hold-panel { border-radius: 1rem; overflow: hidden; background: rgba(255,255,255,.72); border: 1.5px solid rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 #fff, 0 10px 26px -18px rgba(70,60,120,.45); }
+html.dark .hold-panel { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); box-shadow: none; }
+.hold-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px; text-align: left; }
+.hold-ico { width: 30px; height: 30px; border-radius: 10px; background: #fef3c7; color: #d97706; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }
+.hold-title { font-size: 13px; font-weight: 900; color: #0f172a; white-space: nowrap; }
+.hold-n { font-weight: 700; color: #8a94a6; font-size: 12px; margin-left: 4px; }
+.hold-chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.hold-hint { margin-left: auto; font-size: 11.5px; font-weight: 700; color: #64748b; }
+.hold-chev { font-size: 11px; color: #94a3b8; transition: transform .2s; }
+.hold-chev.rot { transform: rotate(180deg); }
+.hold-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+.hold-tag.is-dep { background: #fef3c7; color: #b45309; }
+.hold-tag.is-ship { background: #e0f2fe; color: #0369a1; }
+.hold-list { border-top: 1px solid rgba(140,156,186,.18); }
+.hold-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid rgba(140,156,186,.12); }
+.hold-row:last-child { border-bottom: none; }
+.hold-row .hold-tag { min-width: 82px; justify-content: center; }
+.hold-name { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+.hold-sub { font-size: 11px; font-weight: 600; color: #94a3b8; }
+.hold-imei { font-size: 10px; font-weight: 700; background: #f1f5f9; color: #475569; padding: 0 5px; border-radius: 4px; }
+.hold-meta { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+.hold-meta b { color: #b45309; }
+.hold-dot { color: #cbd5e1; margin: 0 2px; }
+.hold-price { font-size: 13.5px; font-weight: 900; color: #e11d48; white-space: nowrap; }
+.hold-acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.hold-btn { height: 30px; min-width: 30px; padding: 0 8px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #334155;
+    background: rgba(255,255,255,.9); border: 1px solid #fff; box-shadow: 0 4px 10px -8px rgba(60,50,110,.6); }
+.hold-sell { height: 30px; padding: 0 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
+html.dark .hold-title, html.dark .hold-name { color: #f1f2f6; }
+html.dark .hold-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.1); color: #e5e7eb; box-shadow: none; }
+html.dark .hold-tag.is-dep { background: rgba(245,158,11,.16); color: #fbbf24; }
+html.dark .hold-tag.is-ship { background: rgba(14,165,233,.16); color: #7dd3fc; }
+html.dark .hold-ico { background: rgba(245,158,11,.16); }
+@media (max-width: 767px) {
+    .hold-head { flex-wrap: wrap; }
+    .hold-row { flex-wrap: wrap; gap: 8px; }
+    .hold-row > .min-w-0 { flex-basis: calc(100% - 100px); }
+    .hold-price { margin-left: auto; }
+    .hold-acts { width: 100%; justify-content: flex-end; }
+    .hold-hint { display: none; }
+}
+/* popup giữ hàng */
+.hold-type { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 14px; font-size: 13px; font-weight: 800; color: #475569;
+    background: #f8fafc; border: 1.5px solid #e2e8f0; transition: all .15s; }
+.hold-type.on { background: #fffbeb; border-color: #f59e0b; color: #0f172a; box-shadow: 0 6px 16px -10px rgba(245,158,11,.8); }
+.hold-type[data-ht="SHIP"].on { background: #f0f9ff; border-color: #0ea5e9; box-shadow: 0 6px 16px -10px rgba(14,165,233,.8); }
+.hold-lbl { display: block; font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 4px; }
+.hold-inp { width: 100%; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; background: #f8fafc; border: 1px solid #e2e8f0; outline: none; }
+.hold-inp:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+html.dark .hold-type, html.dark .hold-inp { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); color: #e5e7eb; }
+html.dark .hold-type.on { background: rgba(245,158,11,.14); color: #fff; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3624,11 +3687,6 @@ html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { col
 
             <!-- VIEW 1: TỔNG QUAN KHO -->
             <div id="view-inventory" class="space-y-4">
-                <div class="seg store-seg w-full md:w-auto" data-active="items">
-                    <span class="seg-thumb" aria-hidden="true"></span>
-                    <button type="button" onclick="switchTab('inventory')" class="seg-btn active"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
-                    <button type="button" onclick="switchTab('parts')" class="seg-btn"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
-                </div>
                 <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="page-icon bg-gradient-to-br from-orange-500 to-pink-500"><i class="fa-solid fa-boxes-stacked"></i></div>
@@ -3696,7 +3754,14 @@ html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { col
 
                 <!-- Bảng sản phẩm còn trong kho -->
                 <div id="phone-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                    <div class="stock-cap"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i> Điện thoại <span id="cap-phone-count" class="stock-cap-n"></span></div>
+                    <div class="seg-cap">
+                        <div class="seg store-seg " data-active="items">
+                            <span class="seg-thumb" aria-hidden="true"></span>
+                            <button type="button" onclick="switchTab('inventory')" class="seg-btn active"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
+                            <button type="button" onclick="switchTab('parts')" class="seg-btn"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
+                        </div>
+                        <span id="cap-phone-count" class="stock-cap-n seg-cap-n"></span>
+                    </div>
                     
                     <div class="hidden md:block overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left text-sm border-collapse">
@@ -3753,11 +3818,6 @@ html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { col
 
             <!-- VIEW: KHO LINH KIỆN -->
             <div id="view-parts" class="space-y-4 hidden">
-                <div class="seg store-seg w-full md:w-auto" data-active="customers">
-                    <span class="seg-thumb" aria-hidden="true"></span>
-                    <button type="button" onclick="switchTab('inventory')" class="seg-btn"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
-                    <button type="button" onclick="switchTab('parts')" class="seg-btn active"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
-                </div>
                 <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="page-icon bg-gradient-to-br from-teal-500 to-emerald-500"><i class="fa-solid fa-microchip"></i></div>
@@ -3790,7 +3850,14 @@ html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { col
                 </div>
                 <!-- Danh sách linh kiện -->
                 <div id="parts-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                    <div class="stock-cap"><i class="fa-solid fa-microchip text-teal-500"></i> Linh kiện <span id="cap-parts-count" class="stock-cap-n"></span></div>
+                    <div class="seg-cap">
+                        <div class="seg store-seg " data-active="customers">
+                            <span class="seg-thumb" aria-hidden="true"></span>
+                            <button type="button" onclick="switchTab('inventory')" class="seg-btn"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i><span>Điện Thoại</span></button>
+                            <button type="button" onclick="switchTab('parts')" class="seg-btn active"><i class="fa-solid fa-microchip text-teal-500"></i><span>Linh Kiện</span></button>
+                        </div>
+                        <span id="cap-parts-count" class="stock-cap-n seg-cap-n"></span>
+                    </div>
                     <div class="hidden md:block overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
@@ -4707,6 +4774,38 @@ html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { col
             </div>
         </div>
     </div>
+    <!-- POPUP GIỮ HÀNG (cọc / ship) -->
+    <div id="hold-modal" onclick="if(event.target === this) closeHoldModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="px-5 pt-5 pb-3 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-lock"></i></div>
+                <div class="min-w-0 flex-1">
+                    <h3 class="text-base font-black text-slate-900">Giữ hàng</h3>
+                    <p class="text-xs text-slate-500 truncate"><span id="hold-prod"></span> · <b id="hold-price" class="text-rose-600"></b></p>
+                </div>
+                <button type="button" onclick="closeHoldModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="px-5 pb-5 space-y-3">
+                <input type="hidden" id="hold-id">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-ht="DEPOSIT" onclick="setHoldType('DEPOSIT')" class="hold-type"><i class="fa-solid fa-hand-holding-dollar text-amber-500"></i>Khách cọc</button>
+                    <button type="button" data-ht="SHIP" onclick="setHoldType('SHIP')" class="hold-type"><i class="fa-solid fa-truck-fast text-sky-500"></i>Đang ship</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="hold-lbl">Tên khách</label><input id="hold-name" type="text" class="hold-inp" placeholder="VD: Anh Tuấn"></div>
+                    <div><label class="hold-lbl">Số điện thoại</label><input id="hold-phone" type="tel" class="hold-inp" placeholder="09..."></div>
+                </div>
+                <div id="hold-amount-wrap"><label class="hold-lbl">Tiền cọc</label><input id="hold-amount" type="text" inputmode="numeric" class="hold-inp" placeholder="VD: 500.000" oninput="this.value=(this.value.replace(/[^\d]/g,'')?Number(this.value.replace(/[^\d]/g,'')).toLocaleString('vi-VN'):'')"></div>
+                <div><label class="hold-lbl">Ghi chú</label><input id="hold-note" type="text" class="hold-inp" placeholder="VD: hẹn chiều mai qua lấy / ship COD Viettel Post"></div>
+                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-sky-500 mr-1"></i>Máy sẽ tạm ẩn khỏi kho bán và Copy List, nằm trong mục <b>Đang giữ hàng</b> ngay trên bảng. Khách lấy thì bấm <b>Bán</b>, không lấy thì bấm <b>Về kho</b>.</p>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" id="hold-release" onclick="releaseHold()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-bold"><i class="fa-solid fa-rotate-left mr-1"></i>Về kho</button>
+                    <button type="button" onclick="saveHold()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-black shadow-sm"><i class="fa-solid fa-lock mr-1.5"></i>Giữ hàng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="detail-modal" onclick="if(event.target === this) closeDetailModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
             <!-- Đầu popup: tên máy, kho, tình trạng nằm trên dải màu -->
@@ -6498,6 +6597,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                                 manager: item.manager || '',
                                 managerId: item.manager_id || item.managerId || '',
                                 managerCommission: Number(item.manager_commission || item.managerCommission) || 0,
+                                hold: (item.hold && item.hold.type) ? item.hold : null,
                                 isPartnerSaleClone: !!(item.is_partner_sale_clone || item.isPartnerSaleClone) || String(item.id || docSnap.id).startsWith('sold-partner-')
                             });
                         });
@@ -6523,6 +6623,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             if (!p) return;
                             const name = `${prodTitle(p)}`.trim();
                             const becameSold = p.status === 'SOLD' && (!prev || prev.status !== 'SOLD');
+                            const hk = h => h ? [h.type, h.name, h.phone, h.amount, h.note].join('|') : '';
+                            if (change.type === 'modified' && prev && p.status !== 'SOLD' && hk(prev.hold) !== hk(p.hold)) {
+                                if (p.hold) notifyFromOtherDevice(p.hold.type === 'SHIP' ? 'Đang ship' : 'Khách cọc', `${name} vừa được giữ lại (${holdLabel(p.hold)})${p.hold.by ? ' bởi ' + p.hold.by : ''}.`, 'edit');
+                                else notifyFromOtherDevice('Trả về kho', `${name} đã bỏ giữ, trở lại kho bán.`, 'edit');
+                                return;
+                            }
                             if (change.type === 'modified' && prev && prev.status === 'SOLD' && p.status !== 'SOLD') {
                                 if (isOrderInUserScope(prev)) notifyFromOtherDevice('Hủy đơn', `Đơn ${name} (bán bởi ${prev.seller || 'Nhân viên'}) vừa bị hủy, máy đã về lại kho.`, 'cancel');
                             } else if (change.type === 'modified' && prev && !becameSold && changeSummary(prev, p)) {
@@ -8889,8 +8995,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 if (currentStaffName) sel.value = currentStaffName;
             }
 
-            if (custName) custName.value = '';
-            if (custPhone) custPhone.value = '';
+            if (custName) custName.value = (p.hold && p.hold.name) || '';
+            if (custPhone) custPhone.value = (p.hold && p.hold.phone) || '';
             if (modal) modal.classList.remove('hidden');
         };
 
@@ -8979,8 +9085,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 // NẾU LÀ SẢN PHẨM KHO LIÊN KẾT: TẠO ĐƠN BÁN RIÊNG, KHÔNG LÀM MẤT SẢN PHẨM Ở KHO
                 if (p.warehouse === 'PARTNER') {
                     const soldRecordId = 'sold-partner-' + Date.now();
+                    if (p.hold) { p.hold = null; try { setDoc(doc(db, "products", p.id), { hold: null }, { merge: true }); } catch (e) {} }
                     const soldRecord = {
                         ...p,
+                        hold: null,
                         id: soldRecordId,
                         isPartnerSaleClone: true,
                         status: 'SOLD',
@@ -9045,6 +9153,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     p.manager = sponsorManagerName;
                     p.managerId = sponsorManagerId;
                     p.managerCommission = managerCommission;
+                    p.hold = null;
                     
                     localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products));
                     
@@ -9061,7 +9170,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             customer_phone: p.customerPhone,
                             manager: p.manager,
                             manager_id: p.managerId,
-                            manager_commission: p.managerCommission
+                            manager_commission: p.managerCommission,
+                            hold: null
                         }, { merge: true });
                     } catch (e) {}
                 }
@@ -10494,7 +10604,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const d = new Date(), pad = n => String(n).padStart(2, '0');
                 const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, ym = today.slice(0, 7);
                 const setC = (k, txt, cls) => { const el = document.getElementById('navc-' + k); if (!el) return; el.textContent = txt || ''; el.className = 'nav-count' + (txt ? ' ' + (cls || '') : ' hidden'); };
-                const avail = products.filter(p => p.status !== 'SOLD');
+                const avail = products.filter(p => p.status !== 'SOLD' && !p.hold);
                 setC('inventory', String(avail.filter(p => p.warehouse !== 'PARTNER').length));
                 setC('partner-inventory', String(avail.filter(p => p.warehouse === 'PARTNER').length));
                 const soldToday = products.filter(p => p.status === 'SOLD' && (p.soldAt || '').slice(0, 10) === today && isOrderInUserScope(p));
@@ -10630,14 +10740,131 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return m ? Number(m[1]) : 0;
         }
 
+        // ===== Giữ hàng: khách cọc / đang ship — ẩn tạm khỏi kho bán =====
+        function holdLabel(h) {
+            if (!h) return '';
+            const who = [h.name, h.phone].filter(Boolean).join(' · ');
+            return (h.type === 'SHIP' ? 'Đang ship' : 'Khách cọc' + (Number(h.amount) > 0 ? ' ' + formatVND(h.amount) : '')) + (who ? ' — ' + who : '');
+        }
+        window.holdLabel = holdLabel;
+        const holdOpen = {};
+        window.toggleHoldPanel = function (key) { holdOpen[key] = !holdOpen[key]; window.renderApp(); };
+        function holdAgo(iso) {
+            const t = Date.parse(iso || ''); if (!t) return '';
+            const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+            if (m < 1) return 'vừa xong';
+            if (m < 60) return m + ' phút trước';
+            const h = Math.round(m / 60); if (h < 24) return h + ' giờ trước';
+            return Math.round(h / 24) + ' ngày trước';
+        }
+        function renderHoldPanel(cfg, held, isPartner) {
+            const key = cfg.onlyParts ? 'parts' : (isPartner ? 'partner' : 'store');
+            const table = document.getElementById(cfg.tbodyId)?.closest('[id$="-section"]') || document.getElementById(cfg.tbodyId)?.closest('.rounded-2xl');
+            if (!table || !table.parentNode) return;
+            let box = document.getElementById('hold-panel-' + key);
+            if (!box) {
+                box = document.createElement('div');
+                box.id = 'hold-panel-' + key;
+                box.className = 'hold-panel';
+                table.parentNode.insertBefore(box, table);
+            }
+            if (!held.length) { box.innerHTML = ''; box.classList.add('hidden'); return; }
+            box.classList.remove('hidden');
+            const unit = cfg.onlyParts ? 'món' : 'máy';
+            const open = !!holdOpen[key];
+            const nDep = held.filter(p => p.hold.type !== 'SHIP').length, nShip = held.length - nDep;
+            const row = p => {
+                const h = p.hold, ship = h.type === 'SHIP';
+                return `<div class="hold-row">
+                    <span class="hold-tag ${ship ? 'is-ship' : 'is-dep'}"><i class="fa-solid ${ship ? 'fa-truck-fast' : 'fa-hand-holding-dollar'}"></i>${ship ? 'Đang ship' : 'Cọc'}</span>
+                    <div class="min-w-0 flex-1">
+                        <div class="hold-name">${escapeHtml(prodTitle(p))}${p.ram || p.storage ? ` <span class="hold-sub">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}${p.imei ? ` <span class="hold-imei">${escapeHtml(p.imei)}</span>` : ''}</div>
+                        <div class="hold-meta">${[h.name || h.phone ? escapeHtml([h.name, h.phone].filter(Boolean).join(' · ')) : '', !ship && Number(h.amount) > 0 ? 'Cọc <b>' + formatVND(h.amount) + '</b>' : '', h.note ? escapeHtml(h.note) : '', [h.by, holdAgo(h.at)].filter(Boolean).join(', ')].filter(Boolean).join(' <span class="hold-dot">•</span> ')}</div>
+                    </div>
+                    <div class="hold-price">${formatVND(p.sellingPrice)}</div>
+                    <div class="hold-acts">
+                        <button type="button" onclick="openDetailModal('${p.id}')" class="hold-btn" title="Xem chi tiết"><i class="fa-solid fa-eye text-sky-500"></i></button>
+                        <button type="button" onclick="openHoldModal('${p.id}')" class="hold-btn" title="Sửa thông tin giữ hàng"><i class="fa-solid fa-pen text-indigo-500"></i></button>
+                        <button type="button" onclick="releaseHold('${p.id}')" class="hold-btn hold-back" title="Khách không lấy nữa — trả về kho bán"><i class="fa-solid fa-rotate-left text-rose-500"></i><span>Về kho</span></button>
+                        <button type="button" onclick="openSellModal('${p.id}')" class="btn-sell hold-sell"><i class="fa-solid fa-cart-shopping"></i><span>Bán</span></button>
+                    </div>
+                </div>`;
+            };
+            box.innerHTML = `<button type="button" class="hold-head" onclick="toggleHoldPanel('${key}')">
+                    <span class="hold-ico"><i class="fa-solid fa-lock"></i></span>
+                    <span class="hold-title">Đang giữ hàng <span class="hold-n">${held.length} ${unit}</span></span>
+                    <span class="hold-chips">${nDep ? `<span class="hold-tag is-dep"><i class="fa-solid fa-hand-holding-dollar"></i>${nDep} cọc</span>` : ''}${nShip ? `<span class="hold-tag is-ship"><i class="fa-solid fa-truck-fast"></i>${nShip} ship</span>` : ''}</span>
+                    <span class="hold-hint">${open ? 'Thu gọn' : 'Xem'}</span><i class="fa-solid fa-chevron-down hold-chev ${open ? 'rot' : ''}"></i>
+                </button>
+                ${open ? `<div class="hold-list">${held.map(row).join('')}</div>` : ''}`;
+        }
+
+        let holdType = 'DEPOSIT';
+        window.setHoldType = function (t) {
+            holdType = t;
+            document.querySelectorAll('#hold-modal [data-ht]').forEach(b => b.classList.toggle('on', b.dataset.ht === t));
+            document.getElementById('hold-amount-wrap')?.classList.toggle('hidden', t === 'SHIP');
+        };
+        window.openHoldModal = function (id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const h = p.hold || {};
+            const set = (k, v) => { const el = document.getElementById(k); if (el) el.value = v; };
+            set('hold-id', id);
+            set('hold-name', h.name || ''); set('hold-phone', h.phone || '');
+            set('hold-amount', Number(h.amount) > 0 ? Number(h.amount).toLocaleString('vi-VN') : '');
+            set('hold-note', h.note || '');
+            const t = document.getElementById('hold-prod'); if (t) t.textContent = prodTitle(p) + ([p.ram, p.storage].filter(Boolean).length ? ' · ' + [p.ram, p.storage].filter(Boolean).join(' / ') : '');
+            const pr = document.getElementById('hold-price'); if (pr) pr.textContent = formatVND(p.sellingPrice);
+            const rb = document.getElementById('hold-release'); if (rb) rb.classList.toggle('hidden', !p.hold);
+            window.setHoldType(h.type || 'DEPOSIT');
+            document.getElementById('hold-modal')?.classList.remove('hidden');
+            setTimeout(() => document.getElementById('hold-name')?.focus(), 60);
+        };
+        window.closeHoldModal = function () { document.getElementById('hold-modal')?.classList.add('hidden'); };
+        async function writeHold(p, hold) {
+            p.hold = hold;
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products));
+            window.renderApp();
+            try { await setDoc(doc(db, "products", p.id), { hold: hold }, { merge: true }); }
+            catch (e) { showToast('Đã lưu trên máy, chưa lưu được lên Firebase', 'error'); }
+        }
+        window.saveHold = async function () {
+            const id = document.getElementById('hold-id')?.value;
+            const p = products.find(x => x.id === id); if (!p) return;
+            const v = k => (document.getElementById(k)?.value || '').trim();
+            const wasHeld = !!p.hold;
+            const hold = {
+                type: holdType,
+                name: v('hold-name'), phone: v('hold-phone'),
+                amount: holdType === 'SHIP' ? 0 : (Number(v('hold-amount').replace(/[^\d]/g, '')) || 0),
+                note: v('hold-note'),
+                at: (wasHeld && p.hold.at) || new Date().toISOString(),
+                by: (wasHeld && p.hold.by) || currentUserProfile?.full_name || ''
+            };
+            window.closeHoldModal();
+            await writeHold(p, hold);
+            window.pushNotification(hold.type === 'SHIP' ? 'Đang ship' : 'Khách cọc', `${prodTitle(p)} ${wasHeld ? 'đã cập nhật' : 'đã được giữ lại'} (${holdLabel(hold)}).`, 'edit');
+            showToast(wasHeld ? 'Đã cập nhật thông tin giữ hàng' : `Đã giữ ${prodTitle(p)} — máy tạm ẩn khỏi kho bán`);
+        };
+        window.releaseHold = async function (id) {
+            const p = products.find(x => x.id === (id || document.getElementById('hold-id')?.value)); if (!p || !p.hold) return;
+            window.closeHoldModal();
+            await writeHold(p, null);
+            window.pushNotification('Trả về kho', `${prodTitle(p)} đã bỏ giữ, trở lại kho bán.`, 'edit');
+            showToast(`${prodTitle(p)} đã trở lại kho bán`);
+        };
+
         function renderStockTable(cfg) {
             const searchVal = document.getElementById(cfg.searchId)?.value.toLowerCase().trim() || '';
             const brandVal = document.getElementById(cfg.brandId)?.value || 'ALL';
             const perm = getPermissions();
             const isPartner = cfg.warehouse === 'PARTNER';
 
+            const inThisStock = p => p.status !== 'SOLD' && ((p.warehouse === 'PARTNER') === isPartner) && (cfg.onlyParts ? p.brand === 'Linh kiện' : !(!isPartner && p.brand === 'Linh kiện'));
+            const heldList = products.filter(p => p.hold && inThisStock(p)).sort((a, b) => String(b.hold.at || '').localeCompare(String(a.hold.at || '')));
             const list = products.filter(p => {
                 if (p.status === 'SOLD') return false;
+                if (p.hold) return false;
                 if ((p.warehouse === 'PARTNER') !== isPartner) return false;
                 if (cfg.onlyParts ? p.brand !== 'Linh kiện' : (!isPartner && p.brand === 'Linh kiện')) return false;
                 const text = [p.name, p.brand, p.imei, p.appearance, p.condition, p.color, p.partType, p.partBrand].join(' ').toLowerCase();
@@ -10694,6 +10921,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <div class="flex items-center gap-2 mt-2.5">
                             <button onclick="openDetailModal('${p.id}')" class="flex-1 py-2 rounded-xl bg-${accent}-50 text-${accent}-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-eye"></i> Xem</button>
                             <button onclick="copyProductPost('${p.id}', this)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy bài</button>
+                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-10 shrink-0 py-2 rounded-xl text-xs font-bold flex items-center justify-center" title="Giữ hàng (cọc / ship)"><i class="fa-solid fa-lock"></i></button>
                             <button onclick="openSellModal('${p.id}')" class="btn-sell flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                         </div>
                     </div>
@@ -10705,6 +10933,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <div class="flex items-center justify-center gap-1.5">
                             <button onclick="openDetailModal('${p.id}')" class="w-7 h-7 rounded-lg bg-${accent}-50 text-${accent}-600 hover:bg-${accent}-100 flex items-center justify-center transition" title="Xem chi tiết máy"><i class="fa-solid fa-eye text-xs"></i></button>
                             <button onclick="copyProductPost('${p.id}', this)" class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 hover:bg-purple-100 flex items-center justify-center transition" title="Sao chép bài đăng"><i class="fa-regular fa-copy text-xs"></i></button>
+                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-7 h-7 rounded-lg flex items-center justify-center transition" title="Giữ hàng: khách cọc / đang ship (ẩn tạm khỏi kho)"><i class="fa-solid fa-lock text-xs"></i></button>
                         </div>
                     </td>
                     <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
@@ -10724,6 +10953,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <button onclick="openSellModal('${p.id}')" class="btn-sell px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_6px_14px_-8px_rgba(16,185,129,0.9)] transition flex items-center gap-1.5 mx-auto"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                     </td>
                 </tr>`;
+            renderHoldPanel(cfg, heldList, isPartner);
             if (cfg.onlyParts) {
                 const pt = document.getElementById('parts-table-body'), pc = document.getElementById('parts-table-body-cards');
                 if (pt) pt.innerHTML = list.map(rowOf).join('');
