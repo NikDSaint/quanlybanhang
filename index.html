@@ -3437,6 +3437,52 @@ html.dark .hold-ico { background: rgba(245,158,11,.16); }
 .hold-inp:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
 html.dark .hold-type, html.dark .hold-inp { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); color: #e5e7eb; }
 html.dark .hold-type.on { background: rgba(245,158,11,.14); color: #fff; }
+
+/* ===== Popup tài khoản bay ra từ ảnh đại diện ===== */
+html body #profile-modal.prof-pop.prof-pop { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; animation: none !important; }
+html body #profile-modal.prof-pop > div { position: fixed !important; max-width: none !important; margin: 0 !important; border-radius: 24px !important;
+    animation: notifPop .26s cubic-bezier(.2, .9, .3, 1.15) !important; box-shadow: 0 30px 70px -24px rgba(50, 40, 100, .45), 0 4px 14px rgba(50, 40, 100, .12) !important; }
+@media (min-width: 768px) { html body #profile-modal.prof-pop > div { animation-name: wxSlide !important; } }
+
+/* ===== Hộp xác nhận nhỏ ngay dưới nút ===== */
+.cf-wrap { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, .18); }
+.cf-wrap.cf-anchored { background: transparent; display: block; padding: 0; }
+.cf-box { position: relative; width: 300px; max-width: calc(100vw - 16px); padding: 12px 12px 10px; border-radius: 18px; background: linear-gradient(160deg, #fff 0%, #fafaff 100%);
+    border: 1px solid rgba(255,255,255,.95); box-shadow: 0 22px 50px -18px rgba(50,40,100,.5), 0 3px 10px rgba(50,40,100,.12);
+    animation: cfIn .18s cubic-bezier(.2,.9,.3,1.2); }
+.cf-anchored .cf-box { position: fixed; }
+.cf-box.cf-out { animation: cfOut .14s ease forwards; }
+@keyframes cfIn { from { opacity: 0; transform: scale(.85) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes cfOut { to { opacity: 0; transform: scale(.92); } }
+.cf-arrow { position: absolute; top: -6px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); border-left: 1px solid rgba(140,156,186,.18); border-top: 1px solid rgba(140,156,186,.18); border-radius: 3px 0 0 0; }
+.cf-box.cf-up .cf-arrow { top: auto; bottom: -6px; transform: rotate(225deg); background: #fafaff; }
+.cf-head { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #0f172a; }
+.cf-ico { width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+.cf-amber .cf-ico { background: #fef3c7; color: #d97706; } .cf-rose .cf-ico { background: #ffe4e6; color: #e11d48; }
+.cf-msg { font-size: 12px; color: #64748b; line-height: 1.45; margin: 6px 0 0 34px; max-height: 40vh; overflow: auto; }
+.cf-msg b { color: #0f172a; }
+.cf-acts { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+.cf-acts button { height: 30px; padding: 0 14px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+.cf-no { background: #f1f5f9; color: #475569; }
+.cf-no:hover { background: #e2e8f0; }
+.cf-yes { color: #fff; background: linear-gradient(180deg, #f59e0b, #ea7a0c); box-shadow: 0 6px 14px -8px rgba(234,122,12,.9); }
+.cf-rose .cf-yes { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 6px 14px -8px rgba(225,29,72,.9); }
+.cf-yes:focus-visible, .cf-no:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+html.dark .cf-box { background: #23232d; border-color: rgba(255,255,255,.1); }
+html.dark .cf-arrow, html.dark .cf-box.cf-up .cf-arrow { background: #23232d; border-color: rgba(255,255,255,.1); }
+html.dark .cf-head, html.dark .cf-msg b { color: #f1f2f6; } html.dark .cf-msg { color: #a1a7b4; }
+html.dark .cf-no { background: rgba(255,255,255,.08); color: #e5e7eb; }
+
+/* hộp xác nhận xoá máy / huỷ đơn: gọn, ngay dưới nút */
+html body #confirm-delete-modal.cf-pop.cf-pop, html body #confirm-cancel-order-modal.cf-pop.cf-pop { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; display: block !important; animation: none !important; }
+html body #confirm-delete-modal.cf-pop.hidden, html body #confirm-cancel-order-modal.cf-pop.hidden { display: none !important; }
+html body .cf-pop > div { position: fixed !important; margin: 0 !important; max-width: none !important; padding: 14px !important; border-radius: 18px !important; text-align: left !important;
+    animation: cfIn .18s cubic-bezier(.2,.9,.3,1.2) !important; box-shadow: 0 22px 50px -18px rgba(50,40,100,.5), 0 3px 10px rgba(50,40,100,.12) !important; }
+html body .cf-pop > div > div:first-child { width: 34px !important; height: 34px !important; font-size: 15px !important; border-radius: 11px !important; margin: 0 0 8px 0 !important; }
+html body .cf-pop > div h3 { font-size: 14px !important; }
+html body .cf-pop > div p { margin-bottom: 10px !important; }
+html body .cf-pop > div ul, html body .cf-pop > div .bg-amber-50 { font-size: 10.5px !important; padding: 8px !important; margin-bottom: 10px !important; }
+html body .cf-pop > div > div:last-child button { padding-top: 7px !important; padding-bottom: 7px !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3494,7 +3540,7 @@ html.dark .hold-type.on { background: rgba(245,158,11,.14); color: #fff; }
                     <button type="button" onclick="openThemeMenu(this)" class="theme-btn w-9 h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-purple-700 flex items-center justify-center transition" title="Giao diện">
                         <i class="fa-solid fa-circle-half-stroke text-[14px]"></i>
                     </button>
-                    <button id="user-badge" type="button" onclick="openProfileModal()" title="Tài khoản của bạn — bấm để đổi ảnh, mật khẩu" class="no-glass side-av-btn">
+                    <button id="user-badge" type="button" onclick="openProfileModal(this)" title="Tài khoản của bạn — bấm để đổi ảnh, mật khẩu" class="no-glass side-av-btn">
                         <div id="user-avatar" class="w-full h-full rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-black flex items-center justify-center text-xs">A</div>
                     </button>
                     <button id="btn-auth-action" type="button" onclick="handleAuthActionClick()" title="Đăng xuất" aria-label="Đăng xuất" class="side-out-btn rounded-full bg-rose-50 text-rose-600 hover:text-rose-700 flex items-center justify-center transition">
@@ -3632,7 +3678,7 @@ html.dark .hold-type.on { background: rgba(245,158,11,.14); color: #fff; }
             <i class="fa-regular fa-bell"></i>
             <span id="m-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-rose-500 text-white text-[9px] font-black rounded-full items-center justify-center">0</span>
         </button>
-        <button onclick="openProfileModal()" id="m-user-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-black text-sm flex items-center justify-center" title="Tài khoản của bạn">A</button>
+        <button onclick="openProfileModal(this)" id="m-user-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-black text-sm flex items-center justify-center" title="Tài khoản của bạn">A</button>
         <button onclick="handleAuthActionClick()" class="m-tool-out w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket text-sm"></i></button>
     </header>
 
@@ -4576,7 +4622,7 @@ html.dark .hold-type.on { background: rgba(245,158,11,.14); color: #fff; }
     </div>
 
     <!-- MODAL: HỒ SƠ CÁ NHÂN -->
-    <div id="profile-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+    <div id="profile-modal" onclick="if(event.target === this) closeProfileModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
             <div class="mh-grad bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center space-x-3">
@@ -4799,7 +4845,7 @@ html.dark .hold-type.on { background: rgba(245,158,11,.14); color: #fff; }
                 <div><label class="hold-lbl">Ghi chú</label><input id="hold-note" type="text" class="hold-inp" placeholder="VD: hẹn chiều mai qua lấy / ship COD Viettel Post"></div>
                 <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-sky-500 mr-1"></i>Máy sẽ tạm ẩn khỏi kho bán và Copy List, nằm trong mục <b>Đang giữ hàng</b> ngay trên bảng. Khách lấy thì bấm <b>Bán</b>, không lấy thì bấm <b>Về kho</b>.</p>
                 <div class="flex gap-2 pt-1">
-                    <button type="button" id="hold-release" onclick="releaseHold()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-bold"><i class="fa-solid fa-rotate-left mr-1"></i>Về kho</button>
+                    <button type="button" id="hold-release" onclick="askReleaseHold(null, this)" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-bold"><i class="fa-solid fa-rotate-left mr-1"></i>Về kho</button>
                     <button type="button" onclick="saveHold()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-black shadow-sm"><i class="fa-solid fa-lock mr-1.5"></i>Giữ hàng</button>
                 </div>
             </div>
@@ -8272,7 +8318,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 // Máy đã bán: Chủ / Quản lý thấy nút "Hủy đơn" ở góc trên; nhân viên vẫn thấy nhãn "Đã bán"
                 if (isSold && perm.canAddEditProduct && isOrderInUserScope(p)) {
                     statusContainer.innerHTML = `
-                        <button onclick="closeDetailModal(); requestCancelOrder('${p.id}');" class="px-3 py-1.5 bg-white hover:bg-amber-50 text-amber-700 rounded-full font-bold text-xs shadow-sm transition flex items-center gap-1.5" title="Hủy đơn bán và trả máy về kho">
+                        <button onclick="requestCancelOrder('${p.id}');" class="px-3 py-1.5 bg-white hover:bg-amber-50 text-amber-700 rounded-full font-bold text-xs shadow-sm transition flex items-center gap-1.5" title="Hủy đơn bán và trả máy về kho">
                             <i class="fa-solid fa-rotate-left"></i> Hủy đơn
                         </button>`;
                 } else {
@@ -8408,6 +8454,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         window.executeCancelOrder = async function() {
+            if (window.closeDetailModal) window.closeDetailModal();
             if (!pendingCancelOrderId) return;
             const id = pendingCancelOrderId;
             const savedCustKey = pendingCancelOrderCustKey;
@@ -9318,7 +9365,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return;
             }
             const xem = doi.slice(0, 6).map(x => `• ${x.p.brand} ${x.p.name}: ${formatVND(x.cu)} → ${formatVND(x.c)}`).join('\n');
-            const ok = confirm(`Sửa hoa hồng cho ${doi.length} máy đang trong kho theo bảng mới?\n\n${xem}${doi.length > 6 ? `\n… và ${doi.length - 6} máy nữa` : ''}`
+            const ok = await confirmPop(`Sửa hoa hồng cho ${doi.length} máy đang trong kho theo bảng mới?\n\n${xem}${doi.length > 6 ? `\n… và ${doi.length - 6} máy nữa` : ''}`
                 + (hut.length ? `\n\nLưu ý: ${hut.length} máy có mức lãi không khớp khoảng nào trong bảng, sẽ giữ nguyên.` : '')
                 + `\n\nMáy đã bán không bị đụng tới.`);
             if (!ok) return;
@@ -9715,7 +9762,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             let accounts = getStaffAccounts();
             const target = accounts.find(a => a.id === id);
             if (!target) return;
-            if (!confirm(`Xóa vĩnh viễn tài khoản "${target.full_name}"?\nCác đơn đã bán của người này vẫn được giữ lại.`)) return;
+            if (!await confirmPop(`Xóa vĩnh viễn tài khoản "${target.full_name}"?\nCác đơn đã bán của người này vẫn được giữ lại.`)) return;
 
             markStaffAsDeleted(target.id, target.email);
             accounts = accounts.filter(a => a.id !== id);
@@ -10115,7 +10162,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     showToast('Không đọc được dòng nào có tên máy', 'error');
                     return;
                 }
-                if (!confirm(`Nhập ${imported.length} máy từ file "${file.name}" vào kho?`)) return;
+                if (!await confirmPop(`Nhập ${imported.length} máy từ file "${file.name}" vào kho?`)) return;
 
                 products = imported.concat(products);
                 localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products));
@@ -10552,7 +10599,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         window.deleteTechTool = async function(id) {
             if (!canEditTech()) return;
             const t = techTools.find(x => x.id === id); if (!t) return;
-            if (!confirm(`Xóa app "${t.name}" khỏi ${t.brand}?`)) return;
+            if (!await confirmPop(`Xóa app "${t.name}" khỏi ${t.brand}?`)) return;
             techTools = techTools.filter(x => x.id !== id);
             localStorage.setItem(LOCAL_TECH_KEY, JSON.stringify(techTools));
             window.renderTechView();
@@ -10785,7 +10832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <div class="hold-acts">
                         <button type="button" onclick="openDetailModal('${p.id}')" class="hold-btn" title="Xem chi tiết"><i class="fa-solid fa-eye text-sky-500"></i></button>
                         <button type="button" onclick="openHoldModal('${p.id}')" class="hold-btn" title="Sửa thông tin giữ hàng"><i class="fa-solid fa-pen text-indigo-500"></i></button>
-                        <button type="button" onclick="releaseHold('${p.id}')" class="hold-btn hold-back" title="Khách không lấy nữa — trả về kho bán"><i class="fa-solid fa-rotate-left text-rose-500"></i><span>Về kho</span></button>
+                        <button type="button" onclick="askReleaseHold('${p.id}', this)" class="hold-btn hold-back" title="Khách không lấy nữa — trả về kho bán"><i class="fa-solid fa-rotate-left text-rose-500"></i><span>Về kho</span></button>
                         <button type="button" onclick="openSellModal('${p.id}')" class="btn-sell hold-sell"><i class="fa-solid fa-cart-shopping"></i><span>Bán</span></button>
                     </div>
                 </div>`;
@@ -10845,6 +10892,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             await writeHold(p, hold);
             window.pushNotification(hold.type === 'SHIP' ? 'Đang ship' : 'Khách cọc', `${prodTitle(p)} ${wasHeld ? 'đã cập nhật' : 'đã được giữ lại'} (${holdLabel(hold)}).`, 'edit');
             showToast(wasHeld ? 'Đã cập nhật thông tin giữ hàng' : `Đã giữ ${prodTitle(p)} — máy tạm ẩn khỏi kho bán`);
+        };
+        window.askReleaseHold = async function (id, btn) {
+            const pid = id || document.getElementById('hold-id')?.value;
+            const p = products.find(x => x.id === pid); if (!p || !p.hold) return;
+            const ok = await confirmPop({ title: 'Trả máy về kho?', msg: `<b>${escapeHtml(prodTitle(p))}</b> sẽ bỏ giữ (${escapeHtml(holdLabel(p.hold))}) và hiện lại trong kho bán.`, html: true, ok: 'Về kho', icon: 'fa-rotate-left', tone: 'rose', anchor: btn });
+            if (ok) window.releaseHold(pid);
         };
         window.releaseHold = async function (id) {
             const p = products.find(x => x.id === (id || document.getElementById('hold-id')?.value)); if (!p || !p.hold) return;
@@ -12046,6 +12099,108 @@ window.toggleSideMini = function () {
     clearTimeout(window.__sideSw);
     window.__sideSw = setTimeout(function () { root.classList.remove('side-switching'); window.placeSideFab && window.placeSideFab(); }, 260);
 };
+</script>
+
+<script>
+/* ===== Popup bay ra từ nút + hộp xác nhận nhỏ ngay dưới nút ===== */
+(function () {
+    var last = null, lastT = 0;
+    document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button, a, [onclick]'); if (b) { last = b; lastT = Date.now(); } }, true);
+    function recentAnchor() {
+        if (!last || Date.now() - lastT > 2000 || !document.contains(last)) return null;
+        var r = last.getBoundingClientRect(); return r.width ? last : null;
+    }
+    // đặt panel ngay dưới (hoặc trên nếu thiếu chỗ) nút bấm, canh theo mép phải của nút
+    function placeUnder(panel, anchor, w) {
+        var r = anchor.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, gap = 8;
+        panel.style.width = w + 'px';
+        var ph = panel.offsetHeight || 160;
+        var left = Math.min(Math.max(8, r.right - w), vw - w - 8);
+        if (r.right - w < 8) left = Math.min(Math.max(8, r.left), vw - w - 8);
+        var below = r.bottom + gap + ph <= vh - 8 || r.top - gap - ph < 8;
+        var top = below ? r.bottom + gap : r.top - gap - ph;
+        top = Math.max(8, Math.min(top, vh - ph - 8));
+        panel.style.left = left + 'px'; panel.style.top = top + 'px';
+        panel.style.transformOrigin = (r.left + r.width / 2 - left) + 'px ' + (below ? '0px' : ph + 'px');
+        panel.classList.toggle('cf-up', !below);
+        var arrow = panel.querySelector('.cf-arrow');
+        if (arrow) arrow.style.left = Math.max(14, Math.min(w - 26, r.left + r.width / 2 - left - 6)) + 'px';
+    }
+    window.__placeUnder = placeUnder;
+
+    // hộp xác nhận dùng chung: trả về Promise<true/false>
+    window.confirmPop = function (opt) {
+        if (typeof opt === 'string') opt = { msg: opt };
+        opt = opt || {};
+        var anchor = opt.anchor || recentAnchor();
+        return new Promise(function (resolve) {
+            document.querySelectorAll('.cf-wrap').forEach(function (x) { x.remove(); });
+            var wrap = document.createElement('div');
+            wrap.className = 'cf-wrap' + (anchor ? ' cf-anchored' : '');
+            var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+            var msg = opt.html ? opt.msg : esc(opt.msg || '').replace(/\n/g, '<br>');
+            var tone = opt.tone || 'amber';
+            wrap.innerHTML = '<div class="cf-box cf-' + tone + '" role="dialog">' + (anchor ? '<span class="cf-arrow"></span>' : '') +
+                '<div class="cf-head"><span class="cf-ico"><i class="fa-solid ' + (opt.icon || 'fa-circle-question') + '"></i></span><b>' + esc(opt.title || 'Xác nhận') + '</b></div>' +
+                (msg ? '<div class="cf-msg">' + msg + '</div>' : '') +
+                '<div class="cf-acts"><button type="button" class="cf-no">' + esc(opt.cancel || 'Huỷ') + '</button><button type="button" class="cf-yes">' + esc(opt.ok || 'Đồng ý') + '</button></div></div>';
+            document.body.appendChild(wrap);
+            var box = wrap.firstChild, done = false;
+            function end(v) { if (done) return; done = true; document.removeEventListener('keydown', key, true); box.classList.add('cf-out'); setTimeout(function () { wrap.remove(); }, 140); resolve(v); }
+            function key(e) { if (e.key === 'Escape') { e.stopPropagation(); end(false); } else if (e.key === 'Enter') { e.preventDefault(); end(true); } }
+            document.addEventListener('keydown', key, true);
+            wrap.addEventListener('click', function (e) { if (e.target === wrap) end(false); });
+            box.querySelector('.cf-no').onclick = function () { end(false); };
+            box.querySelector('.cf-yes').onclick = function () { end(true); };
+            if (anchor) placeUnder(box, anchor, Math.min(opt.width || 300, innerWidth - 16));
+            setTimeout(function () { box.querySelector('.cf-yes').focus(); }, 30);
+        });
+    };
+
+    // các hộp xác nhận có sẵn (xoá máy, huỷ đơn): hiện nhỏ ngay dưới nút vừa bấm
+    function anchorModal(id) {
+        var m = document.getElementById(id); if (!m) return;
+        var panel = m.firstElementChild, a = recentAnchor();
+        m.classList.toggle('cf-pop', !!a);
+        if (a && panel) placeUnder(panel, a, Math.min(320, innerWidth - 16));
+        else if (panel) ['left', 'top', 'width', 'transformOrigin'].forEach(function (k) { panel.style[k] = ''; });
+    }
+    function wrapFn(name, modalId) {
+        var f = window[name]; if (typeof f !== 'function' || f.__cf) return;
+        var g = function () { var r = f.apply(this, arguments); anchorModal(modalId); return r; };
+        g.__cf = true; window[name] = g;
+    }
+
+    // popup tài khoản: bay ra từ ảnh đại diện như popup chuông / lịch
+    function wrapProfile() {
+        var f = window.openProfileModal; if (typeof f !== 'function' || f.__pp) return;
+        var g = function (anchor) {
+            var r = f.apply(this, arguments);
+            var m = document.getElementById('profile-modal'), panel = m && m.firstElementChild;
+            if (!m || !panel) return r;
+            anchor = anchor && anchor.getBoundingClientRect ? anchor : null;
+            m.classList.toggle('prof-pop', !!anchor);
+            if (anchor) {
+                var a = anchor.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, side = vw >= 768 && anchor.closest('aside');
+                var w = Math.min(480, vw - 16), left, top, ox, oy;
+                if (side) { var s = side.getBoundingClientRect(); left = s.right + 14; top = Math.max(12, s.top); ox = (a.left - left) + 'px'; oy = (a.top + a.height / 2 - top) + 'px'; }
+                else { left = Math.min(Math.max(8, a.right - w), vw - w - 8); top = a.bottom + 10; ox = (a.left + a.width / 2 - left) + 'px'; oy = '0px'; }
+                panel.style.left = left + 'px'; panel.style.top = top + 'px'; panel.style.width = w + 'px';
+                panel.style.maxHeight = (vh - top - 12) + 'px'; panel.style.transformOrigin = ox + ' ' + oy;
+            } else ['left', 'top', 'width', 'maxHeight', 'transformOrigin'].forEach(function (k) { panel.style[k] = ''; });
+            return r;
+        };
+        g.__pp = true; window.openProfileModal = g;
+    }
+    function install() {
+        wrapFn('requestDeleteProduct', 'confirm-delete-modal');
+        wrapFn('requestCancelOrder', 'confirm-cancel-order-modal');
+        wrapProfile();
+    }
+    install();
+    document.addEventListener('DOMContentLoaded', install);
+    window.addEventListener('load', install);
+})();
 </script>
 </body>
 </html>
