@@ -3490,6 +3490,26 @@ html body #sell-modal.anc-pop.hidden, html body #hold-modal.anc-pop.hidden { dis
 html body #sell-modal.anc-pop > div, html body #hold-modal.anc-pop > div { position: fixed !important; margin: 0 !important; max-width: none !important;
     animation: cfIn .22s cubic-bezier(.2,.9,.3,1.15) !important; box-shadow: 0 30px 70px -24px rgba(50,40,100,.5), 0 4px 14px rgba(50,40,100,.14) !important; }
 html body #hold-modal.anc-pop > div { overflow-y: auto !important; }
+
+/* ===== Tất cả popup: làm mờ nền phía sau ===== */
+html body #notif-modal.notif-pop.notif-pop:not(.x), html body #weather-modal.wx-side.wx-side:not(.x), html body #detail-modal.dt-anchor.dt-anchor:not(.x),
+html body #profile-modal.prof-pop.prof-pop:not(.x), html body #sell-modal.anc-pop.anc-pop:not(.x), html body #hold-modal.anc-pop.anc-pop:not(.x) {
+    background: radial-gradient(60% 50% at 15% 10%, rgba(150,160,255,.16) 0%, rgba(150,160,255,0) 70%), radial-gradient(55% 50% at 90% 95%, rgba(255,160,200,.14) 0%, rgba(255,160,200,0) 70%), rgba(245,245,252,.26) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important; backdrop-filter: blur(12px) saturate(140%) !important;
+    animation: gmFade .2s ease-out !important;
+}
+html body #confirm-delete-modal.cf-pop.cf-pop:not(.x), html body #confirm-cancel-order-modal.cf-pop.cf-pop:not(.x), html body .cf-wrap.cf-anchored {
+    background: rgba(245,245,252,.18) !important; -webkit-backdrop-filter: blur(5px) !important; backdrop-filter: blur(5px) !important; animation: gmFade .16s ease-out;
+}
+html.dark body #notif-modal.notif-pop.notif-pop:not(.x), html.dark body #weather-modal.wx-side.wx-side:not(.x), html.dark body #detail-modal.dt-anchor.dt-anchor:not(.x),
+html.dark body #profile-modal.prof-pop.prof-pop:not(.x), html.dark body #sell-modal.anc-pop.anc-pop:not(.x), html.dark body #hold-modal.anc-pop.anc-pop:not(.x),
+html.dark body #confirm-delete-modal.cf-pop.cf-pop:not(.x), html.dark body #confirm-cancel-order-modal.cf-pop.cf-pop:not(.x), html.dark body .cf-wrap.cf-anchored { background: rgba(10,10,18,.42) !important; }
+/* menu giao diện (không có lớp phủ): thêm lớp mờ phía sau */
+#pop-dim { display: none; }
+html.tm-open #pop-dim { display: block; position: fixed; inset: 0; z-index: 9998; pointer-events: none; background: rgba(245,245,252,.22);
+    -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); animation: gmFade .2s ease-out; }
+html.dark.tm-open #pop-dim { background: rgba(10,10,18,.4); }
+
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -12200,28 +12220,49 @@ window.toggleSideMini = function () {
         g.__pp = true; window.openProfileModal = g;
     }
     // popup Bán và Giữ hàng: bật ra ngay cạnh nút vừa bấm
-    function anchorBig(id, w) {
+    // đặt panel ở bên phải / bên trái nút (không che nút); hết chỗ thì sang phía còn lại, cuối cùng mới đặt dưới/trên nút
+    function placeSide(panel, anchor, w, side) {
+        var r = anchor.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, gap = 12;
+        panel.style.width = w + 'px';
+        var ph = Math.min(panel.offsetHeight || 300, vh - 16);
+        var fitR = r.right + gap + w <= vw - 8, fitL = r.left - gap - w >= 8, left;
+        if (side === 'right' ? fitR : !fitL) left = fitR ? r.right + gap : null; else left = fitL ? r.left - gap - w : null;
+        if (left === null) { placeUnder(panel, anchor, w); return; }
+        var top = Math.max(8, Math.min(r.top + r.height / 2 - 46, vh - ph - 8));
+        panel.style.left = left + 'px'; panel.style.top = top + 'px';
+        var oy = (r.top + r.height / 2 - top) + 'px';
+        panel.style.transformOrigin = (left > r.left ? '0px ' : w + 'px ') + oy;
+    }
+    function anchorBig(id, w, side) {
         var m = document.getElementById(id); if (!m) return;
         var panel = m.firstElementChild, a = recentAnchor();
         m.classList.toggle('anc-pop', !!a);
         if (!panel) return;
         if (!a) { ['left', 'top', 'width', 'maxHeight', 'transformOrigin'].forEach(function (k) { panel.style[k] = ''; }); return; }
         panel.style.maxHeight = (innerHeight - 16) + 'px';
-        placeUnder(panel, a, Math.min(w, innerWidth - 16));
-        [40, 140, 320].forEach(function (t) { setTimeout(function () { if (m.classList.contains('anc-pop') && !m.classList.contains('hidden')) { var y = panel.style.top; placeUnder(panel, a, Math.min(w, innerWidth - 16)); } }, t); });
+        var go = function () { placeSide(panel, a, Math.min(w, innerWidth - 16), side); };
+        go();
+        [40, 140, 320].forEach(function (t) { setTimeout(function () { if (m.classList.contains('anc-pop') && !m.classList.contains('hidden')) go(); }, t); });
         panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
     }
-    function wrapBig(name, id, w) {
+    function wrapBig(name, id, w, side) {
         var f = window[name]; if (typeof f !== 'function' || f.__ab) return;
-        var g = function () { var r = f.apply(this, arguments); anchorBig(id, w); return r; };
+        var g = function () { var r = f.apply(this, arguments); anchorBig(id, w, side); return r; };
         g.__ab = true; window[name] = g;
     }
     window.addEventListener('resize', function () {
         ['sell-modal', 'hold-modal'].forEach(function (id) { var m = document.getElementById(id); if (m && m.classList.contains('anc-pop') && !m.classList.contains('hidden')) m.classList.remove('anc-pop'), ['left','top','width','maxHeight','transformOrigin'].forEach(function (k) { m.firstElementChild.style[k] = ''; }); });
     });
+    // lớp mờ phía sau menu giao diện
+    function dimWatch() {
+        if (document.getElementById('pop-dim') || !document.body) return;
+        var d = document.createElement('div'); d.id = 'pop-dim'; document.body.appendChild(d);
+        new MutationObserver(function () { document.documentElement.classList.toggle('tm-open', !!document.getElementById('theme-menu')); }).observe(document.body, { childList: true });
+    }
     function install() {
-        wrapBig('openSellModal', 'sell-modal', 440);
-        wrapBig('openHoldModal', 'hold-modal', 420);
+        dimWatch();
+        wrapBig('openSellModal', 'sell-modal', 440, 'left');
+        wrapBig('openHoldModal', 'hold-modal', 420, 'right');
         wrapFn('requestDeleteProduct', 'confirm-delete-modal');
         wrapFn('requestCancelOrder', 'confirm-cancel-order-modal');
         wrapProfile();
