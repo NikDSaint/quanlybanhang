@@ -3534,6 +3534,17 @@ html body .fixed.inset-0:not(.hidden) > div.bg-white, html body #sell-modal.anc-
     box-shadow: 0 18px 40px -16px rgba(50, 40, 100, .42), 0 2px 8px rgba(50, 40, 100, .10) !important;
 }
 @media (prefers-reduced-motion: reduce) { html body .fixed.inset-0 > div, .cf-box { animation: none !important; } }
+
+/* ===== Popup thông báo & giao diện: nhẹ hơn ===== */
+html body #notif-modal.notif-pop.notif-pop:not(.x), html.tm-open #pop-dim { animation: none !important; }
+html:not(.dark) body #notif-modal.notif-pop.notif-pop > div.bg-white.bg-white.bg-white, html.dark body #notif-modal.notif-pop.notif-pop > div.bg-white.bg-white.bg-white {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:not(.dark) body #notif-modal.notif-pop.notif-pop > div.bg-white.bg-white.bg-white { background: #fff !important; }
+html body div#theme-menu#theme-menu.gsel-menu.gsel-menu { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:not(.dark) body div#theme-menu#theme-menu.gsel-menu.gsel-menu { background: #fbfaff !important; }
+html.dark body div#theme-menu#theme-menu.gsel-menu.gsel-menu { background: #22222c !important; }
+#notif-list > div { transition: none !important; }
+#notif-list .notif-more { text-align: center; font-size: 10.5px; color: #94a3b8; font-weight: 600; padding: 8px 6px 4px; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -10265,7 +10276,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const badgeEl = document.getElementById('notif-badge');
             
             if (listEl) {
-                listEl.innerHTML = notifs.map(n => `
+                const NOTIF_SHOW = 5, hiddenN = Math.max(0, notifs.length - NOTIF_SHOW);
+                listEl.innerHTML = notifs.slice(0, NOTIF_SHOW).map(n => `
                     <div class="p-3 ${readIds.has(String(n.id)) ? 'bg-white opacity-80' : 'bg-indigo-50/40 font-semibold'} hover:bg-slate-50 transition rounded-xl">
                         <div class="flex gap-3">
                             <div class="mt-0.5 text-lg w-6 text-center shrink-0">
@@ -10278,7 +10290,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             </div>
                         </div>
                     </div>
-                `).join('');
+                `).join('') + (hiddenN ? `<p class="notif-more">Chỉ hiện ${NOTIF_SHOW} thông báo gần nhất · ${hiddenN} thông báo cũ hơn đã ẩn</p>` : '');
             }
             
             const unreadCount = notifs.filter(n => !readIds.has(String(n.id))).length;
