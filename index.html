@@ -3294,7 +3294,6 @@ html.dark .side-quick { background: rgba(255,255,255,.08); border-color: rgba(25
 .side-collapse:hover { color: #6366f1; background: rgba(99,102,241,.08); }
 /* ----- chế độ thu gọn ----- */
 @media (min-width: 768px) {
-    aside { transition: width .3s ease; }
     html.side-mini aside.md\:w-56 { width: 78px !important; }
     html.side-mini aside .logo-full, html.side-mini aside .sw-card, html.side-mini aside .side-today, html.side-mini aside #btn-install-app,
     html.side-mini #side-nav > p, html.side-mini #side-nav .nav-label, html.side-mini #side-nav .nav-count,
@@ -3367,6 +3366,14 @@ html body aside .side-brand.side-brand .side-quad.side-quad.side-quad.side-quad 
 .side-mini-info .smi-cal-mon { font-size: 9px; font-weight: 800; color: #64748b; }
 html.dark .side-mini-info .smi-tile, html.dark .side-mini-info .smi-cal { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.1); box-shadow: none; }
 html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { color: #e5e7eb; }
+
+/* chuyển thu gọn/mở rộng: đổi kích thước một lần, chỉ làm mờ dần nội dung cột (nhẹ cho máy) */
+@media (min-width: 768px) {
+    html body aside.md\:w-56 { transition: none !important; }
+    html.side-switching aside > div { animation: sideSwIn .24s cubic-bezier(.2,.7,.3,1) both; }
+    html.side-switching .nav-thumb { transition: none !important; }
+}
+@keyframes sideSwIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -11798,12 +11805,16 @@ window.openThemeMenu = function (btn) {
 })();
 (function(){ function mv(){ var b=document.getElementById('side-collapse'); if(b&&b.parentNode!==document.body) document.body.appendChild(b); } if(document.readyState!=='loading') mv(); else document.addEventListener('DOMContentLoaded', mv); })();
 window.toggleSideMini = function () {
-    var on = !document.documentElement.classList.contains('side-mini');
-    document.documentElement.classList.toggle('side-mini', on);
+    var root = document.documentElement, on = !root.classList.contains('side-mini');
+    root.classList.add('side-switching');
+    root.classList.toggle('side-mini', on);
     try { localStorage.setItem('aistore_side_mini', on ? '1' : '0'); } catch (e) {}
     var b = document.getElementById('side-collapse'); if (b) b.title = on ? 'Mở rộng cột' : 'Thu gọn cột';
-    window.followSideFab && window.followSideFab(420);
-    setTimeout(function () { window.resetNavThumbs && window.resetNavThumbs(); window.dispatchEvent(new Event('resize')); }, 320);
+    // đổi ngay một lần (không co giãn từng khung hình) rồi đặt lại ô sáng và nút
+    window.resetNavThumbs && window.resetNavThumbs();
+    window.placeSideFab && window.placeSideFab();
+    clearTimeout(window.__sideSw);
+    window.__sideSw = setTimeout(function () { root.classList.remove('side-switching'); window.placeSideFab && window.placeSideFab(); }, 260);
 };
 </script>
 </body>
