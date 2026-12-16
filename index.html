@@ -3183,7 +3183,7 @@ html body #notif-modal.notif-pop > div > div:last-child { display: none !importa
 @keyframes notifPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 html:not(.dark) body #notif-modal.notif-pop.notif-pop > div.bg-white.bg-white { background: linear-gradient(160deg, #ffffff 0%, #fafaff 100%) !important; -webkit-backdrop-filter: blur(24px) saturate(170%) !important; backdrop-filter: blur(24px) saturate(170%) !important; }
 html body #notif-modal.notif-pop #notif-settings { background: transparent !important; }
-html body #notif-modal button[onclick="markAllNotificationsRead()"] { white-space: nowrap; }
+html body #notif-modal button[onclick*="markAllNotificationsRead()"] { white-space: nowrap; }
 
 /* Lịch & thời tiết: trên máy tính trượt ra cạnh cột trái */
 html body #weather-modal.wx-side.wx-side { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; animation: none !important; }
@@ -3545,6 +3545,11 @@ html:not(.dark) body div#theme-menu#theme-menu.gsel-menu.gsel-menu { background:
 html.dark body div#theme-menu#theme-menu.gsel-menu.gsel-menu { background: #22222c !important; }
 #notif-list > div { transition: none !important; }
 #notif-list .notif-more { text-align: center; font-size: 10.5px; color: #94a3b8; font-weight: 600; padding: 8px 6px 4px; }
+
+#notif-list .notif-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 10px 18px; text-align: center; }
+#notif-list .notif-empty span { width: 40px; height: 40px; border-radius: 14px; background: #dcfce7; color: #16a34a; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 4px; }
+#notif-list .notif-empty b { font-size: 13px; color: #0f172a; } #notif-list .notif-empty small { font-size: 11px; color: #94a3b8; }
+html.dark #notif-list .notif-empty b { color: #f1f2f6; } html.dark #notif-list .notif-empty span { background: rgba(34,197,94,.15); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -5849,7 +5854,7 @@ html.dark body div#theme-menu#theme-menu.gsel-menu.gsel-menu { background: #2222
                     </div>
                 </div>
                 <div class="flex items-center space-x-1.5">
-                    <button onclick="markAllNotificationsRead()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-400 hover:text-indigo-300 transition">
+                    <button onclick="window.__notifSession = null; markAllNotificationsRead()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-400 hover:text-indigo-300 transition">
                         Đã đọc tất cả
                     </button>
                     <button onclick="closeNotificationsModal()" class="text-slate-400 hover:text-white transition w-7 h-7 rounded-full flex items-center justify-center hover:bg-slate-800">
@@ -6110,10 +6115,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             } else if (panel) { ['left', 'top', 'width', 'maxHeight', 'transformOrigin'].forEach(k => panel.style[k] = ''); }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            // giữ lại các thông báo chưa đọc của lần mở này để vẫn thấy chúng cho đến khi đóng popup
+            try {
+                const rd = getReadNotifIds();
+                window.__notifSession = new Set(JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || '[]').filter(n => !rd.has(String(n.id))).map(n => String(n.id)));
+            } catch (e) { window.__notifSession = null; }
             window.markAllNotificationsRead();
         };
 
         window.closeNotificationsModal = function() {
+            window.__notifSession = null;
+            setTimeout(() => window.loadAndRenderNotifications && window.loadAndRenderNotifications(), 250);
             const modal = document.getElementById('notif-modal');
             if (modal) {
                 modal.classList.add('hidden');
@@ -10276,9 +10288,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const badgeEl = document.getElementById('notif-badge');
             
             if (listEl) {
-                const NOTIF_SHOW = 5, hiddenN = Math.max(0, notifs.length - NOTIF_SHOW);
-                listEl.innerHTML = notifs.slice(0, NOTIF_SHOW).map(n => `
-                    <div class="p-3 ${readIds.has(String(n.id)) ? 'bg-white opacity-80' : 'bg-indigo-50/40 font-semibold'} hover:bg-slate-50 transition rounded-xl">
+                // chỉ hiện thông báo chưa đọc (đọc rồi thì ẩn)
+                const sess = window.__notifSession;
+                const unreadList = notifs.filter(n => !readIds.has(String(n.id)) || (sess && sess.has(String(n.id))));
+                const NOTIF_SHOW = 10, hiddenN = Math.max(0, unreadList.length - NOTIF_SHOW);
+                listEl.innerHTML = (unreadList.length ? '' : `<div class="notif-empty"><span><i class="fa-solid fa-check"></i></span><b>Không có thông báo mới</b><small>Thông báo đã đọc sẽ tự ẩn đi</small></div>`) + unreadList.slice(0, NOTIF_SHOW).map(n => `
+                    <div class="p-3 bg-indigo-50/40 font-semibold rounded-xl">
                         <div class="flex gap-3">
                             <div class="mt-0.5 text-lg w-6 text-center shrink-0">
                                 ${n.type === 'add' ? '<i class="fa-solid fa-box text-emerald-500"></i>' : n.type === 'sell' ? '<i class="fa-solid fa-hand-holding-dollar text-indigo-500"></i>' : n.type === 'edit' ? '<i class="fa-solid fa-pen-to-square text-sky-500"></i>' : n.type === 'cancel' ? '<i class="fa-solid fa-rotate-left text-rose-500"></i>' : '<i class="fa-solid fa-bell text-amber-500"></i>'}
@@ -10290,7 +10305,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             </div>
                         </div>
                     </div>
-                `).join('') + (hiddenN ? `<p class="notif-more">Chỉ hiện ${NOTIF_SHOW} thông báo gần nhất · ${hiddenN} thông báo cũ hơn đã ẩn</p>` : '');
+                `).join('') + (hiddenN ? `<p class="notif-more">và ${hiddenN} thông báo mới khác</p>` : '');
             }
             
             const unreadCount = notifs.filter(n => !readIds.has(String(n.id))).length;
