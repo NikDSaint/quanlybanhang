@@ -3510,6 +3510,30 @@ html.tm-open #pop-dim { display: block; position: fixed; inset: 0; z-index: 9998
     -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); animation: gmFade .2s ease-out; }
 html.dark.tm-open #pop-dim { background: rgba(10,10,18,.4); }
 
+
+/* ===== Giảm giật khi mở popup ===== */
+/* lớp nền: mờ nhẹ hơn (8px, bỏ tăng màu), hiện nhanh */
+html body #notif-modal.notif-pop.notif-pop:not(.x), html body #weather-modal.wx-side.wx-side:not(.x), html body #detail-modal.dt-anchor.dt-anchor:not(.x),
+html body #profile-modal.prof-pop.prof-pop:not(.x), html body #sell-modal.anc-pop.anc-pop:not(.x), html body #hold-modal.anc-pop.anc-pop:not(.x),
+html body .fixed.inset-0.fixed.inset-0:has(> div.bg-white):not(.x), html body .fixed.inset-0.fixed.inset-0:has(> div > div.bg-white):not(.x) {
+    -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; animation: gmFade .14s linear !important;
+}
+html.tm-open #pop-dim { -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; animation: gmFade .14s linear !important; }
+/* khung popup: không làm mờ lần hai (nền đã mờ), dùng nền trắng đặc gần như cũ */
+html body .fixed.inset-0:not(.hidden) > div.bg-white, html body .fixed.inset-0:not(.hidden) > div > div.bg-white, html body #theme-menu.gsel-menu {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html:not(.dark) body .fixed.inset-0:not(.hidden) > div.bg-white.bg-white { background-color: rgba(255,255,255,.94) !important; }
+/* hiệu ứng bật: chỉ phóng to + rõ dần, ngắn, chạy trên GPU */
+@keyframes popIn2 { from { opacity: 0; transform: translate3d(0, 6px, 0) scale(.96); } to { opacity: 1; transform: none; } }
+html body .fixed.inset-0:not(.hidden) > div.bg-white, html body #notif-modal.notif-pop > div, html body #weather-modal.wx-side > div, html body #detail-modal.dt-anchor > div,
+html body #profile-modal.prof-pop > div, html body #sell-modal.anc-pop > div, html body #hold-modal.anc-pop > div, html body #theme-menu.side-pop, .cf-box, html body .cf-pop > div {
+    animation: popIn2 .18s cubic-bezier(.2, .8, .3, 1) both !important; will-change: transform, opacity; backface-visibility: hidden;
+}
+html body .fixed.inset-0:not(.hidden) > div.bg-white, html body #sell-modal.anc-pop > div, html body #hold-modal.anc-pop > div, html body #profile-modal.prof-pop > div {
+    box-shadow: 0 18px 40px -16px rgba(50, 40, 100, .42), 0 2px 8px rgba(50, 40, 100, .10) !important;
+}
+@media (prefers-reduced-motion: reduce) { html body .fixed.inset-0 > div, .cf-box { animation: none !important; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -12242,8 +12266,6 @@ window.toggleSideMini = function () {
         panel.style.maxHeight = (innerHeight - 16) + 'px';
         var go = function () { placeSide(panel, a, Math.min(w, innerWidth - 16), side); };
         go();
-        [40, 140, 320].forEach(function (t) { setTimeout(function () { if (m.classList.contains('anc-pop') && !m.classList.contains('hidden')) go(); }, t); });
-        panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
     }
     function wrapBig(name, id, w, side) {
         var f = window[name]; if (typeof f !== 'function' || f.__ab) return;
