@@ -28,6 +28,8 @@
         });
     }
     try { if (localStorage.getItem('aistore-glass') === 'solid') document.documentElement.classList.add('lg-solid'); } catch (e) {}
+    // điện thoại / máy cảm ứng: không tự bật bàn phím khi mở popup
+    window.isTouchUI = function () { try { return matchMedia('(pointer: coarse)').matches || innerWidth < 768; } catch (e) { return false; } };
     try { if (localStorage.getItem('aistore_side_mini') !== '0') document.documentElement.classList.add('side-mini'); } catch (e) {}
     window.__applyTheme = apply;
     window.setThemeMode = function (m) { try { localStorage.setItem(KEY, m); } catch (e) {} var r = document.documentElement; r.classList.add('theme-anim'); apply(); setTimeout(function () { r.classList.remove('theme-anim'); }, 450); };
@@ -3550,6 +3552,19 @@ html.dark body div#theme-menu#theme-menu.gsel-menu.gsel-menu { background: #2222
 #notif-list .notif-empty span { width: 40px; height: 40px; border-radius: 14px; background: #dcfce7; color: #16a34a; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 4px; }
 #notif-list .notif-empty b { font-size: 13px; color: #0f172a; } #notif-list .notif-empty small { font-size: 11px; color: #94a3b8; }
 html.dark #notif-list .notif-empty b { color: #f1f2f6; } html.dark #notif-list .notif-empty span { background: rgba(34,197,94,.15); }
+
+/* gạt "Đang ship" trong popup Hàng chờ */
+.hold-ship { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; flex: none; padding: 6px 10px 6px 6px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+.hold-ship .hs-track { width: 34px; height: 20px; border-radius: 99px; background: #cbd5e1; position: relative; transition: background .2s; flex: none; }
+.hold-ship .hs-knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.hold-ship input:checked + .hs-track { background: #0ea5e9; }
+.hold-ship input:checked + .hs-track .hs-knob { transform: translateX(14px); }
+.hold-ship .hs-txt { font-size: 12px; font-weight: 800; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.hold-ship .hs-txt i { color: #0ea5e9; }
+.hold-ship:has(input:checked) { background: #f0f9ff; border-color: #7dd3fc; }
+.hold-ship:has(input:checked) .hs-txt { color: #0369a1; }
+html.dark .hold-ship { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
+html.dark .hold-ship .hs-txt { color: #e5e7eb; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4887,13 +4902,13 @@ html.dark #notif-list .notif-empty b { color: #f1f2f6; } html.dark #notif-list .
             </div>
         </div>
     </div>
-    <!-- POPUP GIỮ HÀNG (cọc / ship) -->
+    <!-- POPUP HÀNG CHỜ (cọc / ship) -->
     <div id="hold-modal" onclick="if(event.target === this) closeHoldModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
             <div class="px-5 pt-5 pb-3 flex items-start gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-lock"></i></div>
+                <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock"></i></div>
                 <div class="min-w-0 flex-1">
-                    <h3 class="text-base font-black text-slate-900">Giữ hàng</h3>
+                    <h3 class="text-base font-black text-slate-900">Hàng chờ</h3>
                     <p class="text-xs text-slate-500 truncate"><span id="hold-prod"></span> · <b id="hold-price" class="text-rose-600"></b></p>
                 </div>
                 <button type="button" onclick="closeHoldModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -4901,19 +4916,24 @@ html.dark #notif-list .notif-empty b { color: #f1f2f6; } html.dark #notif-list .
             <div class="px-5 pb-5 space-y-3">
                 <input type="hidden" id="hold-id">
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-ht="DEPOSIT" onclick="setHoldType('DEPOSIT')" class="hold-type"><i class="fa-solid fa-hand-holding-dollar text-amber-500"></i>Khách cọc</button>
-                    <button type="button" data-ht="SHIP" onclick="setHoldType('SHIP')" class="hold-type"><i class="fa-solid fa-truck-fast text-sky-500"></i>Đang ship</button>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
                     <div><label class="hold-lbl">Tên khách</label><input id="hold-name" type="text" class="hold-inp" placeholder="VD: Anh Tuấn"></div>
                     <div><label class="hold-lbl">Số điện thoại</label><input id="hold-phone" type="tel" class="hold-inp" placeholder="09..."></div>
                 </div>
-                <div id="hold-amount-wrap"><label class="hold-lbl">Tiền cọc</label><input id="hold-amount" type="text" inputmode="numeric" class="hold-inp" placeholder="VD: 500.000" oninput="this.value=(this.value.replace(/[^\d]/g,'')?Number(this.value.replace(/[^\d]/g,'')).toLocaleString('vi-VN'):'')"></div>
+                <div id="hold-amount-wrap"><label class="hold-lbl">Tiền cọc <span class="font-semibold text-slate-400">(nếu có)</span></label>
+                    <div class="flex items-center gap-2">
+                        <input id="hold-amount" type="text" inputmode="numeric" class="hold-inp flex-1" placeholder="VD: 500.000" oninput="this.value=(this.value.replace(/[^\d]/g,'')?Number(this.value.replace(/[^\d]/g,'')).toLocaleString('vi-VN'):'')">
+                        <label class="hold-ship" title="Bật nếu máy đang được gửi ship cho khách">
+                            <input type="checkbox" id="hold-ship" class="sr-only">
+                            <span class="hs-track"><span class="hs-knob"></span></span>
+                            <span class="hs-txt"><i class="fa-solid fa-truck-fast"></i>Đang ship</span>
+                        </label>
+                    </div>
+                </div>
                 <div><label class="hold-lbl">Ghi chú</label><input id="hold-note" type="text" class="hold-inp" placeholder="VD: hẹn chiều mai qua lấy / ship COD Viettel Post"></div>
-                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-sky-500 mr-1"></i>Máy sẽ tạm ẩn khỏi kho bán và Copy List, nằm trong mục <b>Đang giữ hàng</b> ngay trên bảng. Khách lấy thì bấm <b>Bán</b>, không lấy thì bấm <b>Về kho</b>.</p>
+                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-sky-500 mr-1"></i>Máy sẽ tạm ẩn khỏi kho bán và Copy List, nằm trong mục <b>Hàng chờ</b> ngay trên bảng. Khách lấy thì bấm <b>Bán</b>, không lấy thì bấm <b>Về kho</b>.</p>
                 <div class="flex gap-2 pt-1">
                     <button type="button" id="hold-release" onclick="askReleaseHold(null, this)" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-bold"><i class="fa-solid fa-rotate-left mr-1"></i>Về kho</button>
-                    <button type="button" onclick="saveHold()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-black shadow-sm"><i class="fa-solid fa-lock mr-1.5"></i>Giữ hàng</button>
+                    <button type="button" onclick="saveHold()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-black shadow-sm"><i class="fa-solid fa-clock mr-1.5"></i>Đưa vào hàng chờ</button>
                 </div>
             </div>
         </div>
@@ -6745,8 +6765,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             const becameSold = p.status === 'SOLD' && (!prev || prev.status !== 'SOLD');
                             const hk = h => h ? [h.type, h.name, h.phone, h.amount, h.note].join('|') : '';
                             if (change.type === 'modified' && prev && p.status !== 'SOLD' && hk(prev.hold) !== hk(p.hold)) {
-                                if (p.hold) notifyFromOtherDevice(p.hold.type === 'SHIP' ? 'Đang ship' : 'Khách cọc', `${name} vừa được giữ lại (${holdLabel(p.hold)})${p.hold.by ? ' bởi ' + p.hold.by : ''}.`, 'edit');
-                                else notifyFromOtherDevice('Trả về kho', `${name} đã bỏ giữ, trở lại kho bán.`, 'edit');
+                                if (p.hold) notifyFromOtherDevice('Hàng chờ', `${name} vừa vào hàng chờ (${holdLabel(p.hold)})${p.hold.by ? ' bởi ' + p.hold.by : ''}.`, 'edit');
+                                else notifyFromOtherDevice('Trả về kho', `${name} đã rời hàng chờ, trở lại kho bán.`, 'edit');
                                 return;
                             }
                             if (change.type === 'modified' && prev && prev.status === 'SOLD' && p.status !== 'SOLD') {
@@ -7570,7 +7590,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         window.cgSetMode = function(mode) {
             document.getElementById('cg-view').classList.toggle('hidden', mode !== 'view');
             document.getElementById('cg-form').classList.toggle('hidden', mode !== 'edit');
-            if (mode === 'edit') setTimeout(() => document.getElementById('edit-cg-name')?.focus(), 50);
+            if (mode === 'edit' && !window.isTouchUI()) setTimeout(() => document.getElementById('edit-cg-name')?.focus(), 50);
         };
 
         function fillCustomerModal(key) {
@@ -7781,7 +7801,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
-                if (inputPrice) {
+                if (inputPrice && !window.isTouchUI()) {
                     inputPrice.focus();
                     inputPrice.select();
                 }
@@ -10869,7 +10889,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function holdLabel(h) {
             if (!h) return '';
             const who = [h.name, h.phone].filter(Boolean).join(' · ');
-            return (h.type === 'SHIP' ? 'Đang ship' : 'Khách cọc' + (Number(h.amount) > 0 ? ' ' + formatVND(h.amount) : '')) + (who ? ' — ' + who : '');
+            const parts = [];
+            if (Number(h.amount) > 0) parts.push('Cọc ' + formatVND(h.amount));
+            if (h.type === 'SHIP') parts.push('Đang ship');
+            return (parts.join(', ') || 'Chờ lấy') + (who ? ' — ' + who : '');
         }
         window.holdLabel = holdLabel;
         const holdOpen = {};
@@ -10897,39 +10920,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             box.classList.remove('hidden');
             const unit = cfg.onlyParts ? 'món' : 'máy';
             const open = !!holdOpen[key];
-            const nDep = held.filter(p => p.hold.type !== 'SHIP').length, nShip = held.length - nDep;
+            const nShip = held.filter(p => p.hold.type === 'SHIP').length, nDep = held.filter(p => Number(p.hold.amount) > 0).length;
             const row = p => {
                 const h = p.hold, ship = h.type === 'SHIP';
                 return `<div class="hold-row">
-                    <span class="hold-tag ${ship ? 'is-ship' : 'is-dep'}"><i class="fa-solid ${ship ? 'fa-truck-fast' : 'fa-hand-holding-dollar'}"></i>${ship ? 'Đang ship' : 'Cọc'}</span>
+                    <span class="hold-tag ${ship ? 'is-ship' : 'is-dep'}"><i class="fa-solid ${ship ? 'fa-truck-fast' : (Number(h.amount) > 0 ? 'fa-hand-holding-dollar' : 'fa-clock')}"></i>${ship ? 'Đang ship' : (Number(h.amount) > 0 ? 'Đã cọc' : 'Chờ lấy')}</span>
                     <div class="min-w-0 flex-1">
                         <div class="hold-name">${escapeHtml(prodTitle(p))}${p.ram || p.storage ? ` <span class="hold-sub">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}${p.imei ? ` <span class="hold-imei">${escapeHtml(p.imei)}</span>` : ''}</div>
-                        <div class="hold-meta">${[h.name || h.phone ? escapeHtml([h.name, h.phone].filter(Boolean).join(' · ')) : '', !ship && Number(h.amount) > 0 ? 'Cọc <b>' + formatVND(h.amount) + '</b>' : '', h.note ? escapeHtml(h.note) : '', [h.by, holdAgo(h.at)].filter(Boolean).join(', ')].filter(Boolean).join(' <span class="hold-dot">•</span> ')}</div>
+                        <div class="hold-meta">${[h.name || h.phone ? escapeHtml([h.name, h.phone].filter(Boolean).join(' · ')) : '', Number(h.amount) > 0 ? 'Cọc <b>' + formatVND(h.amount) + '</b>' : '', h.note ? escapeHtml(h.note) : '', [h.by, holdAgo(h.at)].filter(Boolean).join(', ')].filter(Boolean).join(' <span class="hold-dot">•</span> ')}</div>
                     </div>
                     <div class="hold-price">${formatVND(p.sellingPrice)}</div>
                     <div class="hold-acts">
                         <button type="button" onclick="openDetailModal('${p.id}')" class="hold-btn" title="Xem chi tiết"><i class="fa-solid fa-eye text-sky-500"></i></button>
-                        <button type="button" onclick="openHoldModal('${p.id}')" class="hold-btn" title="Sửa thông tin giữ hàng"><i class="fa-solid fa-pen text-indigo-500"></i></button>
+                        <button type="button" onclick="openHoldModal('${p.id}')" class="hold-btn" title="Sửa thông tin hàng chờ"><i class="fa-solid fa-pen text-indigo-500"></i></button>
                         <button type="button" onclick="askReleaseHold('${p.id}', this)" class="hold-btn hold-back" title="Khách không lấy nữa — trả về kho bán"><i class="fa-solid fa-rotate-left text-rose-500"></i><span>Về kho</span></button>
                         <button type="button" onclick="openSellModal('${p.id}')" class="btn-sell hold-sell"><i class="fa-solid fa-cart-shopping"></i><span>Bán</span></button>
                     </div>
                 </div>`;
             };
             box.innerHTML = `<button type="button" class="hold-head" onclick="toggleHoldPanel('${key}')">
-                    <span class="hold-ico"><i class="fa-solid fa-lock"></i></span>
-                    <span class="hold-title">Đang giữ hàng <span class="hold-n">${held.length} ${unit}</span></span>
+                    <span class="hold-ico"><i class="fa-solid fa-clock"></i></span>
+                    <span class="hold-title">Hàng chờ <span class="hold-n">${held.length} ${unit}</span></span>
                     <span class="hold-chips">${nDep ? `<span class="hold-tag is-dep"><i class="fa-solid fa-hand-holding-dollar"></i>${nDep} cọc</span>` : ''}${nShip ? `<span class="hold-tag is-ship"><i class="fa-solid fa-truck-fast"></i>${nShip} ship</span>` : ''}</span>
                     <span class="hold-hint">${open ? 'Thu gọn' : 'Xem'}</span><i class="fa-solid fa-chevron-down hold-chev ${open ? 'rot' : ''}"></i>
                 </button>
                 ${open ? `<div class="hold-list">${held.map(row).join('')}</div>` : ''}`;
         }
 
-        let holdType = 'DEPOSIT';
-        window.setHoldType = function (t) {
-            holdType = t;
-            document.querySelectorAll('#hold-modal [data-ht]').forEach(b => b.classList.toggle('on', b.dataset.ht === t));
-            document.getElementById('hold-amount-wrap')?.classList.toggle('hidden', t === 'SHIP');
-        };
+        window.setHoldType = function (t) { const c = document.getElementById('hold-ship'); if (c) c.checked = t === 'SHIP'; };
         window.openHoldModal = function (id) {
             const p = products.find(x => x.id === id); if (!p) return;
             const h = p.hold || {};
@@ -10943,7 +10961,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const rb = document.getElementById('hold-release'); if (rb) rb.classList.toggle('hidden', !p.hold);
             window.setHoldType(h.type || 'DEPOSIT');
             document.getElementById('hold-modal')?.classList.remove('hidden');
-            setTimeout(() => document.getElementById('hold-name')?.focus(), 60);
+            if (!window.isTouchUI()) setTimeout(() => document.getElementById('hold-name')?.focus(), 60);
         };
         window.closeHoldModal = function () { document.getElementById('hold-modal')?.classList.add('hidden'); };
         async function writeHold(p, hold) {
@@ -10959,29 +10977,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const v = k => (document.getElementById(k)?.value || '').trim();
             const wasHeld = !!p.hold;
             const hold = {
-                type: holdType,
+                type: document.getElementById('hold-ship')?.checked ? 'SHIP' : 'DEPOSIT',
                 name: v('hold-name'), phone: v('hold-phone'),
-                amount: holdType === 'SHIP' ? 0 : (Number(v('hold-amount').replace(/[^\d]/g, '')) || 0),
+                amount: Number(v('hold-amount').replace(/[^\d]/g, '')) || 0,
                 note: v('hold-note'),
                 at: (wasHeld && p.hold.at) || new Date().toISOString(),
                 by: (wasHeld && p.hold.by) || currentUserProfile?.full_name || ''
             };
             window.closeHoldModal();
             await writeHold(p, hold);
-            window.pushNotification(hold.type === 'SHIP' ? 'Đang ship' : 'Khách cọc', `${prodTitle(p)} ${wasHeld ? 'đã cập nhật' : 'đã được giữ lại'} (${holdLabel(hold)}).`, 'edit');
-            showToast(wasHeld ? 'Đã cập nhật thông tin giữ hàng' : `Đã giữ ${prodTitle(p)} — máy tạm ẩn khỏi kho bán`);
+            window.pushNotification('Hàng chờ', `${prodTitle(p)} ${wasHeld ? 'đã cập nhật' : 'đã vào hàng chờ'} (${holdLabel(hold)}).`, 'edit');
+            showToast(wasHeld ? 'Đã cập nhật hàng chờ' : `${prodTitle(p)} đã vào hàng chờ — tạm ẩn khỏi kho bán`);
         };
         window.askReleaseHold = async function (id, btn) {
             const pid = id || document.getElementById('hold-id')?.value;
             const p = products.find(x => x.id === pid); if (!p || !p.hold) return;
-            const ok = await confirmPop({ title: 'Trả máy về kho?', msg: `<b>${escapeHtml(prodTitle(p))}</b> sẽ bỏ giữ (${escapeHtml(holdLabel(p.hold))}) và hiện lại trong kho bán.`, html: true, ok: 'Về kho', icon: 'fa-rotate-left', tone: 'rose', anchor: btn });
+            const ok = await confirmPop({ title: 'Trả máy về kho?', msg: `<b>${escapeHtml(prodTitle(p))}</b> sẽ rời hàng chờ (${escapeHtml(holdLabel(p.hold))}) và hiện lại trong kho bán.`, html: true, ok: 'Về kho', icon: 'fa-rotate-left', tone: 'rose', anchor: btn });
             if (ok) window.releaseHold(pid);
         };
         window.releaseHold = async function (id) {
             const p = products.find(x => x.id === (id || document.getElementById('hold-id')?.value)); if (!p || !p.hold) return;
             window.closeHoldModal();
             await writeHold(p, null);
-            window.pushNotification('Trả về kho', `${prodTitle(p)} đã bỏ giữ, trở lại kho bán.`, 'edit');
+            window.pushNotification('Trả về kho', `${prodTitle(p)} đã rời hàng chờ, trở lại kho bán.`, 'edit');
             showToast(`${prodTitle(p)} đã trở lại kho bán`);
         };
 
@@ -11052,7 +11070,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <div class="flex items-center gap-2 mt-2.5">
                             <button onclick="openDetailModal('${p.id}')" class="flex-1 py-2 rounded-xl bg-${accent}-50 text-${accent}-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-eye"></i> Xem</button>
                             <button onclick="copyProductPost('${p.id}', this)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy bài</button>
-                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-10 shrink-0 py-2 rounded-xl text-xs font-bold flex items-center justify-center" title="Giữ hàng (cọc / ship)"><i class="fa-solid fa-lock"></i></button>
+                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-10 shrink-0 py-2 rounded-xl text-xs font-bold flex items-center justify-center" title="Hàng chờ (cọc / ship)"><i class="fa-solid fa-clock"></i></button>
                             <button onclick="openSellModal('${p.id}')" class="btn-sell flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                         </div>
                     </div>
@@ -11064,7 +11082,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <div class="flex items-center justify-center gap-1.5">
                             <button onclick="openDetailModal('${p.id}')" class="w-7 h-7 rounded-lg bg-${accent}-50 text-${accent}-600 hover:bg-${accent}-100 flex items-center justify-center transition" title="Xem chi tiết máy"><i class="fa-solid fa-eye text-xs"></i></button>
                             <button onclick="copyProductPost('${p.id}', this)" class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 hover:bg-purple-100 flex items-center justify-center transition" title="Sao chép bài đăng"><i class="fa-regular fa-copy text-xs"></i></button>
-                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-7 h-7 rounded-lg flex items-center justify-center transition" title="Giữ hàng: khách cọc / đang ship (ẩn tạm khỏi kho)"><i class="fa-solid fa-lock text-xs"></i></button>
+                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-7 h-7 rounded-lg flex items-center justify-center transition" title="Đưa vào hàng chờ: khách cọc / đang ship (ẩn tạm khỏi kho)"><i class="fa-solid fa-clock text-xs"></i></button>
                         </div>
                     </td>
                     <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
