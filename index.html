@@ -3573,8 +3573,17 @@ html body .btn-hold.btn-hold-pill:hover { filter: brightness(1.03); transform: t
 html.dark body .btn-hold.btn-hold-pill, html.dark body .btn-hold.flex-1 { background: rgba(245,158,11,.14) !important; color: #fbbf24 !important; border-color: rgba(245,158,11,.25); box-shadow: none; }
 html.dark body .btn-hold.btn-hold-pill i, html.dark body .btn-hold.flex-1 i { color: #fbbf24 !important; }
 
-/* cột STT hẹp */
+/* (cũ) cột STT */
 main th.col-stt, main td.col-stt { width: 34px !important; min-width: 0 !important; padding-left: 10px !important; padding-right: 0 !important; font-size: 10.5px; letter-spacing: 0; }
+
+/* số thứ tự: nằm sát góc trên-trái từng sản phẩm, không chiếm cột */
+main td.td-first { position: relative; }
+main .card-numbered { position: relative; }
+main .row-no { position: absolute; top: 5px; left: 5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 800; line-height: 1; color: #94a3b8; background: rgba(148,163,184,.13); font-variant-numeric: tabular-nums; pointer-events: none; }
+html.dark main .row-no { color: #8b93a7; background: rgba(255,255,255,.07); }
+
+main .card-numbered > .row-no { top: 4px; left: 4px; min-width: 0; height: auto; padding: 0; background: none !important; font-size: 9.5px; color: #a3acbd; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3905,7 +3914,6 @@ main th.col-stt, main td.col-stt { width: 34px !important; min-width: 0 !importa
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="col-stt py-3.5 pl-3 pr-0 text-center whitespace-nowrap" style="width:34px">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="toggleSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
@@ -4000,7 +4008,6 @@ main th.col-stt, main td.col-stt { width: 34px !important; min-width: 0 !importa
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="col-stt py-3.5 pl-3 pr-0 text-center whitespace-nowrap" style="width:34px">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="togglePartsSort('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
@@ -4096,7 +4103,6 @@ main th.col-stt, main td.col-stt { width: 34px !important; min-width: 0 !importa
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="col-stt py-3.5 pl-3 pr-0 text-center whitespace-nowrap" style="width:34px">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-sky-600 transition whitespace-nowrap" onclick="togglePartnerSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
@@ -11057,8 +11063,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const cards = document.getElementById(cfg.tbodyId + '-cards');
             const hl = p => p.id === justAddedId ? ' new-item-flash' : '';
             const cardOf = (p, i) => `
-                <div class="p-3.5 flex gap-3${hl(p)}">
-                    <div class="w-7 text-center text-[11px] font-bold text-slate-300 pt-0.5">${i + 1}</div>
+                <div class="card-numbered p-3.5 flex gap-3${hl(p)}">
+                    <span class="row-no">${i + 1}</span>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
@@ -11087,8 +11093,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 </div>`;
             const rowOf = (p, i) => `
                 <tr class="hover:bg-slate-50 transition${hl(p)}">
-                    <td class="col-stt py-3 pl-3 pr-0 text-center text-xs font-bold text-slate-400 tabular-nums">${i + 1}</td>
-                    <td class="py-3 px-4 text-center">
+                    <td class="td-first py-3 px-4 text-center"><span class="row-no">${i + 1}</span>
                         <div class="flex items-center justify-center gap-1.5">
                             <button onclick="openDetailModal('${p.id}')" class="w-7 h-7 rounded-lg bg-${accent}-50 text-${accent}-600 hover:bg-${accent}-100 flex items-center justify-center transition" title="Xem chi tiết máy"><i class="fa-solid fa-eye text-xs"></i></button>
                             <button onclick="copyProductPost('${p.id}', this)" class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 hover:bg-purple-100 flex items-center justify-center transition" title="Sao chép bài đăng"><i class="fa-regular fa-copy text-xs"></i></button>
