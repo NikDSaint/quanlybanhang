@@ -3483,6 +3483,13 @@ html body .cf-pop > div h3 { font-size: 14px !important; }
 html body .cf-pop > div p { margin-bottom: 10px !important; }
 html body .cf-pop > div ul, html body .cf-pop > div .bg-amber-50 { font-size: 10.5px !important; padding: 8px !important; margin-bottom: 10px !important; }
 html body .cf-pop > div > div:last-child button { padding-top: 7px !important; padding-bottom: 7px !important; }
+
+/* popup Bán / Giữ hàng bật ra cạnh nút */
+html body #sell-modal.anc-pop.anc-pop, html body #hold-modal.anc-pop.anc-pop { background: rgba(240,240,250,.08) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; display: block !important; animation: none !important; }
+html body #sell-modal.anc-pop.hidden, html body #hold-modal.anc-pop.hidden { display: none !important; }
+html body #sell-modal.anc-pop > div, html body #hold-modal.anc-pop > div { position: fixed !important; margin: 0 !important; max-width: none !important;
+    animation: cfIn .22s cubic-bezier(.2,.9,.3,1.15) !important; box-shadow: 0 30px 70px -24px rgba(50,40,100,.5), 0 4px 14px rgba(50,40,100,.14) !important; }
+html body #hold-modal.anc-pop > div { overflow-y: auto !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -5186,7 +5193,7 @@ html body .cf-pop > div > div:last-child button { padding-top: 7px !important; p
     </div>
 
     <!-- MODAL: XUẤT BÁN HÀNG -->
-    <div id="sell-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div id="sell-modal" onclick="if(event.target === this) closeSellModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
             <div class="mh-grad bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center space-x-2.5">
@@ -12192,7 +12199,29 @@ window.toggleSideMini = function () {
         };
         g.__pp = true; window.openProfileModal = g;
     }
+    // popup Bán và Giữ hàng: bật ra ngay cạnh nút vừa bấm
+    function anchorBig(id, w) {
+        var m = document.getElementById(id); if (!m) return;
+        var panel = m.firstElementChild, a = recentAnchor();
+        m.classList.toggle('anc-pop', !!a);
+        if (!panel) return;
+        if (!a) { ['left', 'top', 'width', 'maxHeight', 'transformOrigin'].forEach(function (k) { panel.style[k] = ''; }); return; }
+        panel.style.maxHeight = (innerHeight - 16) + 'px';
+        placeUnder(panel, a, Math.min(w, innerWidth - 16));
+        [40, 140, 320].forEach(function (t) { setTimeout(function () { if (m.classList.contains('anc-pop') && !m.classList.contains('hidden')) { var y = panel.style.top; placeUnder(panel, a, Math.min(w, innerWidth - 16)); } }, t); });
+        panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
+    }
+    function wrapBig(name, id, w) {
+        var f = window[name]; if (typeof f !== 'function' || f.__ab) return;
+        var g = function () { var r = f.apply(this, arguments); anchorBig(id, w); return r; };
+        g.__ab = true; window[name] = g;
+    }
+    window.addEventListener('resize', function () {
+        ['sell-modal', 'hold-modal'].forEach(function (id) { var m = document.getElementById(id); if (m && m.classList.contains('anc-pop') && !m.classList.contains('hidden')) m.classList.remove('anc-pop'), ['left','top','width','maxHeight','transformOrigin'].forEach(function (k) { m.firstElementChild.style[k] = ''; }); });
+    });
     function install() {
+        wrapBig('openSellModal', 'sell-modal', 440);
+        wrapBig('openHoldModal', 'hold-modal', 420);
         wrapFn('requestDeleteProduct', 'confirm-delete-modal');
         wrapFn('requestCancelOrder', 'confirm-cancel-order-modal');
         wrapProfile();
