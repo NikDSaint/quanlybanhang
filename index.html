@@ -3596,6 +3596,18 @@ main .seg-cap .cap-filters select { flex: none; }
     main .seg-cap .cap-filters select { flex: 1 1 0; min-width: 0; }
     main .seg-cap .seg-cap-n { order: 2; }
 }
+
+/* thanh tìm kiếm trong bảng (Kho Liên Kết, Lịch Sử Bán) */
+main .seg-cap.seg-cap-plain .cap-filters { justify-content: flex-start; flex: 1 1 100%; }
+main .seg-cap.seg-cap-plain .cap-filters > .relative { max-width: 380px; }
+main .seg-cap.sales-cap { gap: 8px 10px; }
+main .seg-cap.sales-cap > .relative { flex: 1 1 240px; max-width: 380px; min-width: 180px !important; }
+main .seg-cap.sales-cap > span[id="badge-sold-count"] { margin-left: auto; }
+@media (max-width: 767px) {
+    main .seg-cap.seg-cap-plain .cap-filters { order: 0; }
+    main .seg-cap.sales-cap > .relative { flex-basis: 100%; max-width: none; }
+    main .seg-cap.sales-cap > span[id="badge-sold-count"] { margin-left: 0; }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3711,9 +3723,9 @@ main .seg-cap .cap-filters select { flex: none; }
                 </button>
 
 
-                <button id="tab-sales-history-btn" title="Lịch Sử Bán Hàng" onclick="switchTab('sales-history')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold pill-tab-inactive transition-all flex items-center gap-3 text-left">
+                <button id="tab-sales-history-btn" title="Lịch Sử Bán" onclick="switchTab('sales-history')" class="w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold pill-tab-inactive transition-all flex items-center gap-3 text-left">
                     <span class="nav-ico text-rose-500"><i class="fa-solid fa-clock-rotate-left"></i></span>
-                    <span class="nav-label truncate">Lịch Sử Bán Hàng</span>
+                    <span class="nav-label truncate">Lịch Sử Bán</span>
                     <span id="navc-sales-history" class="nav-count hidden"></span>
                 </button>
 
@@ -3903,8 +3915,8 @@ main .seg-cap .cap-filters select { flex: none; }
                             <option value="Khác">Khác</option>
                         </select>
                         <select id="filter-sort" onchange="handleDropdownSortChange()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700">
-                            <option value="DATE_DESC">Mới thêm lên đầu</option>
-                            <option value="DATE_ASC">Cũ nhất lên đầu</option>
+                            <option value="DATE_DESC">Ngày nhập: Mới -> Cũ</option>
+                            <option value="DATE_ASC">Ngày nhập: Cũ -> Mới</option>
                             <option value="PRICE_DESC">Giá bán: Cao -> Thấp</option>
                             <option value="PRICE_ASC">Giá bán: Thấp -> Cao</option>
                             <option value="NAME_ASC">Tên máy: A đến Z</option>
@@ -3996,8 +4008,8 @@ main .seg-cap .cap-filters select { flex: none; }
                             <input type="text" id="parts-search-input" oninput="renderApp()" placeholder="Tìm theo tên linh kiện, tình trạng..." class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
                         </div>
                         <select id="parts-filter-sort" onchange="renderApp()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700">
-                            <option value="DATE_DESC">Mới thêm lên đầu</option>
-                            <option value="DATE_ASC">Cũ nhất lên đầu</option>
+                            <option value="DATE_DESC">Ngày nhập: Mới -> Cũ</option>
+                            <option value="DATE_ASC">Ngày nhập: Cũ -> Mới</option>
                             <option value="PRICE_DESC">Giá bán: Cao -> Thấp</option>
                             <option value="PRICE_ASC">Giá bán: Thấp -> Cao</option>
                             <option value="NAME_ASC">Tên: A đến Z</option>
@@ -4064,9 +4076,10 @@ main .seg-cap .cap-filters select { flex: none; }
                     </div>
                 </div>
 
-                <!-- Thanh tìm kiếm & lọc -->
-                <div class="bg-white p-3 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
-                    <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto flex-1">
+                <!-- Bảng sản phẩm còn trong Kho Liên Kết -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="seg-cap seg-cap-plain">
+                        <div class="cap-filters">
                         <div class="relative min-w-[240px] flex-1 md:flex-initial">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                             <input type="text" id="partner-search-input" oninput="renderApp()" placeholder="Tìm theo tên máy, số IMEI, tình trạng..." class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 font-medium">
@@ -4087,19 +4100,15 @@ main .seg-cap .cap-filters select { flex: none; }
                             <option value="Khác">Khác</option>
                         </select>
                         <select id="partner-filter-sort" onchange="handlePartnerDropdownSortChange()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 font-medium text-slate-700">
-                            <option value="DATE_DESC">Mới thêm lên đầu</option>
-                            <option value="DATE_ASC">Cũ nhất lên đầu</option>
+                            <option value="DATE_DESC">Ngày nhập: Mới -> Cũ</option>
+                            <option value="DATE_ASC">Ngày nhập: Cũ -> Mới</option>
                             <option value="PRICE_DESC">Giá bán: Cao -> Thấp</option>
                             <option value="PRICE_ASC">Giá bán: Thấp -> Cao</option>
                             <option value="NAME_ASC">Tên máy: A đến Z</option>
                             <option value="NAME_DESC">Tên máy: Z đến A</option>
                         </select>
+                        </div>
                     </div>
-
-                </div>
-
-                <!-- Bảng sản phẩm còn trong Kho Liên Kết -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     
                     <div class="hidden md:block overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left text-sm border-collapse">
@@ -4158,7 +4167,7 @@ main .seg-cap .cap-filters select { flex: none; }
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="page-icon bg-gradient-to-br from-rose-500 to-pink-500"><i class="fa-solid fa-clock-rotate-left"></i></div>
                         <div class="min-w-0">
-                            <h2 class="page-title">Lịch Sử Bán Hàng</h2>
+                            <h2 class="page-title">Lịch Sử Bán</h2>
                             <p class="page-sub">Máy đã bán và danh sách khách hàng</p>
                         </div>
                     </div>
@@ -4177,24 +4186,23 @@ main .seg-cap .cap-filters select { flex: none; }
 
                 <!-- PHÂN MỤC 1: SẢN PHẨM ĐÃ BÁN -->
                 <div id="sales-section-items" class="space-y-4">
-                    <div class="bg-white p-3 rounded-2xl border shadow-sm flex flex-wrap items-center gap-2.5 justify-between">
-                        <div class="relative flex-1 min-w-[240px]">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="sales-search-input" oninput="renderSalesHistoryView()" placeholder="Tìm theo tên máy, số IMEI, khách hàng, nhân viên bán..." class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
-                        </div>
-                        <!-- Chọn tháng: mặc định tháng hiện tại -->
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="shiftSalesMonth(-1)" title="Tháng trước" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[11px]"></i></button>
-                            <input type="month" id="sales-filter-month" onchange="renderSalesHistoryView()" class="px-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <button type="button" onclick="shiftSalesMonth(1)" title="Tháng sau" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-chevron-right text-[11px]"></i></button>
-                            <button type="button" id="sales-all-btn" onclick="toggleSalesAllMonths()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100">Tất cả</button>
-                        </div>
-                        <span id="badge-sold-count" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-100">
-                            0 máy đã bán
-                        </span>
-                    </div>
-
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="seg-cap seg-cap-plain sales-cap">
+                            <div class="relative flex-1 min-w-[240px]">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="sales-search-input" oninput="renderSalesHistoryView()" placeholder="Tìm theo tên máy, số IMEI, khách hàng, nhân viên bán..." class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                            </div>
+                            <!-- Chọn tháng: mặc định tháng hiện tại -->
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="shiftSalesMonth(-1)" title="Tháng trước" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[11px]"></i></button>
+                                <input type="month" id="sales-filter-month" onchange="renderSalesHistoryView()" class="px-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="button" onclick="shiftSalesMonth(1)" title="Tháng sau" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-chevron-right text-[11px]"></i></button>
+                                <button type="button" id="sales-all-btn" onclick="toggleSalesAllMonths()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100">Tất cả</button>
+                            </div>
+                            <span id="badge-sold-count" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-100">
+                                0 máy đã bán
+                            </span>
+                        </div>
 
                         <div class="hidden md:block overflow-x-auto custom-scrollbar">
                             <table class="w-full text-left text-sm border-collapse">
@@ -4583,37 +4591,37 @@ main .seg-cap .cap-filters select { flex: none; }
                                 <label for="exp-rent" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                                     <span class="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-xs"><i class="fa-solid fa-house"></i></span>Tiền nhà
                                 </label>
-                                <input type="text" inputmode="numeric" id="exp-rent" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
+                                <input type="text" inputmode="numeric" id="exp-rent" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
                             </div>
                             <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3">
                                 <label for="exp-internet" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                                     <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-xs"><i class="fa-solid fa-wifi"></i></span>Tiền mạng
                                 </label>
-                                <input type="text" inputmode="numeric" id="exp-internet" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
+                                <input type="text" inputmode="numeric" id="exp-internet" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
                             </div>
                             <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3">
                                 <label for="exp-electric" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                                     <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs"><i class="fa-solid fa-bolt"></i></span>Tiền điện
                                 </label>
-                                <input type="text" inputmode="numeric" id="exp-electric" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
+                                <input type="text" inputmode="numeric" id="exp-electric" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
                             </div>
                             <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3">
                                 <label for="exp-water" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                                     <span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs"><i class="fa-solid fa-droplet"></i></span>Tiền nước
                                 </label>
-                                <input type="text" inputmode="numeric" id="exp-water" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
+                                <input type="text" inputmode="numeric" id="exp-water" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
                             </div>
                             <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3">
                                 <label for="exp-bank" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                                     <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs"><i class="fa-solid fa-building-columns"></i></span>Lãi ngân hàng
                                 </label>
-                                <input type="text" inputmode="numeric" id="exp-bank" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
+                                <input type="text" inputmode="numeric" id="exp-bank" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
                             </div>
                             <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3">
                                 <label for="exp-other" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                                     <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs"><i class="fa-solid fa-receipt"></i></span>Chi phí khác
                                 </label>
-                                <input type="text" inputmode="numeric" id="exp-other" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="0" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
+                                <input type="text" inputmode="numeric" id="exp-other" oninput="formatPriceInput(this); updateExpenseTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-right">
                             </div>
                             <div class="col-span-2 lg:col-span-3">
                                 <label for="exp-note" class="block text-xs font-bold text-slate-700 mb-1">Ghi chú</label>
@@ -4642,17 +4650,17 @@ main .seg-cap .cap-filters select { flex: none; }
                         <form id="create-staff-form" onsubmit="handleCreateStaffSubmit(event)" class="space-y-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Họ Và Tên Nhân Viên <span class="text-rose-500">*</span></label>
-                                <input type="text" id="staff-name" required placeholder="VD: Nguyễn Văn Tuấn" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                                <input type="text" id="staff-name" required placeholder="Nhập họ và tên..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                             </div>
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Tên Đăng Nhập / Tài Khoản <span class="text-rose-500">*</span></label>
-                                <input type="text" id="staff-email" required placeholder="VD: thohbn hoặc tuannv..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                                <input type="text" id="staff-email" required placeholder="Nhập tài khoản đăng nhập..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                             </div>
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Mật Khẩu Ban Đầu <span class="text-rose-500">*</span></label>
-                                <input type="text" id="staff-password" required minlength="6" placeholder="VD: Nv@123456..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <input type="text" id="staff-password" required minlength="6" placeholder="Nhập mật khẩu..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                                 <p class="text-[10px] text-slate-400 mt-1">Cần có ít nhất 6 ký tự.</p>
                             </div>
 
@@ -4934,20 +4942,20 @@ main .seg-cap .cap-filters select { flex: none; }
             <div class="px-5 pb-5 space-y-3">
                 <input type="hidden" id="hold-id">
                 <div class="grid grid-cols-2 gap-2">
-                    <div><label class="hold-lbl">Tên khách</label><input id="hold-name" type="text" class="hold-inp" placeholder="VD: Anh Tuấn"></div>
-                    <div><label class="hold-lbl">Số điện thoại</label><input id="hold-phone" type="tel" class="hold-inp" placeholder="09..."></div>
+                    <div><label class="hold-lbl">Tên khách</label><input id="hold-name" type="text" class="hold-inp" placeholder="Nhập tên khách..."></div>
+                    <div><label class="hold-lbl">Số điện thoại</label><input id="hold-phone" type="tel" class="hold-inp" placeholder="Nhập số điện thoại..."></div>
                 </div>
                 <div id="hold-amount-wrap"><label class="hold-lbl">Tiền cọc <span class="font-semibold text-slate-400">(nếu có)</span></label>
                     <div class="flex items-center gap-2">
-                        <input id="hold-amount" type="text" inputmode="numeric" class="hold-inp flex-1" placeholder="VD: 500.000" oninput="this.value=(this.value.replace(/[^\d]/g,'')?Number(this.value.replace(/[^\d]/g,'')).toLocaleString('vi-VN'):'')">
+                        <input id="hold-amount" type="text" inputmode="numeric" class="hold-inp flex-1" placeholder="Nhập số tiền cọc..." oninput="this.value=(this.value.replace(/[^\d]/g,'')?Number(this.value.replace(/[^\d]/g,'')).toLocaleString('vi-VN'):'')">
                         <label class="hold-ship" title="Bật nếu máy đang được gửi ship cho khách">
                             <input type="checkbox" id="hold-ship" class="sr-only">
                             <span class="hs-track"><span class="hs-knob"></span></span>
-                            <span class="hs-txt"><i class="fa-solid fa-truck-fast"></i>Đang ship</span>
+                            <span class="hs-txt"><i class="fa-solid fa-truck-fast"></i>Ship máy</span>
                         </label>
                     </div>
                 </div>
-                <div><label class="hold-lbl">Ghi chú</label><input id="hold-note" type="text" class="hold-inp" placeholder="VD: hẹn chiều mai qua lấy / ship COD Viettel Post"></div>
+                <div><label class="hold-lbl">Ghi chú</label><input id="hold-note" type="text" class="hold-inp" placeholder="Nhập ghi chú..."></div>
                 <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-sky-500 mr-1"></i>Máy sẽ tạm ẩn khỏi kho bán và Copy List, nằm trong mục <b>Hàng chờ</b> ngay trên bảng. Khách lấy thì bấm <b>Bán</b>, không lấy thì bấm <b>Về kho</b>.</p>
                 <div class="flex gap-2 pt-1">
                     <button type="button" id="hold-release" onclick="askReleaseHold(null, this)" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-bold"><i class="fa-solid fa-rotate-left mr-1"></i>Về kho</button>
@@ -5162,7 +5170,7 @@ main .seg-cap .cap-filters select { flex: none; }
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Hãng</label>
-                        <input type="text" id="form-part-brand" list="part-brand-list" autocomplete="off" placeholder="VD: Pisen, Zin, iPhone..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-semibold">
+                        <input type="text" id="form-part-brand" list="part-brand-list" autocomplete="off" placeholder="Nhập tên hãng..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-semibold">
                         <datalist id="part-brand-list"></datalist>
                     </div>
                 </div>
@@ -5250,11 +5258,11 @@ main .seg-cap .cap-filters select { flex: none; }
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Vốn Nhập (VNĐ)</label>
-                        <input type="text" id="form-import-price" oninput="formatPriceInput(this); autoFillCommission()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <input type="text" id="form-import-price" oninput="formatPriceInput(this); autoFillCommission()" placeholder="Nhập giá nhập..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Bán Niêm Yết (VNĐ) <span class="text-rose-500">*</span></label>
-                        <input type="text" id="form-selling-price" oninput="formatPriceInput(this); autoFillCommission()" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <input type="text" id="form-selling-price" oninput="formatPriceInput(this); autoFillCommission()" required placeholder="Nhập giá bán..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                     </div>
                     <!-- Hoa hồng NV không nhập tay: tự tính theo bảng ở Quản Lý → Hoa hồng -->
                     <input type="hidden" id="form-commission" value="0">
@@ -5342,11 +5350,11 @@ main .seg-cap .cap-filters select { flex: none; }
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Họ Tên Khách Hàng</label>
-                        <input type="text" id="sell-customer-name" placeholder="VD: Anh Nam..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-medium">
+                        <input type="text" id="sell-customer-name" placeholder="Nhập tên khách..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-medium">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Số Điện Thoại</label>
-                        <input type="text" id="sell-customer-phone" placeholder="VD: 0988..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-medium">
+                        <input type="text" id="sell-customer-phone" placeholder="Nhập số điện thoại..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-medium">
                     </div>
                 </div>
 
@@ -5507,12 +5515,12 @@ main .seg-cap .cap-filters select { flex: none; }
                     <label class="block text-xs font-bold text-slate-700 mb-1">
                         Tên Khách Hàng <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="edit-cust-name" required placeholder="VD: Ngọc Chiên, Khách Lẻ..." class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                    <input type="text" id="edit-cust-name" required placeholder="Nhập tên khách..." class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Số Điện Thoại</label>
-                    <input type="text" id="edit-cust-phone" placeholder="VD: 0988..." class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                    <input type="text" id="edit-cust-phone" placeholder="Nhập số điện thoại..." class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                 </div>
 
                 <div class="pt-2 flex justify-end space-x-2 border-t border-slate-100">
@@ -5615,12 +5623,12 @@ main .seg-cap .cap-filters select { flex: none; }
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Họ Và Tên Hiển Thị <span class="text-rose-500">*</span></label>
-                    <input type="text" id="edit-staff-name" required placeholder="VD: Nguyễn Văn Tuấn..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                    <input type="text" id="edit-staff-name" required placeholder="Nhập họ và tên..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Tên Đăng Nhập / Email <span class="text-rose-500">*</span></label>
-                    <input type="text" id="edit-staff-email" required placeholder="VD: tuannv hoặc tuan@gmail.com..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                    <input type="text" id="edit-staff-email" required placeholder="Nhập tài khoản đăng nhập..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
                 </div>
 
                 <div>
@@ -5759,12 +5767,12 @@ main .seg-cap .cap-filters select { flex: none; }
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Tên app hỗ trợ <span class="text-rose-500">*</span></label>
-                        <input type="text" id="tech-name" required placeholder="VD: Mi Unlock Tool" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl font-semibold">
+                        <input type="text" id="tech-name" required placeholder="Nhập tên app..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl font-semibold">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Link tải <span class="text-rose-500">*</span></label>
-                    <input type="text" inputmode="url" id="tech-link" required oninput="previewTechQr()" placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" inputmode="url" id="tech-link" required oninput="previewTechQr()" placeholder="Nhập đường link..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
                 <div class="flex items-center gap-3 rounded-2xl bg-slate-50 border border-slate-200/80 p-2.5">
                     <div id="tech-qr-preview" class="w-24 h-24 shrink-0 rounded-xl bg-white flex items-center justify-center text-slate-300 text-[10px] text-center p-1">Nhập link để tạo mã QR</div>
@@ -5772,11 +5780,11 @@ main .seg-cap .cap-filters select { flex: none; }
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú</label>
-                    <input type="text" id="tech-note" placeholder="VD: bản 7.6, cần đăng nhập Mi account" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="tech-note" placeholder="Nhập ghi chú..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Hướng dẫn</label>
-                    <textarea id="tech-guide" rows="5" placeholder="Bước 1: ...&#10;Bước 2: ..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl custom-scrollbar"></textarea>
+                    <textarea id="tech-guide" rows="5" placeholder="Nhập hướng dẫn sử dụng..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl custom-scrollbar"></textarea>
                 </div>
                 <div class="pt-2 flex justify-end space-x-2 border-t border-slate-100">
                     <button type="button" onclick="closeTechModal()" class="px-3.5 py-2 border border-slate-300 text-slate-600 rounded-xl font-bold text-xs">Hủy</button>
@@ -5843,11 +5851,11 @@ main .seg-cap .cap-filters select { flex: none; }
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Lương tháng (VNĐ)</label>
-                        <input type="text" id="payroll-salary" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
+                        <input type="text" id="payroll-salary" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Thưởng (VNĐ)</label>
-                        <input type="text" id="payroll-bonus" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
+                        <input type="text" id="payroll-bonus" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
                     </div>
                 </div>
                 <!-- Thu nhập sửa chữa: mỗi lần sửa 1 dòng (ngày, tiền, ghi chú) -->
@@ -6588,7 +6596,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const today = new Date().toISOString().slice(0, 10);
             return `<div class="pay-adv flex items-center gap-1.5">
                 <input type="date" class="pay-adv-date w-[42%] px-2 py-1.5 text-xs border border-slate-300 rounded-xl" value="${a?.date || today}">
-                <input type="text" inputmode="numeric" class="pay-adv-amount flex-1 min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl font-bold text-rose-600" placeholder="Số tiền" value="${fmtNum(a?.amount)}" oninput="formatPriceInput(this); updatePayrollTotal()">
+                <input type="text" inputmode="numeric" class="pay-adv-amount flex-1 min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl font-bold text-rose-600" placeholder="Nhập số tiền..." value="${fmtNum(a?.amount)}" oninput="formatPriceInput(this); updatePayrollTotal()">
                 <button type="button" onclick="this.closest('.pay-adv').remove(); updatePayrollTotal()" class="w-7 h-7 shrink-0 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-rose-600 flex items-center justify-center" title="Xóa lần nhận này"><i class="fa-solid fa-xmark text-[11px]"></i></button>
             </div>`;
         }
@@ -6596,8 +6604,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const today = new Date().toISOString().slice(0, 10);
             return `<div class="pay-rep grid grid-cols-[34%_28%_1fr_auto] gap-1.5 items-center">
                 <input type="date" class="pay-rep-date min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl" value="${a?.date || today}">
-                <input type="text" inputmode="numeric" class="pay-rep-amount min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl font-bold text-emerald-700" placeholder="Thu nhập" value="${fmtNum(a?.amount)}" oninput="formatPriceInput(this); updatePayrollTotal()">
-                <input type="text" class="pay-rep-note min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl" placeholder="Ghi chú (VD: sửa iPhone 8)" value="${escapeHtml(a?.note || '')}">
+                <input type="text" inputmode="numeric" class="pay-rep-amount min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl font-bold text-emerald-700" placeholder="Nhập số tiền..." value="${fmtNum(a?.amount)}" oninput="formatPriceInput(this); updatePayrollTotal()">
+                <input type="text" class="pay-rep-note min-w-0 px-2 py-1.5 text-xs border border-slate-300 rounded-xl" placeholder="Nhập diễn giải..." value="${escapeHtml(a?.note || '')}">
                 <button type="button" onclick="this.closest('.pay-rep').remove(); updatePayrollTotal()" class="w-7 h-7 shrink-0 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-rose-600 flex items-center justify-center" title="Xóa lần sửa này"><i class="fa-solid fa-xmark text-[11px]"></i></button>
             </div>`;
         }
@@ -8771,7 +8779,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const title = document.getElementById('modal-title');
             if (title && !document.getElementById('form-product-id')?.value) title.innerText = isPart ? 'Thêm Linh Kiện Vào Kho' : (document.getElementById('form-warehouse')?.value === 'PARTNER' ? 'Thêm Máy Mới Vào Kho Liên Kết' : 'Thêm Máy Mới Vào Kho Cửa Hàng');
             const nameInput = document.getElementById('form-name');
-            if (nameInput) nameInput.placeholder = isPart ? 'VD: iPhone X, iPhone 12 Pro...' : 'Nhập tên máy...';
+            if (nameInput) nameInput.placeholder = isPart ? 'Nhập tên sản phẩm...' : 'Nhập tên máy...';
             const condLabel = document.getElementById('form-condition')?.parentElement?.querySelector('label');
             if (condLabel) condLabel.textContent = isPart ? 'Tình Trạng' : 'Tình Trạng Khác';
             if (isPart) {
