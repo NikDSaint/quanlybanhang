@@ -3565,6 +3565,16 @@ html.dark #notif-list .notif-empty b { color: #f1f2f6; } html.dark #notif-list .
 .hold-ship:has(input:checked) .hs-txt { color: #0369a1; }
 html.dark .hold-ship { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
 html.dark .hold-ship .hs-txt { color: #e5e7eb; }
+
+/* nút Chờ cạnh nút Bán */
+html body .btn-hold.btn-hold-pill, html body .btn-hold.flex-1 { background: linear-gradient(180deg, #fffaf0, #ffefd2) !important; color: #b45309 !important; border: 1px solid #fde3b0; box-shadow: inset 0 1px 0 #fff, 0 6px 14px -10px rgba(217,119,6,.7); }
+html body .btn-hold.btn-hold-pill i, html body .btn-hold.flex-1 i { color: #d97706 !important; }
+html body .btn-hold.btn-hold-pill:hover { filter: brightness(1.03); transform: translateY(-1px); }
+html.dark body .btn-hold.btn-hold-pill, html.dark body .btn-hold.flex-1 { background: rgba(245,158,11,.14) !important; color: #fbbf24 !important; border-color: rgba(245,158,11,.25); box-shadow: none; }
+html.dark body .btn-hold.btn-hold-pill i, html.dark body .btn-hold.flex-1 i { color: #fbbf24 !important; }
+
+/* cột STT hẹp */
+main th.col-stt, main td.col-stt { width: 34px !important; min-width: 0 !important; padding-left: 10px !important; padding-right: 0 !important; font-size: 10.5px; letter-spacing: 0; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3895,7 +3905,7 @@ html.dark .hold-ship .hs-txt { color: #e5e7eb; }
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-12 whitespace-nowrap">STT</th>
+                                    <th class="col-stt py-3.5 pl-3 pr-0 text-center whitespace-nowrap" style="width:34px">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="toggleSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
@@ -3990,7 +4000,7 @@ html.dark .hold-ship .hs-txt { color: #e5e7eb; }
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-12 whitespace-nowrap">STT</th>
+                                    <th class="col-stt py-3.5 pl-3 pr-0 text-center whitespace-nowrap" style="width:34px">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="togglePartsSort('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
@@ -4086,7 +4096,7 @@ html.dark .hold-ship .hs-txt { color: #e5e7eb; }
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-12 whitespace-nowrap">STT</th>
+                                    <th class="col-stt py-3.5 pl-3 pr-0 text-center whitespace-nowrap" style="width:34px">STT</th>
                                     <th class="py-3.5 px-4 text-center w-24">Xem</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-sky-600 transition whitespace-nowrap" onclick="togglePartnerSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
@@ -11069,20 +11079,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         </div>
                         <div class="flex items-center gap-2 mt-2.5">
                             <button onclick="openDetailModal('${p.id}')" class="flex-1 py-2 rounded-xl bg-${accent}-50 text-${accent}-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-eye"></i> Xem</button>
-                            <button onclick="copyProductPost('${p.id}', this)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy bài</button>
-                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-10 shrink-0 py-2 rounded-xl text-xs font-bold flex items-center justify-center" title="Hàng chờ (cọc / ship)"><i class="fa-solid fa-clock"></i></button>
+                            <button onclick="copyProductPost('${p.id}', this)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <button onclick="openHoldModal('${p.id}')" class="btn-hold flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" title="Hàng chờ (cọc / ship)"><i class="fa-solid fa-clock"></i> Chờ</button>
                             <button onclick="openSellModal('${p.id}')" class="btn-sell flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
                         </div>
                     </div>
                 </div>`;
             const rowOf = (p, i) => `
                 <tr class="hover:bg-slate-50 transition${hl(p)}">
-                    <td class="py-3 px-3 text-center text-xs font-bold text-slate-400">${i + 1}</td>
+                    <td class="col-stt py-3 pl-3 pr-0 text-center text-xs font-bold text-slate-400 tabular-nums">${i + 1}</td>
                     <td class="py-3 px-4 text-center">
                         <div class="flex items-center justify-center gap-1.5">
                             <button onclick="openDetailModal('${p.id}')" class="w-7 h-7 rounded-lg bg-${accent}-50 text-${accent}-600 hover:bg-${accent}-100 flex items-center justify-center transition" title="Xem chi tiết máy"><i class="fa-solid fa-eye text-xs"></i></button>
                             <button onclick="copyProductPost('${p.id}', this)" class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 hover:bg-purple-100 flex items-center justify-center transition" title="Sao chép bài đăng"><i class="fa-regular fa-copy text-xs"></i></button>
-                            <button onclick="openHoldModal('${p.id}')" class="btn-hold w-7 h-7 rounded-lg flex items-center justify-center transition" title="Đưa vào hàng chờ: khách cọc / đang ship (ẩn tạm khỏi kho)"><i class="fa-solid fa-clock text-xs"></i></button>
                         </div>
                     </td>
                     <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
@@ -11099,7 +11108,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <td class="py-3 px-4 text-right font-black text-rose-600 whitespace-nowrap">${formatVND(p.sellingPrice)}</td>
                     <td class="py-3 px-4 text-right font-bold text-purple-600 whitespace-nowrap">${formatVND(p.commission)}</td>
                     <td class="py-3 px-4 text-center">
-                        <button onclick="openSellModal('${p.id}')" class="btn-sell px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_6px_14px_-8px_rgba(16,185,129,0.9)] transition flex items-center gap-1.5 mx-auto"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openHoldModal('${p.id}')" class="btn-hold btn-hold-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5" title="Đưa vào hàng chờ: khách cọc / đang ship (ẩn tạm khỏi kho)"><i class="fa-solid fa-clock"></i> Chờ</button>
+                            <button onclick="openSellModal('${p.id}')" class="btn-sell px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_6px_14px_-8px_rgba(16,185,129,0.9)] transition flex items-center gap-1.5"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
+                        </div>
                     </td>
                 </tr>`;
             renderHoldPanel(cfg, heldList, isPartner);
