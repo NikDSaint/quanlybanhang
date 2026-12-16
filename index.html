@@ -28,7 +28,7 @@
         });
     }
     try { if (localStorage.getItem('aistore-glass') === 'solid') document.documentElement.classList.add('lg-solid'); } catch (e) {}
-    try { if (localStorage.getItem('aistore_side_mini') === '1') document.documentElement.classList.add('side-mini'); } catch (e) {}
+    try { if (localStorage.getItem('aistore_side_mini') !== '0') document.documentElement.classList.add('side-mini'); } catch (e) {}
     window.__applyTheme = apply;
     window.setThemeMode = function (m) { try { localStorage.setItem(KEY, m); } catch (e) {} var r = document.documentElement; r.classList.add('theme-anim'); apply(); setTimeout(function () { r.classList.remove('theme-anim'); }, 450); };
     window.getThemeMode = mode;
@@ -3342,6 +3342,31 @@ html.dark .side-collapse-fab.side-collapse-fab.side-collapse-fab.side-collapse-f
 html body aside .side-brand.side-brand.side-brand { justify-content: space-between !important; }
 html body aside .side-brand.side-brand .side-quad.side-quad.side-quad.side-quad { margin-left: auto !important; margin-right: 0 !important; transform: none !important; }
 @media (min-width: 768px) { html.side-mini body aside .side-brand.side-brand .side-quad.side-quad.side-quad.side-quad { margin-left: 0 !important; } }
+
+/* nút thu gọn: nằm giữa vạch kẻ dưới logo (vị trí do JS đặt) */
+.side-collapse-fab.side-collapse-fab.side-collapse-fab { transition: transform .2s, color .2s !important; }
+/* ô thông tin khi thu gọn */
+.side-mini-info { display: none; }
+@media (min-width: 768px) {
+    html.side-mini aside .side-mini-info { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(148,163,184,.22); }
+}
+.side-mini-info .smi-tile, .side-mini-info .smi-cal { width: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.62)); border: 1px solid #fff;
+    box-shadow: inset 0 1px 0 #fff, 0 6px 14px -10px rgba(60,50,110,.5); transition: transform .15s; }
+.side-mini-info .smi-tile:hover, .side-mini-info .smi-cal:hover { transform: translateY(-1px); }
+.side-mini-info .smi-tile { padding: 6px 2px 5px; gap: 3px; }
+.side-mini-info .smi-tile i { font-size: 13px; }
+.side-mini-info .smi-val { font-size: 10.5px; font-weight: 800; color: #1f2937; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.side-mini-info .smi-temp { font-size: 13px; }
+.side-mini-info .smi-temp sup, .side-mini-info .smi-temp small { font-size: 8px; }
+.side-mini-info .smi-fx { display: block; height: 22px; font-size: 22px; line-height: 1; }
+.side-mini-info .smi-fx svg, .side-mini-info .smi-fx img { height: 22px; width: auto; }
+.side-mini-info .smi-cal { overflow: hidden; padding: 0 0 4px; }
+.side-mini-info .smi-cal-top { width: 100%; text-align: center; font-size: 9.5px; font-weight: 900; color: #fff; background: linear-gradient(180deg,#fb7185,#e11d48); padding: 2px 0; letter-spacing: .04em; }
+.side-mini-info .smi-cal-day { font-size: 19px; font-weight: 900; color: #111827; line-height: 1.1; margin-top: 2px; }
+.side-mini-info .smi-cal-mon { font-size: 9px; font-weight: 800; color: #64748b; }
+html.dark .side-mini-info .smi-tile, html.dark .side-mini-info .smi-cal { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.1); box-shadow: none; }
+html.dark .side-mini-info .smi-val, html.dark .side-mini-info .smi-cal-day { color: #e5e7eb; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -3479,6 +3504,30 @@ html body aside .side-brand.side-brand .side-quad.side-quad.side-quad.side-quad 
                     <span class="nav-ico text-amber-500"><i class="fa-solid fa-users-gear"></i></span>
                     <span class="nav-label truncate">Quản Lý</span>
                     <span id="navc-management" class="nav-count hidden"></span>
+                </button>
+            </div>
+
+            <!-- Ô thông tin nhỏ khi thu gọn cột -->
+            <div class="side-mini-info shrink-0">
+                <button type="button" class="no-glass smi-cal" onclick="openWeatherModal(this)" title="Lịch">
+                    <span id="smi-wd" class="smi-cal-top">T4</span>
+                    <span id="smi-day" class="smi-cal-day">16</span>
+                    <span id="smi-mon" class="smi-cal-mon">Th12</span>
+                </button>
+                <button type="button" class="no-glass smi-tile" onclick="openWeatherModal(this)" title="Giờ">
+                    <i class="fa-regular fa-clock text-violet-500"></i><span data-sw="time" class="smi-val">--:--</span>
+                </button>
+                <button type="button" class="no-glass smi-tile smi-wx" onclick="openWeatherModal(this)" title="Thời tiết">
+                    <span data-sw="fx" class="smi-fx" aria-hidden="true"></span><span data-sw="temp" class="smi-val smi-temp">--</span>
+                </button>
+                <button type="button" class="no-glass smi-tile" onclick="openWeatherModal(this)" title="Độ ẩm">
+                    <i class="fa-solid fa-droplet text-sky-500"></i><span data-sw="hum" class="smi-val">--</span>
+                </button>
+                <button type="button" class="no-glass smi-tile" onclick="openWeatherModal(this)" title="Khả năng mưa">
+                    <i class="fa-solid fa-umbrella text-indigo-500"></i><span data-sw="rain" class="smi-val">--</span>
+                </button>
+                <button type="button" class="no-glass smi-tile" onclick="switchTab('sales-history')" title="Máy đã bán hôm nay">
+                    <i class="fa-solid fa-cart-shopping text-orange-500"></i><span class="smi-val"><span id="smi-sold">0</span> máy</span>
                 </button>
             </div>
 
@@ -10455,6 +10504,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 set('st-today-units', soldToday.filter(p => p.brand !== 'Linh kiện').length + (soldToday.some(p => p.brand === 'Linh kiện') ? '' : ''));
                 set('st-today-rev', formatVND(soldToday.reduce((sm, p) => sm + (Number(p.sellingPrice) || 0), 0)));
                 set('st-today-date', `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`);
+                set('smi-sold', soldToday.filter(p => p.brand !== 'Linh kiện').length);
                 const rw = document.getElementById('st-today-rev-wrap'); if (rw) rw.style.visibility = perm.canViewCosts ? '' : 'hidden';
                 const qa = document.getElementById('st-quick-add'); if (qa) qa.style.display = perm.canAddEditProduct ? '' : 'none';
             } catch (e) {}
@@ -11719,12 +11769,40 @@ window.openThemeMenu = function (btn) {
 
 <script>
 /* Thu gọn cột trái thành chỉ còn icon */
+(function(){
+    function q(id){ return document.getElementById(id); }
+    function dateTiles(){
+        var d=new Date(), wd=['CN','T2','T3','T4','T5','T6','T7'][d.getDay()];
+        if(q('smi-wd')) q('smi-wd').textContent=wd;
+        if(q('smi-day')) q('smi-day').textContent=d.getDate();
+        if(q('smi-mon')) q('smi-mon').textContent='Th'+(d.getMonth()+1);
+    }
+    function placeFab(){
+        var b=q('side-collapse'), br=document.querySelector('aside .side-brand');
+        if(!b||!br) return;
+        var a=br.closest('aside').getBoundingClientRect(), r=br.getBoundingClientRect();
+        if(!a.width){ return; }
+        b.style.left=(a.right-14)+'px'; b.style.top=Math.max(a.top+20, Math.min(r.bottom, a.bottom-20))+'px';
+    }
+    window.placeSideFab=placeFab;
+    function follow(ms){ var t0=performance.now(); (function f(){ placeFab(); if(performance.now()-t0<ms) requestAnimationFrame(f); })(); }
+    window.followSideFab=follow;
+    function init(){
+        dateTiles(); setInterval(dateTiles, 60000);
+        follow(1500);
+        window.addEventListener('resize', placeFab);
+        var sc=document.querySelector('aside .custom-scrollbar'); if(sc) sc.addEventListener('scroll', placeFab, {passive:true});
+        window.addEventListener('load', function(){ follow(800); });
+    }
+    if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded', init);
+})();
 (function(){ function mv(){ var b=document.getElementById('side-collapse'); if(b&&b.parentNode!==document.body) document.body.appendChild(b); } if(document.readyState!=='loading') mv(); else document.addEventListener('DOMContentLoaded', mv); })();
 window.toggleSideMini = function () {
     var on = !document.documentElement.classList.contains('side-mini');
     document.documentElement.classList.toggle('side-mini', on);
     try { localStorage.setItem('aistore_side_mini', on ? '1' : '0'); } catch (e) {}
     var b = document.getElementById('side-collapse'); if (b) b.title = on ? 'Mở rộng cột' : 'Thu gọn cột';
+    window.followSideFab && window.followSideFab(420);
     setTimeout(function () { window.resetNavThumbs && window.resetNavThumbs(); window.dispatchEvent(new Event('resize')); }, 320);
 };
 </script>
