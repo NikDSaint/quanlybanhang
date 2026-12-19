@@ -6518,7 +6518,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <span class="text-[11px] text-slate-500">${mr.count || 0} đơn · ${formatVND(mr.sales || 0)}</span></div>
                     <div class="text-[11px] text-emerald-800 bg-emerald-50 rounded-lg px-2 py-1 mb-1.5">Bán <b>${st.count} máy</b> → mức <b>${t.label}</b></div>
                     ${kv('Hoa hồng bán', formatVND(hh), 'text-purple-600')}
-                    ${kv('Lương tháng', r.month ? formatVND(sal) : (at ? formatVND(sal) + ' <span class="pay-auto">tự tính</span>' : '<span class="text-slate-300 font-medium">chưa đạt mức</span>'))}
+                    ${kv('Lương tháng', r.month ? formatVND(sal) : (at ? formatVND(sal) : '<span class="text-slate-300 font-medium">chưa đạt mức</span>'))}
                     ${kv('Thưởng', formatVND(bon), 'text-amber-600')}
                     ${kv('Thu nhập sửa chữa', formatVND(oth))}
                     <div class="border-t border-slate-200 mt-1 pt-1">${kv('Tổng thu nhập', formatVND(income), 'text-emerald-600', true)}</div>
@@ -8036,16 +8036,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return (acc.manager_name || '').trim();
             };
             Object.values(people).forEach(pp => { pp.sponsorGross = pp.sponsor; pp.staffPay = 0; });
+            // Trừ vào đúng người đã nhận HH bảo trợ từ đơn của nhân viên trong tháng đó (theo đơn); không có đơn thì theo tài khoản
+            const normName = n => (n || '').normalize('NFC').trim().toLowerCase();
+            const findPerson = name => { const k = normName(name); return k ? Object.values(people).find(x => normName(x.name) === k) : null; };
+            const sponsorFromOrders = (staffName, ym) => {
+                const cnt = {}, sn = normName(staffName);
+                soldItems.forEach(p => {
+                    if (!String(p.soldAt || '').startsWith(ym)) return;
+                    const e = splitOrderEarnings(p, accounts);
+                    if (normName(e.sellerName) !== sn || !e.managerName) return;
+                    cnt[e.managerName] = (cnt[e.managerName] || 0) + 1;
+                });
+                return Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || '';
+            };
             payEff.forEach(r => {
                 if (!r.month || !monthInPeriod(r.month, 'comm')) return;
-                const pay = (Number(r.salary) || 0) + (Number(r.bonus) || 0) + (Number(r.other) || 0);
+                const pay = (Number(r.salary) || 0) + (Number(r.bonus) || 0);
                 if (!pay) return;
                 const acc = accounts.find(a => a.id === r.staff_id);
-                const sp = people[sponsorNameOf(acc)];
+                const sp = findPerson(sponsorFromOrders(acc?.full_name || r.staff_name, r.month)) || findPerson(sponsorNameOf(acc));
                 if (!sp || sp.accId === r.staff_id) return;
                 sp.sponsor -= pay; sp.staffPay += pay;
                 const row = monthRow(sp, r.month);
-                row.sponsor -= pay; row.pays = row.pays || []; row.pays.push({ name: acc?.full_name || r.staff_name || '--', salary: Number(r.salary) || 0, bonus: Number(r.bonus) || 0, other: Number(r.other) || 0 });
+                row.sponsor -= pay; row.pays = row.pays || []; row.pays.push({ name: acc?.full_name || r.staff_name || '--', salary: Number(r.salary) || 0, bonus: Number(r.bonus) || 0, other: 0 });
             });
             const totalIncome = pp => pp.earn + pp.sponsor + pp.salary + pp.bonus + (pp.other || 0);
             commMonthsByAcc = {}; Object.values(people).forEach(pp => { if (pp.accId) commMonthsByAcc[pp.accId] = pp.months; });
@@ -8190,7 +8203,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${lead && (pp.sponsorGross > 0 || pp.staffPay > 0) ? `<div class="mt-1 flex justify-between text-xs"><span class="text-amber-600 font-bold">HH từ NV bảo trợ:</span><span class="font-bold text-amber-600">${pp.sponsor >= 0 ? '+' : '−'}${formatVND(Math.abs(pp.sponsor))}</span></div>
                         ${pp.staffPay > 0 ? `<div class="flex justify-between text-[10.5px] text-slate-400 pl-2"><span>= HH bảo trợ ${formatVND(pp.sponsorGross)} − lương, thưởng NV ${formatVND(pp.staffPay)}</span></div>` : ''}` : ''}
                     ${!lead ? `
-                        <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Lương tháng:</span><span class="font-bold text-slate-700">${pp.salary ? '+' + formatVND(pp.salary) + (pp.payAuto ? ' <span class="pay-auto" title="Chưa điền lương: tự tính theo bảng Mức lương (số máy bán trong tháng). Bấm Điền lương & thưởng để chốt.">tự tính</span>' : '') : '<span class="text-slate-300 font-medium">chưa đạt mức</span>'}</span></div>
+                        <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Lương tháng:</span><span class="font-bold text-slate-700">${pp.salary ? '+' + formatVND(pp.salary) : '<span class="text-slate-300 font-medium">chưa đạt mức</span>'}</span></div>
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Thưởng:</span><span class="font-bold text-amber-600">${pp.bonus ? '+' + formatVND(pp.bonus) : '<span class="text-slate-300 font-medium">0 ₫</span>'}</span></div>
                         ${pp.other ? `<div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Thu nhập sửa chữa:</span><span class="font-bold text-slate-700">+${formatVND(pp.other)}</span></div>` : ''}
                     ` : ''}
