@@ -8092,6 +8092,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
 
         // Tách một đơn thành: người bán hưởng bao nhiêu, ai bảo trợ và hưởng bao nhiêu
+        // Tên người bảo trợ của một tài khoản nhân viên (theo id trước, rồi tới tên đã lưu)
+        function accSponsorName(acc, accounts) {
+            if (!acc) return '';
+            if (acc.manager_id) { const m = (accounts || getStaffAccounts()).find(a => a.id === acc.manager_id || a.email === acc.manager_id); if (m?.full_name) return m.full_name.trim(); }
+            return (acc.manager_name || '').trim();
+        }
         function splitOrderEarnings(p, accounts) {
             const sellerName = (p.seller || 'Chưa gán').trim();
             const sellerAcc = accounts.find(a => (a.full_name || '').trim().toLowerCase() === sellerName.toLowerCase());
@@ -8101,7 +8107,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const sellerEarn = isLeaderRole(sellerAcc?.role) ? Math.max(sellPrice - cost, 0) : staffComm;
 
             let managerName = (p.manager || '').trim();
-            if (!managerName && sellerAcc?.manager_name) managerName = sellerAcc.manager_name.trim();
+            if (!managerName && sellerAcc) managerName = accSponsorName(sellerAcc, accounts);
             let managerEarn = 0;
             if (managerName) {
                 managerEarn = Number(p.managerCommission) || Math.max(sellPrice - cost - staffComm, 0);
@@ -8333,7 +8339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const open = expandedCommStaff.has(pp.name);
                 const [roleLabel, roleColor] = roleInfo(pp.role);
                 const acc = accounts.find(a => (a.full_name || '').trim() === pp.name);
-                const sponsorOf = acc && acc.role === 'staff' && acc.manager_name ? acc.manager_name : '';
+                const sponsorOf = acc && acc.role === 'staff' ? accSponsorName(acc, accounts) : '';
                 return `
                 <div onclick="toggleCommStaffDetail('${encodeURIComponent(pp.name)}')" title="Bấm để ${open ? 'thu gọn' : 'xem theo tháng'}" class="bg-white rounded-2xl border ${open ? 'border-indigo-300 ring-2 ring-indigo-100' : (isMe ? 'border-purple-300' : 'border-slate-200/80')} p-4 shadow-sm hover:shadow-md transition cursor-pointer select-none self-start">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -9717,7 +9723,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const lai = listed - Number(p.importPrice || 0);
                 const c = commTierFor(lai);
                 if (c === null) { hut.push(p); return; }
-                const mc = (p.manager || '').trim() ? Math.max((Number(p.sellingPrice) || 0) - (Number(p.importPrice) || 0) - c, 0) : (Number(p.managerCommission) || 0);
+                const mgrName = (p.manager || '').trim() || accSponsorName(sellerAcc, accounts);
+                const mc = mgrName ? Math.max((Number(p.sellingPrice) || 0) - (Number(p.importPrice) || 0) - c, 0) : (Number(p.managerCommission) || 0);
                 if (Number(p.commission || 0) !== c || (Number(p.managerCommission) || 0) !== mc) doi.push({ p, c, mc, cu: Number(p.commission || 0) });
             });
             const [y, m] = ym.split('-');
