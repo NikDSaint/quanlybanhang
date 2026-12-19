@@ -3611,6 +3611,42 @@ main .seg-cap.sales-cap > span[id="badge-sold-count"] { margin-left: auto; }
 
 .pay-auto { display: inline-block; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: #e0f2fe; color: #0369a1; vertical-align: middle; margin-left: 4px; letter-spacing: .02em; }
 html.dark .pay-auto { background: rgba(14,165,233,.16); color: #7dd3fc; }
+
+/* ===== Ảnh máy ===== */
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.ph-thumb, .ph-add { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.ph-thumb { background: #fff; border: 1px solid #e2e8f0; }
+.ph-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ph-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: rgba(15,23,42,.65); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.ph-add { flex-direction: column; gap: 3px; border: 1.5px dashed #93c5fd; background: #f0f9ff; color: #0284c7; font-size: 11px; font-weight: 800; }
+.ph-add i { font-size: 18px; }
+.ph-row-btn { background: #e0f2fe; color: #0284c7; }
+.ph-row-btn:hover { background: #bae6fd; }
+.ph-row-btn .ph-n { position: absolute; top: -5px; right: -5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 99px; background: #0284c7; color: #fff; font-size: 9px; font-weight: 800; line-height: 15px; }
+.ph-chip { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: #e0f2fe; color: #0369a1; font-size: 10.5px; font-weight: 800; vertical-align: 2px; }
+.ph-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ph-cell { position: relative; aspect-ratio: 3/4; border-radius: 14px; overflow: hidden; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; }
+.ph-cell img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.ph-cell-copy { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.92); color: #6d28d9; box-shadow: 0 4px 12px -6px rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; }
+.ph-cell-copy.ok { background: #10b981; color: #fff; }
+.ph-act { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #334155; background: #f1f5f9; }
+.ph-act-main { background: linear-gradient(180deg, #a78bfa, #7c3aed); color: #fff; box-shadow: 0 8px 18px -10px rgba(124,58,237,.9); }
+#ph-viewer { position: fixed; inset: 0; z-index: 95; background: rgba(10,10,18,.88); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#ph-viewer.hidden { display: none; }
+#ph-viewer img { max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; }
+.ph-v-x { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; }
+html.dark .ph-thumb { background: #1c1c25; border-color: rgba(255,255,255,.1); }
+html.dark .ph-add { background: rgba(14,165,233,.1); border-color: rgba(14,165,233,.4); color: #7dd3fc; }
+html.dark .ph-row-btn, html.dark .ph-chip { background: rgba(14,165,233,.16); color: #7dd3fc; }
+html.dark .ph-cell { background: rgba(255,255,255,.06); }
+html.dark .ph-act { background: rgba(255,255,255,.08); color: #e5e7eb; }
+html.dark .ph-act-main { background: linear-gradient(180deg, #a78bfa, #7c3aed); color: #fff; }
+
+html body #ph-gallery .ph-cell > button.ph-cell-copy { position: absolute !important; right: 6px !important; bottom: 6px !important; top: auto !important; left: auto !important; width: 32px !important; height: 32px !important; padding: 0 !important; margin: 0 !important; border-radius: 10px !important; transform: none !important; }
+html body #ph-grid .ph-thumb > button.ph-del { position: absolute !important; top: 4px !important; right: 4px !important; left: auto !important; bottom: auto !important; width: 22px !important; height: 22px !important; padding: 0 !important; margin: 0 !important; border-radius: 50% !important; background: rgba(15,23,42,.65) !important; color: #fff !important; transform: none !important; }
+html body #ph-viewer > button.ph-v-x { position: absolute !important; top: 14px !important; right: 14px !important; }
+
+@media (max-width: 639px) { #sponsor-body .sp-sum .text-sm { font-size: 12px; } #sponsor-body .sp-sum > div { padding: 8px; } #sponsor-body .sp-sum .text-\[10px\] { font-size: 9px; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4462,6 +4498,11 @@ html.dark .pay-auto { background: rgba(14,165,233,.16); color: #7dd3fc; }
                         <button type="button" onclick="saveTiers('comm')" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-md"><i class="fa-solid fa-floppy-disk mr-1"></i>Lưu bảng hoa hồng</button>
                         <button type="button" onclick="applyCommTiers()" class="px-4 py-2 bg-white border border-purple-300 text-purple-700 hover:bg-purple-50 rounded-xl font-bold text-xs shadow-sm"><i class="fa-solid fa-rotate mr-1"></i>Áp bảng mới cho máy trong kho</button>
                     </div>
+                    <div class="mg-actions flex flex-wrap items-center gap-2 justify-end">
+                        <span class="text-[11px] font-semibold text-slate-500">Áp luôn cho đơn đã bán trong</span>
+                        <input type="month" id="comm-apply-month" class="px-2.5 py-1.5 text-xs border border-purple-200 rounded-xl font-bold text-slate-700 bg-white">
+                        <button type="button" onclick="applyCommTiersSold()" class="px-4 py-2 bg-white border border-purple-300 text-purple-700 hover:bg-purple-50 rounded-xl font-bold text-xs shadow-sm"><i class="fa-solid fa-receipt mr-1"></i>Áp cho đơn đã bán</button>
+                    </div>
                     <p class="mg-readonly hidden text-[11px] text-slate-500 italic"><i class="fa-solid fa-lock mr-1"></i>Chỉ Chủ cửa hàng được chỉnh sửa bảng này.</p>
                 </div>
 
@@ -4931,6 +4972,26 @@ html.dark .pay-auto { background: rgba(14,165,233,.16); color: #7dd3fc; }
             </div>
         </div>
     </div>
+    <!-- POPUP ẢNH MÁY -->
+    <div id="photo-modal" onclick="if(event.target === this) closePhotoModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-5 pt-4 pb-3 flex items-center gap-3 border-b border-slate-100">
+                <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-images"></i></div>
+                <div class="min-w-0 flex-1">
+                    <h3 id="ph-title" class="text-base font-black text-slate-900 truncate">Ảnh máy</h3>
+                    <p id="ph-sub" class="text-xs text-slate-500">0 ảnh</p>
+                </div>
+                <button type="button" onclick="closePhotoModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="ph-gallery" class="p-4 overflow-y-auto custom-scrollbar ph-gallery"></div>
+            <div class="px-4 py-3 border-t border-slate-100 flex flex-wrap gap-2 justify-end">
+                <button type="button" onclick="downloadAllPhotos()" class="ph-act"><i class="fa-solid fa-download text-indigo-500"></i>Tải tất cả</button>
+                <button type="button" id="ph-copy-all" onclick="copyAllPhotos(this)" class="ph-act ph-act-main"><i class="fa-solid fa-copy"></i>Copy ảnh</button>
+            </div>
+        </div>
+    </div>
+    <div id="ph-viewer" class="hidden" onclick="closePhotoViewer()"><img id="ph-viewer-img" alt=""><button type="button" class="ph-v-x"><i class="fa-solid fa-xmark"></i></button></div>
+
     <!-- POPUP HÀNG CHỜ (cọc / ship) -->
     <div id="hold-modal" onclick="if(event.target === this) closeHoldModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[60] flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
@@ -5285,6 +5346,16 @@ html.dark .pay-auto { background: rgba(14,165,233,.16); color: #7dd3fc; }
                         </div>
                     </div>
                     <p class="text-[10px] text-indigo-600 font-medium mt-1">Hệ thống sẽ tự động cập nhật hoa hồng cho người bán và người bảo trợ mới.</p>
+                </div>
+
+                <!-- Ảnh máy -->
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-camera text-sky-500 mr-1"></i>Ảnh máy <span class="font-semibold text-slate-400">(tối đa 8 ảnh)</span></label>
+                        <span id="ph-status" class="text-[10.5px] font-semibold text-slate-400"></span>
+                    </div>
+                    <div id="ph-grid" class="ph-grid"></div>
+                    <input type="file" id="ph-input" accept="image/*" multiple class="hidden" onchange="photoAddFiles(this.files); this.value=''">
                 </div>
 
                 <!-- Tình trạng khác: một ô dài cả dòng -->
@@ -5813,6 +5884,21 @@ html.dark .pay-auto { background: rgba(14,165,233,.16); color: #7dd3fc; }
         </div>
     </div>
 
+    <div id="sponsor-modal" onclick="if(event.target===this)closeSponsorModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-[60] items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
+            <div class="mh-grad bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-sm"><i class="fa-solid fa-user-group"></i></div>
+                    <div>
+                        <h4 class="font-extrabold text-sm sm:text-base">Chi tiết hoa hồng bảo trợ</h4>
+                        <p class="text-[11px] text-amber-100" id="sponsor-label">--</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSponsorModal()" class="text-amber-100 hover:text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-amber-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="sponsor-body" class="p-4 space-y-3 overflow-y-auto custom-scrollbar"></div>
+        </div>
+    </div>
     <div id="payinfo-modal" onclick="if(event.target===this)closePayInfoModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-[60] items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
             <div class="mh-grad bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-4 flex justify-between items-center">
@@ -6531,6 +6617,71 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const modal = document.getElementById('payinfo-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
         };
+        window.openSponsorModal = function(accId) {
+            const acc = staffAccountsList.find(a => a.id === accId) || getStaffAccounts().find(a => a.id === accId);
+            const months = commMonthsByAcc[accId] || {};
+            const perm = getPermissions();
+            const byStaff = {};
+            const S = n => (byStaff[n] = byStaff[n] || { name: n, orders: [], pays: [] });
+            Object.keys(months).sort().forEach(ym => {
+                const d = months[ym];
+                (d.spon || []).forEach(o => S((o.p.seller || 'Chưa gán').trim()).orders.push({ ...o, ym }));
+                (d.pays || []).forEach(x => S(x.name).pays.push({ ...x, ym }));
+            });
+            const groups = Object.values(byStaff);
+            const mLabel = ym => { const [y, m] = ym.split('-'); return `Tháng ${Number(m)}/${y}`; };
+            const fmtD = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}` : '—'; };
+            let gGross = 0, gPay = 0;
+            const body = groups.map(g => {
+                const gross = g.orders.reduce((s, o) => s + (Number(o.earn) || 0), 0);
+                const pay = g.pays.reduce((s, x) => s + x.salary + x.bonus, 0);
+                gGross += gross; gPay += pay;
+                const rows = g.orders.sort((a, b) => String(a.p.soldAt).localeCompare(String(b.p.soldAt))).map(o => {
+                    const p = o.p, sell = Number(p.sellingPrice) || 0, cost = Number(p.importPrice) || 0, hh = Number(p.commission) || 0;
+                    return `<tr class="border-t border-slate-100">
+                        <td class="py-1.5 pr-2 text-slate-500 whitespace-nowrap">${fmtD(p.soldAt)}</td>
+                        <td class="py-1.5 pr-2"><div class="font-bold text-slate-800">${escapeHtml(prodTitle(p))}</div><div class="text-[10px] text-slate-400">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}${p.imei ? ' · ' + escapeHtml(p.imei) : ''}</div></td>
+                        <td class="py-1.5 pr-2 text-right whitespace-nowrap">${formatVND(sell)}</td>
+                        ${perm.canViewCosts ? `<td class="py-1.5 pr-2 text-right whitespace-nowrap text-slate-500">${formatVND(cost)}</td>` : ''}
+                        <td class="py-1.5 pr-2 text-right whitespace-nowrap text-purple-600">${formatVND(hh)}</td>
+                        <td class="py-1.5 text-right whitespace-nowrap font-black ${o.earn >= 0 ? 'text-amber-600' : 'text-rose-600'}">${o.earn >= 0 ? '+' : '−'}${formatVND(Math.abs(o.earn))}</td></tr>`;
+                }).join('');
+                const mrows = g.orders.map(o => {
+                    const p = o.p, sell = Number(p.sellingPrice) || 0, cost = Number(p.importPrice) || 0, hh = Number(p.commission) || 0;
+                    return `<div class="flex items-start justify-between gap-2 py-2 border-t border-slate-100">
+                        <div class="min-w-0"><div class="font-bold text-slate-800 text-[13px] leading-tight">${escapeHtml(prodTitle(p))}</div>
+                        <div class="text-[10.5px] text-slate-400">${fmtD(p.soldAt)}${[p.ram, p.storage].filter(Boolean).length ? ' · ' + escapeHtml([p.ram, p.storage].filter(Boolean).join(' / ')) : ''}</div>
+                        <div class="text-[10.5px] text-slate-500 mt-0.5">Bán ${formatVND(sell)}${perm.canViewCosts ? ' · Nhập ' + formatVND(cost) : ''} · HH NV ${formatVND(hh)}</div></div>
+                        <div class="font-black text-[13px] whitespace-nowrap ${o.earn >= 0 ? 'text-amber-600' : 'text-rose-600'}">${o.earn >= 0 ? '+' : '−'}${formatVND(Math.abs(o.earn))}</div></div>`;
+                }).join('');
+                const payRows = g.pays.map(x => `<div class="flex justify-between text-xs py-1 border-t border-dashed border-rose-200"><span class="text-slate-600">${mLabel(x.ym)}: lương ${formatVND(x.salary)}${x.bonus ? ' + thưởng ' + formatVND(x.bonus) : ''}</span><span class="font-black text-rose-600">−${formatVND(x.salary + x.bonus)}</span></div>`).join('');
+                return `<div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-3">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="font-black text-slate-900 text-sm"><i class="fa-solid fa-user text-amber-500 mr-1.5"></i>${escapeHtml(g.name)}</div>
+                        <span class="text-[11px] font-bold text-slate-500">${g.orders.length} máy</span>
+                    </div>
+                    ${g.orders.length ? `<div class="sm:hidden">${mrows}</div><div class="hidden sm:block overflow-x-auto"><table class="w-full text-xs">
+                        <thead><tr class="text-[10px] uppercase tracking-wider text-slate-400"><th class="text-left font-bold pb-1 pr-2">Ngày</th><th class="text-left font-bold pb-1 pr-2">Máy</th><th class="text-right font-bold pb-1 pr-2">Giá bán</th>${perm.canViewCosts ? '<th class="text-right font-bold pb-1 pr-2">Giá nhập</th>' : ''}<th class="text-right font-bold pb-1 pr-2">HH NV</th><th class="text-right font-bold pb-1">Bạn được</th></tr></thead>
+                        <tbody>${rows}</tbody></table></div>` : '<div class="text-[11px] text-slate-400 italic">Không có đơn nào trong kỳ</div>'}
+                    <div class="flex justify-between text-xs mt-2 pt-1.5 border-t border-slate-200"><span class="font-bold text-slate-600">Cộng HH bảo trợ</span><span class="font-black text-amber-600">+${formatVND(gross)}</span></div>
+                    ${payRows}
+                    <div class="flex justify-between text-sm mt-1.5 pt-1.5 border-t border-slate-300"><span class="font-black text-slate-800">Còn lại từ ${escapeHtml(g.name)}</span><span class="font-black ${gross - pay >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${gross - pay >= 0 ? '+' : '−'}${formatVND(Math.abs(gross - pay))}</span></div>
+                </div>`;
+            }).join('');
+            const net = gGross - gPay;
+            const summary = `<div class="grid grid-cols-3 gap-2 sp-sum">
+                <div class="rounded-2xl bg-amber-50 p-2.5"><div class="text-[10px] font-bold text-amber-700 uppercase">HH bảo trợ</div><div class="text-sm font-black text-amber-700">+${formatVND(gGross)}</div></div>
+                <div class="rounded-2xl bg-rose-50 p-2.5"><div class="text-[10px] font-bold text-rose-700 uppercase">Trừ lương, thưởng</div><div class="text-sm font-black text-rose-600">−${formatVND(gPay)}</div></div>
+                <div class="rounded-2xl bg-emerald-50 p-2.5"><div class="text-[10px] font-bold text-emerald-700 uppercase">Thực nhận</div><div class="text-sm font-black ${net >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${net >= 0 ? '+' : '−'}${formatVND(Math.abs(net))}</div></div>
+            </div>
+            <p class="text-[10.5px] text-slate-500">"Bạn được" mỗi máy = giá bán − giá nhập − hoa hồng nhân viên.</p>`;
+            const periodSel = document.getElementById('comm-period-type');
+            document.getElementById('sponsor-label').textContent = (acc?.full_name || '--') + (periodSel ? ' · ' + (periodSel.options[periodSel.selectedIndex]?.text || '') : '');
+            document.getElementById('sponsor-body').innerHTML = groups.length ? summary + body : '<p class="text-center text-sm text-slate-400 py-6">Chưa có hoa hồng bảo trợ trong kỳ này.</p>';
+            const modal = document.getElementById('sponsor-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        window.closeSponsorModal = function() { const m = document.getElementById('sponsor-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
         window.closePayInfoModal = function() {
             const modal = document.getElementById('payinfo-modal');
             modal.classList.add('hidden'); modal.classList.remove('flex');
@@ -6775,6 +6926,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                                 managerId: item.manager_id || item.managerId || '',
                                 managerCommission: Number(item.manager_commission || item.managerCommission) || 0,
                                 hold: (item.hold && item.hold.type) ? item.hold : null,
+                                photoIds: Array.isArray(item.photo_ids) ? item.photo_ids : [],
                                 isPartnerSaleClone: !!(item.is_partner_sale_clone || item.isPartnerSaleClone) || String(item.id || docSnap.id).startsWith('sold-partner-')
                             });
                         });
@@ -8210,6 +8362,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${!lead || pp.sponsorGross > 0 || pp.staffPay > 0 ? `<div class="mt-1 pt-1.5 border-t border-slate-100 flex justify-between text-xs"><span class="text-slate-800 font-black">Tổng thu nhập:</span><span class="font-black text-emerald-600 text-sm">${formatVND(totalIncome(pp))}</span></div>` : ''}
                     ${!lead && pp.advance ? `<div class="mt-1 flex justify-between text-xs"><span class="text-rose-600 font-bold">Đã nhận:</span><span class="font-bold text-rose-600">−${formatVND(pp.advance)}</span></div>
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-800 font-black">Còn lại:</span><span class="font-black text-slate-900">${formatVND(totalIncome(pp) - pp.advance)}</span></div>` : ''}
+                    ${lead && acc && (pp.sponsorGross > 0 || pp.staffPay > 0) ? `<button onclick="event.stopPropagation(); openSponsorModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-user-group"></i> Chi tiết bảo trợ</button>` : ''}
                     ${!lead && acc ? `<button onclick="event.stopPropagation(); openPayInfoModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-invoice-dollar"></i> Xem chi tiết</button>` : ''}
                     ${canEditPayrollFor(acc) ? `<button onclick="event.stopPropagation(); openPayrollModal('${acc.id}')" class="mt-2.5 w-full py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-check-dollar"></i> Điền lương & thưởng</button>` : ''}
                     ${open ? monthlyTable(pp, lead) : ''}
@@ -8572,6 +8725,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             try {
                 await deleteDoc(doc(db, "products", id));
             } catch (e) {}
+            // Xoá ảnh của máy (nếu không còn bản ghi nào khác dùng chung ảnh)
+            (p?.photoIds || []).filter(pid => !products.some(q => (q.photoIds || []).includes(pid))).forEach(pid => { delete photoCache[pid]; deleteDoc(doc(db, 'product_photos', pid)).catch(() => {}); });
 
             window.pushNotification('Đã xóa máy', `Máy "${prodName}" đã được xóa khỏi kho.`, 'system');
             window.renderApp();
@@ -8741,6 +8896,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         window.openAddModal = function(warehouseType = 'STORE') {
+            resetPhotoDraft(null);
             window.__stockMode = warehouseType === 'PARTS' ? 'PARTS' : 'PHONE';
             if (warehouseType === 'PARTS') warehouseType = 'STORE';
             commTouched = false; setTimeout(() => window.autoFillCommission && window.autoFillCommission(), 0);
@@ -8909,6 +9065,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
 
         window.editProduct = function(id) {
+            resetPhotoDraft(products.find(x => x.id === id));
             // máy cũ đã có hoa hồng: giữ nguyên, chỉ gợi ý mức theo bảng
             // máy đã bán: giữ hoa hồng đã chốt; máy trong kho: tính lại theo bảng khi đổi giá
             commTouched = products.find(x => x.id === id)?.status === 'SOLD';
@@ -9145,6 +9302,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     } : {})
                 }, { merge: true });
             } catch (e) {}
+            {
+                const pids = await savePhotoDraft(id);
+                const pp = products.find(q => q.id === id);
+                if (pp && pids) { pp.photoIds = pids; localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products)); }
+            }
 
             window.closeProductModal();
             if (!existingProd) {
@@ -9432,6 +9594,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const ro = !getPermissions().isOwner;
             const pr = document.getElementById('mgmt-pay-rows'), cr = document.getElementById('mgmt-comm-rows');
             if (pr) pr.innerHTML = appSettings.payTiers.map(t => tierRowHtml('pay', t, ro)).join('');
+            { const mi = document.getElementById('comm-apply-month'); if (mi && !mi.value) mi.value = new Date().toISOString().slice(0, 7); }
             if (cr) cr.innerHTML = appSettings.commTiers.map(t => tierRowHtml('comm', t, ro)).join('');
             document.querySelectorAll('#view-management .mg-actions').forEach(el => el.classList.toggle('hidden', ro));
             document.querySelectorAll('#view-management .mg-readonly').forEach(el => el.classList.toggle('hidden', !ro));
@@ -9536,6 +9699,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (typeof renderInventoryTable === 'function') renderInventoryTable();
             if (typeof renderCommissionReport === 'function') renderCommissionReport();
             showToast(loi ? `Đã sửa ${doi.length - loi}/${doi.length} máy, ${loi} máy chưa lưu được lên Firebase` : `Đã cập nhật hoa hồng cho ${doi.length} máy`, loi ? 'error' : 'success');
+        };
+
+        // Áp bảng hoa hồng mới cho các đơn ĐÃ BÁN trong một tháng (tính lại cả HH bảo trợ)
+        window.applyCommTiersSold = async function() {
+            if (!getPermissions().isOwner) { showToast('Chỉ Chủ cửa hàng được áp bảng hoa hồng', 'error'); return; }
+            if (!appSettings.commTiers.length) { showToast('Chưa có bảng hoa hồng nào để áp', 'error'); return; }
+            const mi = document.getElementById('comm-apply-month');
+            const ym = mi?.value || new Date().toISOString().slice(0, 7);
+            const accounts = getStaffAccounts();
+            const sold = products.filter(p => p.status === 'SOLD' && p.brand !== 'Linh kiện' && String(p.soldAt || '').startsWith(ym));
+            const doi = [], hut = [];
+            sold.forEach(p => {
+                const sellerAcc = accounts.find(a => (a.full_name || '').trim().toLowerCase() === (p.seller || '').trim().toLowerCase());
+                if (isLeaderRole(sellerAcc?.role)) return; // chủ / quản lý tự bán: không có HH nhân viên
+                const listed = Number(p.listedPrice) || Number(p.sellingPrice) || 0;
+                const lai = listed - Number(p.importPrice || 0);
+                const c = commTierFor(lai);
+                if (c === null) { hut.push(p); return; }
+                const mc = (p.manager || '').trim() ? Math.max((Number(p.sellingPrice) || 0) - (Number(p.importPrice) || 0) - c, 0) : (Number(p.managerCommission) || 0);
+                if (Number(p.commission || 0) !== c || (Number(p.managerCommission) || 0) !== mc) doi.push({ p, c, mc, cu: Number(p.commission || 0) });
+            });
+            const [y, m] = ym.split('-');
+            if (!doi.length) { showToast(`Các đơn đã bán tháng ${Number(m)}/${y} đã đúng bảng hoa hồng` + (hut.length ? ` (${hut.length} đơn có mức lãi ngoài bảng)` : '')); return; }
+            const xem = doi.slice(0, 6).map(x => `• ${prodTitle(x.p)} (${x.p.seller || '—'}): ${formatVND(x.cu)} → ${formatVND(x.c)}`).join('\n');
+            const ok = await confirmPop({ title: `Sửa hoa hồng ${doi.length} đơn đã bán tháng ${Number(m)}/${y}?`,
+                msg: `${xem}${doi.length > 6 ? `\n… và ${doi.length - 6} đơn nữa` : ''}\n\nHoa hồng bảo trợ của các đơn này cũng được tính lại.` + (hut.length ? `\n${hut.length} đơn có mức lãi không khớp bảng sẽ giữ nguyên.` : ''),
+                ok: 'Áp bảng', width: 340 });
+            if (!ok) return;
+            let loi = 0;
+            for (const x of doi) {
+                x.p.commission = x.c; x.p.managerCommission = x.mc;
+                try { await setDoc(doc(db, 'products', x.p.id), { commission: x.c, manager_commission: x.mc }, { merge: true }); }
+                catch (e) { loi++; }
+            }
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products));
+            window.pushNotification('Sửa hoa hồng', `Đã áp bảng hoa hồng mới cho ${doi.length - loi} đơn đã bán tháng ${Number(m)}/${y}.`, 'edit');
+            window.renderApp();
+            if (typeof renderCommissionReport === 'function') renderCommissionReport();
+            showToast(loi ? `Đã sửa ${doi.length - loi}/${doi.length} đơn, ${loi} đơn chưa lưu được lên Firebase` : `Đã cập nhật hoa hồng cho ${doi.length} đơn đã bán`, loi ? 'error' : 'success');
         };
 
         function renderProfilesTable(accounts) {
@@ -11066,6 +11268,160 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             showToast(`${prodTitle(p)} đã trở lại kho bán`);
         };
 
+        // ===== Ảnh máy: lưu trong Firestore (collection product_photos), mỗi ảnh một bản ghi đã nén =====
+        const PHOTO_MAX = 8;
+        const photoCache = {};
+        const photoCount = p => (p && Array.isArray(p.photoIds)) ? p.photoIds.length : 0;
+        function photoBtn(p) {
+            const n = photoCount(p);
+            return n ? `<button onclick="openPhotoModal('${p.id}')" class="ph-row-btn w-7 h-7 rounded-lg flex items-center justify-center transition relative" title="Xem / copy ${n} ảnh máy"><i class="fa-solid fa-camera text-xs"></i><span class="ph-n">${n}</span></button>` : '';
+        }
+        function photoChip(p) {
+            const n = photoCount(p);
+            return n ? ` <button onclick="openPhotoModal('${p.id}')" class="ph-chip" title="Xem / copy ảnh"><i class="fa-solid fa-camera"></i>${n}</button>` : '';
+        }
+        window.__photoBtn = photoBtn; window.__photoChip = photoChip;
+        async function loadPhotos(ids) {
+            const out = await Promise.all((ids || []).map(async id => {
+                if (photoCache[id]) return photoCache[id];
+                try { const snap = await getDoc(doc(db, 'product_photos', id)); const d = snap.exists() ? snap.data().data : ''; if (d) photoCache[id] = d; return d; } catch (e) { return ''; }
+            }));
+            return out;
+        }
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file), img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    let max = 1280, q = 0.78, data = '';
+                    for (let k = 0; k < 6; k++) {
+                        const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+                        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+                        data = c.toDataURL('image/jpeg', q);
+                        if (data.length < 560000) break; // ~420KB, vừa giới hạn 1MB của mỗi bản ghi Firestore
+                        if (q > 0.6) q -= 0.08; else max = Math.round(max * 0.82);
+                    }
+                    resolve(data);
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Không đọc được ảnh')); };
+                img.src = url;
+            });
+        }
+        // ---- trong popup Thêm / Sửa máy ----
+        let photoDraft = [], photoDraftOrig = [];
+        function renderPhotoDraft() {
+            const g = document.getElementById('ph-grid'); if (!g) return;
+            g.innerHTML = photoDraft.map((ph, i) => `<div class="ph-thumb">${ph.data ? `<img src="${ph.data}" alt="">` : '<i class="fa-solid fa-spinner fa-spin text-slate-300"></i>'}
+                    <button type="button" class="ph-del" onclick="photoRemove(${i})" title="Xoá ảnh này"><i class="fa-solid fa-xmark"></i></button></div>`).join('')
+                + (photoDraft.length < PHOTO_MAX ? `<button type="button" class="ph-add" onclick="document.getElementById('ph-input').click()"><i class="fa-solid fa-camera"></i><span>Thêm ảnh</span></button>` : '');
+            const st = document.getElementById('ph-status'); if (st) st.textContent = photoDraft.length ? `${photoDraft.length}/${PHOTO_MAX} ảnh` : '';
+        }
+        window.photoRemove = function (i) { photoDraft.splice(i, 1); renderPhotoDraft(); };
+        window.photoAddFiles = async function (files) {
+            const list = [...(files || [])].filter(f => /^image\//.test(f.type)).slice(0, PHOTO_MAX - photoDraft.length);
+            if (!list.length) { if ((files || []).length) showToast(`Tối đa ${PHOTO_MAX} ảnh mỗi máy`, 'error'); return; }
+            const slots = list.map(() => { const o = { id: null, data: '' }; photoDraft.push(o); return o; });
+            renderPhotoDraft();
+            for (let i = 0; i < list.length; i++) {
+                try { slots[i].data = await compressImage(list[i]); }
+                catch (e) { photoDraft = photoDraft.filter(x => x !== slots[i]); showToast('Có ảnh không đọc được, đã bỏ qua', 'error'); }
+                renderPhotoDraft();
+            }
+        };
+        function resetPhotoDraft(p) {
+            photoDraftOrig = (p && Array.isArray(p.photoIds)) ? p.photoIds.slice() : [];
+            photoDraft = photoDraftOrig.map(id => ({ id, data: photoCache[id] || '' }));
+            renderPhotoDraft();
+            const need = photoDraft.filter(x => !x.data).map(x => x.id);
+            if (need.length) loadPhotos(need).then(() => { photoDraft.forEach(x => { if (!x.data && photoCache[x.id]) x.data = photoCache[x.id]; }); renderPhotoDraft(); });
+        }
+        window.__resetPhotoDraft = resetPhotoDraft;
+        async function savePhotoDraft(productId) {
+            const pending = photoDraft.filter(x => !x.data);
+            if (pending.length && pending.some(x => !x.id)) return null; // đang nén dở
+            const ids = [], writes = [];
+            photoDraft.forEach((ph, i) => {
+                if (ph.id) { ids.push(ph.id); return; }
+                const id = `${productId}-ph-${Date.now()}-${i}`;
+                photoCache[id] = ph.data; ids.push(id);
+                writes.push(setDoc(doc(db, 'product_photos', id), { product_id: productId, data: ph.data, created_at: new Date().toISOString() }));
+            });
+            const removed = photoDraftOrig.filter(id => !ids.includes(id) && !products.some(q => q.id !== productId && (q.photoIds || []).includes(id)));
+            removed.forEach(id => { delete photoCache[id]; writes.push(deleteDoc(doc(db, 'product_photos', id))); });
+            const changed = ids.join('|') !== photoDraftOrig.join('|');
+            if (changed) writes.push(setDoc(doc(db, 'products', productId), { photo_ids: ids }, { merge: true }));
+            try { await Promise.all(writes); } catch (e) { showToast('Chưa lưu được ảnh lên Firebase, thử lại sau', 'error'); }
+            return ids;
+        }
+        // ---- xem / copy ảnh ----
+        let photoView = { id: null, list: [] };
+        window.openPhotoModal = async function (id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            photoView = { id, list: [] };
+            document.getElementById('ph-title').textContent = prodTitle(p) + ([p.ram, p.storage].filter(Boolean).length ? ' · ' + [p.ram, p.storage].filter(Boolean).join(' / ') : '');
+            const gal = document.getElementById('ph-gallery');
+            const n = photoCount(p);
+            document.getElementById('ph-sub').textContent = `${n} ảnh`;
+            gal.innerHTML = Array.from({ length: n }, () => '<div class="ph-cell ph-loading"><i class="fa-solid fa-spinner fa-spin"></i></div>').join('');
+            document.getElementById('photo-modal').classList.remove('hidden');
+            const data = (await loadPhotos(p.photoIds)).filter(Boolean);
+            if (photoView.id !== id) return;
+            photoView.list = data;
+            const canShare = shareSupported(data);
+            document.getElementById('ph-copy-all').innerHTML = canShare ? '<i class="fa-solid fa-share-nodes"></i>Copy / gửi ảnh' : '<i class="fa-solid fa-copy"></i>Copy ảnh';
+            gal.innerHTML = data.length ? data.map((d, i) => `<div class="ph-cell"><img src="${d}" alt="" onclick="openPhotoViewer(${i})">
+                    <button type="button" class="ph-cell-copy" onclick="copyOnePhoto(${i}, this)" title="Copy ảnh này"><i class="fa-regular fa-copy"></i></button></div>`).join('')
+                : '<p class="text-center text-sm text-slate-400 py-8 col-span-full">Không tải được ảnh</p>';
+        };
+        window.closePhotoModal = function () { document.getElementById('photo-modal').classList.add('hidden'); photoView.id = null; };
+        window.openPhotoViewer = function (i) { const v = document.getElementById('ph-viewer'); document.getElementById('ph-viewer-img').src = photoView.list[i]; v.classList.remove('hidden'); };
+        window.closePhotoViewer = function () { document.getElementById('ph-viewer').classList.add('hidden'); };
+        const dataToBlob = d => { const [h, b] = d.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: (h.match(/:(.*?);/) || [])[1] || 'image/jpeg' }); };
+        const photoFiles = list => { const p = products.find(x => x.id === photoView.id); const base = (p ? prodTitle(p) : 'anh-may').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, ''); return list.map((d, i) => new File([dataToBlob(d)], `${base}-${i + 1}.jpg`, { type: 'image/jpeg' })); };
+        function shareSupported(list) { try { return !!(navigator.canShare && list.length && window.isTouchUI() && navigator.canShare({ files: photoFiles(list.slice(0, 1)) })); } catch (e) { return false; } }
+        async function toPngBlob(d) {
+            const img = new Image(); img.src = d; await img.decode();
+            const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0);
+            return await new Promise(r => c.toBlob(r, 'image/png'));
+        }
+        async function copyImageToClipboard(d) {
+            if (!navigator.clipboard || !window.ClipboardItem) throw new Error('no clipboard');
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': toPngBlob(d) })]);
+        }
+        window.copyOnePhoto = async function (i, btn) {
+            try { await copyImageToClipboard(photoView.list[i]); showToast(`Đã copy ảnh ${i + 1} — dán (Ctrl+V) vào Zalo / Messenger`); if (btn) { btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1200); } }
+            catch (e) { showToast('Máy này không cho copy ảnh, hãy dùng "Tải tất cả"', 'error'); }
+        };
+        window.copyAllPhotos = async function (btn) {
+            const list = photoView.list; if (!list.length) return;
+            const files = photoFiles(list);
+            if (shareSupported(list)) {
+                try { await navigator.share({ files }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+            }
+            if (list.length === 1) return window.copyOnePhoto(0, btn);
+            // Máy tính: bộ nhớ copy chỉ giữ được 1 ảnh/lần → ghép tất cả ảnh thành 1 tấm để dán một lần
+            try {
+                const imgs = await Promise.all(list.map(d => { const im = new Image(); im.src = d; return im.decode().then(() => im); }));
+                const cols = imgs.length <= 2 ? imgs.length : (imgs.length <= 4 ? 2 : 3), W = 720, gap = 8;
+                const cellW = Math.floor((W * cols - gap * (cols - 1)) / cols) , cellH = Math.round(cellW * 4 / 3);
+                const rows = Math.ceil(imgs.length / cols);
+                const c = document.createElement('canvas'); c.width = cols * cellW + (cols - 1) * gap; c.height = rows * cellH + (rows - 1) * gap;
+                const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+                imgs.forEach((im, i) => {
+                    const x = (i % cols) * (cellW + gap), y = Math.floor(i / cols) * (cellH + gap);
+                    const sc = Math.max(cellW / im.naturalWidth, cellH / im.naturalHeight), w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+                    g.save(); g.beginPath(); g.rect(x, y, cellW, cellH); g.clip(); g.drawImage(im, x + (cellW - w) / 2, y + (cellH - h) / 2, w, h); g.restore();
+                });
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Promise(r => c.toBlob(r, 'image/png')) })]);
+                showToast(`Đã copy ${list.length} ảnh (ghép thành 1 tấm) — dán (Ctrl+V) để gửi. Muốn gửi từng ảnh rời thì bấm nút copy trên từng ảnh hoặc "Tải tất cả"`);
+            } catch (e) { showToast('Máy này không cho copy ảnh, hãy dùng "Tải tất cả"', 'error'); }
+        };
+        window.downloadAllPhotos = function () {
+            photoFiles(photoView.list).forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }, i * 250));
+        };
+
         function renderStockTable(cfg) {
             const searchVal = document.getElementById(cfg.searchId)?.value.toLowerCase().trim() || '';
             const brandVal = document.getElementById(cfg.brandId)?.value || 'ALL';
@@ -11114,7 +11470,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="text-[15px] font-extrabold text-slate-900 leading-tight">${escapeHtml(fullName(p))}</div>
+                                <div class="text-[15px] font-extrabold text-slate-900 leading-tight">${escapeHtml(fullName(p))}${photoChip(p)}</div>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
                                     
                                     ${p.ram || p.storage ? `<span class="font-semibold">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}
@@ -11143,6 +11499,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         <div class="flex items-center justify-center gap-1.5">
                             <button onclick="openDetailModal('${p.id}')" class="w-7 h-7 rounded-lg bg-${accent}-50 text-${accent}-600 hover:bg-${accent}-100 flex items-center justify-center transition" title="Xem chi tiết máy"><i class="fa-solid fa-eye text-xs"></i></button>
                             <button onclick="copyProductPost('${p.id}', this)" class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 hover:bg-purple-100 flex items-center justify-center transition" title="Sao chép bài đăng"><i class="fa-regular fa-copy text-xs"></i></button>
+                            ${photoBtn(p)}
                         </div>
                     </td>
                     <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
