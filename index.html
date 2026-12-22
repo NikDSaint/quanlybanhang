@@ -28,6 +28,7 @@
         });
     }
     try { if (localStorage.getItem('aistore-glass') === 'solid') document.documentElement.classList.add('lg-solid'); } catch (e) {}
+    try { if (localStorage.getItem('aistore-style') === 'simple') document.documentElement.classList.add('ui-simple', 'lg-solid'); } catch (e) {}
     // điện thoại / máy cảm ứng: không tự bật bàn phím khi mở popup
     window.isTouchUI = function () { try { return matchMedia('(pointer: coarse)').matches || innerWidth < 768; } catch (e) { return false; } };
     try { if (localStorage.getItem('aistore_side_mini') !== '0') document.documentElement.classList.add('side-mini'); } catch (e) {}
@@ -3658,6 +3659,121 @@ html.dark #snow-layer { opacity: .9; }
 .snow-sw > span { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
 .snow-sw.on { background: #38bdf8; }
 .snow-sw.on > span { transform: translateX(14px); }
+
+/* =====================================================================
+   KIỂU GIAO DIỆN "ĐƠN GIẢN" (giống Salex A.I): nền trắng ngà, thẻ trắng viền mảnh,
+   bo 14px, không kính / không bóng / không chuyển màu; điểm nhấn cam, mục chọn màu mực.
+   Chỉ đổi màu sắc, viền, bo góc — không đổi bố cục.
+   ===================================================================== */
+html.ui-simple { --s-bg:#fafafa; --s-card:#fff; --s-line:#eeecea; --s-line2:#ddd8d4; --s-t:#1f1b18; --s-t2:#857d77; --s-ink:#1f1b18; --s-or:#f97316; --s-or2:#ea580c; --s-orbg:#fff3e9; }
+html.ui-simple.dark { --s-bg:#141312; --s-card:#1d1b1a; --s-line:#2c2927; --s-line2:#3a3633; --s-t:#f1efed; --s-t2:#a39b95; --s-ink:#f1efed; --s-orbg:rgba(249,115,22,.14); }
+html.ui-simple, html.ui-simple body:not(#u0#u1#u2) { background: var(--s-bg) !important; }
+html.ui-simple body.app-bg::before, html.ui-simple body.app-bg::after { background: var(--s-bg) !important; background-image: none !important; filter: none !important; }
+html.ui-simple #snow-layer { opacity: .85; }
+/* mọi lớp kính / vệt sáng / thấu kính: tắt */
+html.ui-simple body .lg-glass::before, html.ui-simple body .lg-glass::after, html.ui-simple body .lg-lite::before, html.ui-simple body .lg-lite::after { display: none !important; content: none !important; }
+html.ui-simple body *:not(#u0#u1#u2) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* khung, thẻ */
+html.ui-simple body :is(aside, header.sticky, #mobile-nav, .lg-glass, .lg-lite, .sw-card, .side-today, .hold-panel, main .bg-white.rounded-2xl, main .bg-white.rounded-3xl, main .bg-white.rounded-xl, main .rounded-2xl.border, main [class*="bg-slate-50"].rounded-2xl):not(#u0#u1#u2) {
+    background: var(--s-card) !important; background-image: none !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; }
+html.ui-simple body :is(aside, main .bg-white.rounded-2xl, main .bg-white.rounded-3xl, .sw-card, .hold-panel, main .lg-glass, main .lg-lite):not(#u0#u1#u2) { border-radius: 14px !important; }
+html.ui-simple body aside .sw-card *:not(#u0#u1#u2) { color: var(--s-t) !important; }
+html.ui-simple body aside .sw-card :is(.sw-line, .sw-val, small):not(#u0#u1#u2) { color: var(--s-t2) !important; }
+html.ui-simple body .sw-card .sw-panel:not(#u0#u1#u2) { background: transparent !important; }
+html.ui-simple body main thead:not(#u0#u1#u2), html.ui-simple body main thead tr:not(#u0#u1#u2) { background: var(--s-bg) !important; border-color: var(--s-line) !important; }
+html.ui-simple body main thead th:not(#u0#u1#u2) { color: var(--s-t2) !important; }
+html.ui-simple body main tbody tr:not(#u0#u1#u2) { background: transparent !important; border-color: var(--s-line) !important; }
+html.ui-simple body main tbody tr:hover:not(#u0#u1#u2) { background: var(--s-bg) !important; }
+html.ui-simple body main :is(.divide-y > *, .border-b, .border-t):not(#u0#u1#u2) { border-color: var(--s-line) !important; }
+/* chữ chính */
+html.ui-simple body :is(main h2, main h3, main h4, .section-title, .hold-title, .hold-name):not(#u0#u1#u2) { color: var(--s-t) !important; text-shadow: none !important; }
+/* nút: phẳng, viền mảnh, bo 9px */
+html.ui-simple body main button:not(.btn-sell):not([class*="bg-gradient"]):not(.ph-cell-copy):not(.ph-del):not(.seg-btn):not([class*="-500"]):not([class*="-600"]):not(.pill-tab-active):not(#u0#u1#u2) { box-shadow: none !important; background-image: none !important; }
+html.ui-simple body :is(main, header, aside, .fixed.inset-0) :is(button, a)[class*="bg-gradient"]:not(#u0#u1#u2) {
+    background: var(--s-or) !important; background-image: none !important; color: #fff !important; border: 1px solid var(--s-or) !important; box-shadow: none !important; }
+html.ui-simple body :is(main, header, aside, .fixed.inset-0) :is(button, a)[class*="bg-gradient"]:hover:not(#u0#u1#u2) { background: var(--s-or2) !important; }
+html.ui-simple body :is(main, header, aside, .fixed.inset-0) :is(button, a)[class*="bg-gradient"] *:not(#u0#u1#u2) { color: #fff !important; }
+html.ui-simple body .btn-sell.btn-sell:not(#u0#u1#u2), html.ui-simple body .hold-sell:not(#u0#u1#u2) { background: var(--s-or) !important; background-image: none !important; color: #fff !important; border: 1px solid var(--s-or) !important; box-shadow: none !important; border-radius: 9px !important; }
+html.ui-simple body .btn-sell *:not(#u0#u1#u2) { color: #fff !important; }
+html.ui-simple body .btn-sell:hover:not(#u0#u1#u2) { background: var(--s-or2) !important; }
+html.ui-simple body :is(.btn-hold.btn-hold-pill, .btn-hold.flex-1, .btn-hold):not(#u0#u1#u2) { background: var(--s-orbg) !important; background-image: none !important; color: var(--s-or2) !important; border: 1px solid #fed7aa !important; box-shadow: none !important; border-radius: 9px !important; }
+html.ui-simple body .btn-hold i:not(#u0#u1#u2) { color: var(--s-or) !important; }
+html.ui-simple body main :is(button, a)[class*="bg-white"]:not(#u0#u1#u2), html.ui-simple body header :is(button)[class*="bg-white"]:not(#u0#u1#u2), html.ui-simple body main .ph-row-btn:not(#u0#u1#u2) { background: var(--s-card) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; }
+html.ui-simple body main td button.w-7:not(#u0#u1#u2) { background: var(--s-bg) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; border-radius: 8px !important; }
+/* ô nhập */
+html.ui-simple body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea):not(#u0#u1#u2) {
+    background: var(--s-card) !important; border: 1px solid var(--s-line2) !important; box-shadow: none !important; border-radius: 9px !important; color: var(--s-t) !important; }
+html.ui-simple body :is(input, select, textarea):focus:not(#u0#u1#u2) { border-color: var(--s-or) !important; box-shadow: 0 0 0 3px rgba(249,115,22,.15) !important; outline: none !important; }
+/* thanh chọn 2 tab (Điện Thoại / Linh Kiện, Máy đã bán / Khách hàng...) */
+html.ui-simple body .seg:not(#u0#u1#u2) { background: var(--s-bg) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; border-radius: 11px !important; }
+html.ui-simple body .seg .seg-thumb:not(#u0#u1#u2) { background: var(--s-ink) !important; background-image: none !important; box-shadow: none !important; border: none !important; border-radius: 9px !important; }
+html.ui-simple body .seg .seg-thumb::before, html.ui-simple body .seg .seg-thumb::after { display: none !important; }
+html.ui-simple body .seg button:not(#u0#u1#u2) { color: var(--s-t2) !important; }
+html.ui-simple body .seg button.on:not(#u0#u1#u2), html.ui-simple body .seg button[aria-selected="true"]:not(#u0#u1#u2), html.ui-simple body .seg button.active:not(#u0#u1#u2) { color: var(--s-card) !important; }
+html.ui-simple body .seg button.on i:not(#u0#u1#u2) { color: var(--s-card) !important; }
+/* tab con Quản lý */
+html.ui-simple body .mg-subtabs:not(#u0#u1#u2) { background: var(--s-bg) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; border-radius: 11px !important; }
+html.ui-simple body .mg-sub.on:not(#u0#u1#u2) { background: var(--s-ink) !important; color: var(--s-card) !important; box-shadow: none !important; border: none !important; }
+html.ui-simple body .mg-sub.on *:not(#u0#u1#u2) { color: var(--s-card) !important; }
+/* cột trái: mục chức năng */
+html.ui-simple body #side-nav .nav-thumb:not(#u0#u1#u2), html.ui-simple body #mobile-nav .nav-thumb:not(#u0#u1#u2) { display: none !important; }
+html.ui-simple body #side-nav > button[id]:not(#u0#u1#u2) { background: transparent !important; box-shadow: none !important; border: none !important; color: var(--s-t2) !important; border-radius: 10px !important; }
+html.ui-simple body #side-nav > button[id]:hover:not(#u0#u1#u2) { background: var(--s-bg) !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id]:not(#u0#u1#u2) { background: var(--s-ink) !important; color: var(--s-card) !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-label:not(#u0#u1#u2) { color: var(--s-card) !important; }
+html.ui-simple body #side-nav .nav-ico:not(#u0#u1#u2) { background: transparent !important; box-shadow: none !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-ico:not(#u0#u1#u2) { background: transparent !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-ico i:not(#u0#u1#u2) { color: var(--s-or) !important; }
+html.ui-simple body #side-nav .nav-count:not(#u0#u1#u2) { background: var(--s-bg) !important; color: var(--s-t2) !important; border: 1px solid var(--s-line); }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-count:not(#u0#u1#u2) { background: rgba(255,255,255,.14) !important; color: var(--s-card) !important; border-color: transparent; }
+html.ui-simple.dark body #side-nav > button.pill-tab-active[id] .nav-count:not(#u0#u1#u2) { background: rgba(0,0,0,.12) !important; }
+/* thanh dưới điện thoại */
+html.ui-simple body #mobile-nav:not(#u0#u1#u2) { border-radius: 16px !important; }
+html.ui-simple body #mobile-nav button:not(#u0#u1#u2) { background: transparent !important; box-shadow: none !important; }
+html.ui-simple body #mobile-nav button.pill-tab-active:not(#u0#u1#u2), html.ui-simple body #mobile-nav button.mnav-active:not(#u0#u1#u2) { background: var(--s-ink) !important; color: var(--s-card) !important; border-radius: 12px !important; }
+html.ui-simple body #mobile-nav button.pill-tab-active *:not(#u0#u1#u2), html.ui-simple body #mobile-nav button.mnav-active *:not(#u0#u1#u2) { color: var(--s-card) !important; }
+html.ui-simple body #mobile-nav button.pill-tab-active i:not(#u0#u1#u2) { color: var(--s-or) !important; }
+/* nút tròn chuông / giao diện / avatar / thu gọn */
+html.ui-simple body :is(.side-tools > button, .side-av-btn, .side-collapse-fab, header .theme-btn, #btn-notifications):not(#u0#u1#u2) { background: var(--s-card) !important; background-image: none !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; }
+/* nhãn, huy hiệu nhẹ hơn */
+html.ui-simple body main .page-icon:not(#u0#u1#u2) { background: var(--s-orbg) !important; box-shadow: none !important; border: none !important; }
+/* popup */
+html.ui-simple body .fixed.inset-0:not(.hidden):not(#u0#u1#u2) { background: rgba(20,18,16,.28) !important; animation: none !important; }
+html.ui-simple body :is(#notif-modal.notif-pop, #weather-modal.wx-side, #detail-modal.dt-anchor, #profile-modal.prof-pop, #sell-modal.anc-pop, #hold-modal.anc-pop, #confirm-delete-modal.cf-pop, #confirm-cancel-order-modal.cf-pop):not(.x):not(#u0#u1#u2) { background: rgba(20,18,16,.18) !important; }
+html.ui-simple body .fixed.inset-0 > div:not(#u0#u1#u2), html.ui-simple body .fixed.inset-0 > div > div.bg-white:not(#u0#u1#u2) {
+    background: var(--s-card) !important; background-image: none !important; border: 1px solid var(--s-line) !important; border-radius: 14px !important;
+    box-shadow: 0 14px 34px -14px rgba(31,27,24,.28) !important; }
+html.ui-simple body .fixed.inset-0 > div .mh-grad:not(#u0#u1#u2), html.ui-simple body .fixed.inset-0 > div > div[class*="bg-gradient"]:first-child:not(#u0#u1#u2) { background: var(--s-card) !important; background-image: none !important; color: var(--s-t) !important; border-bottom: 1px solid var(--s-line) !important; }
+html.ui-simple body .fixed.inset-0 > div .mh-grad *:not(#u0#u1#u2), html.ui-simple body .fixed.inset-0 > div > div[class*="bg-gradient"]:first-child *:not(#u0#u1#u2) { color: var(--s-t) !important; }
+html.ui-simple body .fixed.inset-0 > div .mh-grad .bg-white\/20:not(#u0#u1#u2) { background: var(--s-orbg) !important; color: var(--s-or) !important; }
+html.ui-simple body .fixed.inset-0 > div :is(.bg-slate-50, [class*="bg-slate-50/"], .bg-slate-100):not(button):not(input):not(#u0#u1#u2) { background: var(--s-bg) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; }
+html.ui-simple body .fixed.inset-0 > div button:not([class*="bg-gradient"]):not([class*="-500"]):not([class*="-600"]):not(.btn-sell):not(#u0#u1#u2) { box-shadow: none !important; background-image: none !important; }
+html.ui-simple body :is(.cf-box, #theme-menu, .gsel-menu):not(#u0#u1#u2) { background: var(--s-card) !important; background-image: none !important; border: 1px solid var(--s-line) !important; box-shadow: 0 14px 34px -14px rgba(31,27,24,.28) !important; border-radius: 14px !important; }
+html.ui-simple .cf-wrap:not(#u0#u1#u2) { background: rgba(20,18,16,.18) !important; }
+html.ui-simple #pop-dim:not(#u0#u1#u2) { background: rgba(20,18,16,.12) !important; }
+html.ui-simple body .gsel-opt.sel:not(#u0#u1#u2) { background: var(--s-orbg) !important; color: var(--s-t) !important; }
+html.ui-simple .tm-glass-grp, html.ui-simple .tm-solid { display: none !important; }
+/* thẻ tiền / banner thu nhập: phẳng */
+html.ui-simple body main [class*="bg-gradient"]:not(button):not(a):not(.seg-thumb):not(#u0#u1#u2) { background: var(--s-card) !important; background-image: none !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; color: var(--s-t) !important; }
+html.ui-simple body main [class*="bg-gradient"]:not(button):not(a) :is(p, span, h3, h4, div, i):not([class*="text-emerald"]):not([class*="text-rose"]):not([class*="text-amber"]):not(#u0#u1#u2) { color: var(--s-t) !important; }
+html.ui-simple body main [class*="bg-gradient"]:not(button):not(a) [class*="opacity"]:not(#u0#u1#u2) { color: var(--s-t2) !important; }
+/* chữ phụ */
+html.ui-simple body main .text-slate-400:not(#u0#u1#u2), html.ui-simple body main .text-slate-500:not(#u0#u1#u2) { color: var(--s-t2) !important; }
+html.ui-simple.dark body main :is(.text-slate-800, .text-slate-900, .text-slate-700):not(#u0#u1#u2) { color: var(--s-t) !important; }
+html.ui-simple.dark body :is(aside, main, .fixed.inset-0) :is(.bg-white, .bg-slate-50):not(#u0#u1#u2):not(button):not(input) { background-color: var(--s-card) !important; }
+
+html.ui-simple body .btn-grad:not(#u0#u1#u2), html.ui-simple body form button[type=submit].btn-grad:not(#u0#u1#u2) { background: var(--s-or) !important; background-image: none !important; color: #fff !important; border: 1px solid var(--s-or) !important; box-shadow: none !important; }
+html.ui-simple body .btn-grad *:not(#u0#u1#u2) { color: #fff !important; }
+html.ui-simple body .btn-grad:hover:not(#u0#u1#u2) { background: var(--s-or2) !important; }
+html.ui-simple body #mobile-nav button.mnav-btn.active:not(#u0#u1#u2) { background: var(--s-ink) !important; background-image: none !important; color: var(--s-card) !important; box-shadow: none !important; border-radius: 12px !important; }
+html.ui-simple body #mobile-nav button.mnav-btn.active span:not(#u0#u1#u2) { color: var(--s-card) !important; }
+html.ui-simple body #mobile-nav button.mnav-btn.active i:not(#u0#u1#u2) { color: var(--s-or) !important; }
+html.ui-simple body main [class*="shadow"]:not(button):not(#u0#u1#u2) { box-shadow: none !important; }
+
+html.ui-simple body #mobile-nav button.mnav-btn.active *:not(i):not(#u0#u1#u2) { color: var(--s-card) !important; -webkit-text-fill-color: var(--s-card) !important; }
+html.ui-simple body #mobile-nav button.mnav-btn.active:not(#u0#u1#u2) { -webkit-text-fill-color: var(--s-card) !important; }
+
+html body div#theme-menu#theme-menu { max-height: min(560px, calc(100vh - 24px)) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -12444,7 +12560,13 @@ window.openThemeMenu = function (btn) {
         return '<button type="button" data-m="' + o[0] + '" class="gsel-opt' + (o[0] === m ? ' sel' : '') + '">' +
             '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid ' + o[1] + ' w-4 text-center tm-ic tm-' + o[0] + '"></i>' +
             '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
-    }).join('') + '<div class="gsel-group">Hiệu ứng</div>' +
+    }).join('') + '<div class="gsel-group">Kiểu giao diện</div>' +
+        [['glass', 'fa-wand-magic-sparkles', 'Liquid Glass', 'Kính mờ, nhiều màu sắc'], ['simple', 'fa-square', 'Đơn giản', 'Nền trắng, viền mảnh, nhẹ máy']].map(function (o) {
+            var cur = document.documentElement.classList.contains('ui-simple') ? 'simple' : 'glass';
+            return '<button type="button" data-style="' + o[0] + '" class="gsel-opt' + (o[0] === cur ? ' sel' : '') + '">' +
+                '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-' + (o[0] === 'simple' ? 'regular' : 'solid') + ' ' + o[1] + ' w-4 text-center tm-ic" style="color:' + (o[0] === 'simple' ? '#f97316' : '#8b5cf6') + '"></i>' +
+                '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
+        }).join('') + '<div class="gsel-group">Hiệu ứng</div>' +
         '<button type="button" data-snow="1" class="gsel-opt snow-opt"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-regular fa-snowflake w-4 text-center tm-ic" style="color:#38bdf8"></i>' +
         '<span class="min-w-0"><span class="block leading-tight">Tuyết rơi</span><span class="tm-sub block">Mừng Giáng sinh &amp; Năm mới</span></span></span>' +
         '<span class="snow-sw' + (window.snowOn && window.snowOn() ? ' on' : '') + '"><span></span></span></button>';
@@ -12453,6 +12575,8 @@ window.openThemeMenu = function (btn) {
     var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
     menu.style.left = left + 'px'; menu.style.top = (r.bottom + 8) + 'px'; menu.style.width = w + 'px';
     menu.addEventListener('click', function (e) {
+        var st = e.target.closest('[data-style]');
+        if (st) { window.setUiStyle && window.setUiStyle(st.getAttribute('data-style')); menu.remove(); return; }
         var sb = e.target.closest('[data-snow]');
         if (sb) { var on = window.toggleSnow ? window.toggleSnow() : false; var sw = sb.querySelector('.snow-sw'); if (sw) sw.classList.toggle('on', on); return; }
         var b = e.target.closest('[data-m]'); if (!b) return;
@@ -12596,7 +12720,17 @@ window.openThemeMenu = function (btn) {
     /* ---- "Giảm trong suốt" ---- */
     window.setGlassSolid = function (on) {
         try { localStorage.setItem('aistore-glass', on ? 'solid' : 'glass'); } catch (e) {}
-        root.classList.toggle('lg-solid', !!on); schedule();
+        root.classList.toggle('lg-solid', !!on || root.classList.contains('ui-simple')); schedule();
+    };
+    /* ---- Kiểu giao diện: Liquid Glass / Đơn giản ---- */
+    window.setUiStyle = function (style) {
+        var simple = style === 'simple';
+        try { localStorage.setItem('aistore-style', simple ? 'simple' : 'glass'); } catch (e) {}
+        root.classList.toggle('ui-simple', simple);
+        var glassSolid = false; try { glassSolid = localStorage.getItem('aistore-glass') === 'solid'; } catch (e) {}
+        root.classList.toggle('lg-solid', simple || glassSolid);
+        schedule();
+        setTimeout(function () { window.resetNavThumbs && window.resetNavThumbs(); }, 60);
     };
 
     function init() {
@@ -12623,7 +12757,7 @@ window.openThemeMenu = function (btn) {
         var menu = document.getElementById('theme-menu'); if (!menu) return;
         var on = document.documentElement.classList.contains('lg-solid');
         var wrap = document.createElement('div');
-        wrap.innerHTML = '<div class="gsel-group">Hiệu ứng kính</div>' +
+        wrap.innerHTML = '<div class="gsel-group tm-glass-grp">Hiệu ứng kính</div>' +
             '<button type="button" class="gsel-opt tm-solid' + (on ? ' on' : '') + '">' +
             '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-droplet-slash w-4 text-center"></i>' +
             '<span class="min-w-0"><span class="block leading-tight">Giảm trong suốt</span><span class="tm-sub block">Kính thành nền đặc, dễ đọc hơn</span></span></span>' +
