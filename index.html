@@ -3786,6 +3786,18 @@ html.ui-simple body :is(.seg, #side-nav, #mobile-nav, .mg-subtabs) button:not(#u
     html body main .seg-cap .cap-filters select[id$="sort"], html body main .seg-cap .cap-filters select:last-of-type { flex: 1.45 1 0 !important; }
     html body main .seg-cap .cap-filters select:not(:last-of-type) { flex: 0.9 1 0 !important; }
 }
+
+/* ===== Hiệu ứng sự kiện ===== */
+#fx-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 45; }
+#fx-moon { position: fixed; top: -70px; right: -60px; width: 230px; height: 230px; border-radius: 50%; pointer-events: none; z-index: 44;
+  background: radial-gradient(circle at 42% 42%, rgba(255,248,214,.95) 0 24%, rgba(255,226,140,.55) 34%, rgba(255,205,100,.18) 52%, rgba(255,200,90,0) 70%);
+  animation: fxMoon 6s ease-in-out infinite alternate; }
+html.dark #fx-moon { background: radial-gradient(circle at 42% 42%, rgba(255,246,205,.95) 0 24%, rgba(255,214,120,.45) 34%, rgba(255,190,80,.14) 52%, rgba(255,190,80,0) 70%); }
+@keyframes fxMoon { from { opacity: .75; transform: scale(.97); } to { opacity: 1; transform: scale(1.03); } }
+@media (max-width: 767px) { #fx-moon { width: 170px; height: 170px; top: -55px; right: -50px; } }
+html.fx-halloween .nav-count, html.fx-halloween .navc, html.fx-halloween [id^="navc-"], html.fx-halloween .badge-hot { animation: fxNeon 3.2s steps(1, end) infinite; }
+@keyframes fxNeon { 0%,100% { filter: none; } 4% { filter: brightness(1.6) drop-shadow(0 0 5px #a855f7); } 6% { filter: brightness(.7); } 8% { filter: brightness(1.5) drop-shadow(0 0 6px #f97316); } 12% { filter: none; } 61% { filter: brightness(1.4) drop-shadow(0 0 5px #22d3ee); } 63% { filter: none; } }
+@media (prefers-reduced-motion: reduce) { #fx-moon, html.fx-halloween [id^="navc-"] { animation: none !important; } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -11945,6 +11957,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap,
                      canChi: CAN[(lunarYear + 6) % 10] + ' ' + CHI[(lunarYear + 8) % 12] };
         }
+        window.amLich = amLich;
 
 
         function nowParts() {
@@ -12581,9 +12594,10 @@ window.openThemeMenu = function (btn) {
                 '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-' + (o[0] === 'simple' ? 'regular' : 'solid') + ' ' + o[1] + ' w-4 text-center tm-ic" style="color:' + (o[0] === 'simple' ? '#f97316' : '#8b5cf6') + '"></i>' +
                 '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
         }).join('') + '<div class="gsel-group">Hiệu ứng</div>' +
-        '<button type="button" data-snow="1" class="gsel-opt snow-opt"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-regular fa-snowflake w-4 text-center tm-ic" style="color:#38bdf8"></i>' +
-        '<span class="min-w-0"><span class="block leading-tight">Tuyết rơi</span><span class="tm-sub block">Mừng Giáng sinh &amp; Năm mới</span></span></span>' +
-        '<span class="snow-sw' + (window.snowOn && window.snowOn() ? ' on' : '') + '"><span></span></span></button>';
+        (function () { var ev = window.fxEventToday ? window.fxEventToday() : null, nm = ev ? window.fxEventName(ev) : '';
+        return '<button type="button" data-fx="1" class="gsel-opt snow-opt"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-wand-sparkles w-4 text-center tm-ic" style="color:#f59e0b"></i>' +
+        '<span class="min-w-0"><span class="block leading-tight">Hiệu ứng sự kiện</span><span class="tm-sub block">' + (nm ? 'Đang diễn ra: ' + nm : 'Tự bật theo ngày lễ, Tết') + '</span></span></span>' +
+        '<span class="snow-sw' + (window.fxOn && window.fxOn() ? ' on' : '') + '"><span></span></span></button>'; })();
     document.body.appendChild(menu);
     var r = btn.getBoundingClientRect(), w = Math.max(220, menu.offsetWidth);
     var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
@@ -12591,8 +12605,8 @@ window.openThemeMenu = function (btn) {
     menu.addEventListener('click', function (e) {
         var st = e.target.closest('[data-style]');
         if (st) { window.setUiStyle && window.setUiStyle(st.getAttribute('data-style')); menu.remove(); return; }
-        var sb = e.target.closest('[data-snow]');
-        if (sb) { var on = window.toggleSnow ? window.toggleSnow() : false; var sw = sb.querySelector('.snow-sw'); if (sw) sw.classList.toggle('on', on); return; }
+        var sb = e.target.closest('[data-fx]');
+        if (sb) { var on = window.toggleFx ? window.toggleFx() : false; var sw = sb.querySelector('.snow-sw'); if (sw) sw.classList.toggle('on', on); return; }
         var b = e.target.closest('[data-m]'); if (!b) return;
         setThemeMode(b.getAttribute('data-m')); menu.remove();
     });
@@ -13032,107 +13046,242 @@ window.toggleSideMini = function () {
 </script>
 
 <script>
-/* ===== Tuyết rơi mừng Giáng sinh & Năm mới (nhẹ: 1 canvas, ~30 khung hình/giây, tự dừng khi ẩn tab) ===== */
+/* ===== HIỆU ỨNG SỰ KIỆN QUANH NĂM: tự bật đúng dịp (dương lịch + âm lịch), 1 công tắc bật/tắt =====
+   Nhẹ máy: 1 canvas, ~30 khung hình/giây, hình vẽ sẵn 1 lần, tự dừng khi ẩn tab. */
 (function () {
-    var KEY = 'aistore_snow';
-    function seasonDefault() { var d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return (m === 12) || (m === 1 && day <= 15); }
+    var KEY = 'aistore_fx';
+    var root = document.documentElement;
     function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
-    window.snowOn = function () { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === null ? (seasonDefault() && !reduced()) : v === '1'; };
-    var cv = null, ctx = null, flakes = [], raf = 0, last = 0, W = 0, H = 0, dpr = 1, sprites = [];
-    // 2 bộ hình: nền tối (tuyết trắng) và nền sáng (tuyết trắng viền xanh đậm hơn để nhìn rõ)
-    function makeSet(light) {
-        var set = [];
-        for (var k = 0; k < 2; k++) {
-            var c = document.createElement('canvas'), s = 32; c.width = c.height = s;
-            var g = c.getContext('2d'), gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-            if (light) {
-                gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.42, 'rgba(255,255,255,1)');
-                gr.addColorStop(0.62, k ? 'rgba(96,140,215,.75)' : 'rgba(120,160,225,.7)'); gr.addColorStop(1, 'rgba(120,160,225,0)');
-            } else {
-                gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.95)');
-                gr.addColorStop(0.75, k ? 'rgba(186,214,255,.55)' : 'rgba(210,225,255,.45)'); gr.addColorStop(1, 'rgba(200,220,255,0)');
-            }
-            g.fillStyle = gr; g.beginPath(); g.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2); g.fill();
-            set.push(c);
-        }
-        var c2 = document.createElement('canvas'), S = 48; c2.width = c2.height = S;
-        var g2 = c2.getContext('2d'); g2.translate(S / 2, S / 2); g2.lineCap = 'round';
-        g2.strokeStyle = light ? 'rgba(80,125,205,.8)' : 'rgba(160,195,245,.55)'; g2.lineWidth = light ? 6 : 5; drawFlake(g2, S);
-        g2.strokeStyle = '#ffffff'; g2.lineWidth = 2.4; drawFlake(g2, S);
-        set.push(c2);
-        return set;
+    window.fxOn = function () { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === null ? !reduced() : v === '1'; };
+
+    var NAMES = { tet: 'Tết Nguyên đán', newyear: 'Tết Dương lịch', christmas: 'Giáng sinh', midautumn: 'Tết Trung thu',
+        valentine: 'Lễ Tình nhân', women: 'Ngày Phụ nữ', halloween: 'Halloween', national: 'Quốc khánh 2/9' };
+    // Xác định sự kiện hôm nay
+    function eventToday(d) {
+        d = d || new Date();
+        var m = d.getMonth() + 1, day = d.getDate(), y = d.getFullYear(), L = null;
+        try { L = window.amLich ? window.amLich(day, m, y) : null; } catch (e) {}
+        if (L && !L.leap && ((L.month === 12 && L.day >= 24) || (L.month === 1 && L.day <= 6))) return 'tet';
+        if ((m === 12 && day === 31) || (m === 1 && day === 1)) return 'newyear';
+        if (L && !L.leap && L.month === 8 && L.day >= 12 && L.day <= 15) return 'midautumn';
+        if (m === 2 && day === 14) return 'valentine';
+        if ((m === 3 && day === 8) || (m === 10 && day === 20)) return 'women';
+        if (m === 10 && day === 31) return 'halloween';
+        if (m === 9 && day === 2) return 'national';
+        if (m === 12 && day >= 15 && day <= 30) return 'christmas';
+        return null;
     }
-    var setDark = null, setLight = null;
-    function makeSprites() { setDark = makeSet(false); setLight = makeSet(true); sprites = setDark; }
-    function drawFlake(g, S) {
-        var R = S / 2 - 4;
-        for (var i = 0; i < 6; i++) {
-            g.save(); g.rotate(i * Math.PI / 3);
-            g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
-            g.moveTo(0, -R * 0.55); g.lineTo(-R * 0.22, -R * 0.75); g.moveTo(0, -R * 0.55); g.lineTo(R * 0.22, -R * 0.75);
-            g.stroke(); g.restore();
-        }
+    window.fxEventToday = function (d) { return eventToday(d); };
+    window.fxEventName = function (k) { return NAMES[k || eventToday()] || ''; };
+
+    /* ---------- hình vẽ sẵn ---------- */
+    function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h || w; return c; }
+    function glowDot(col, s) { var c = cv(s), g = c.getContext('2d'), r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+        r.addColorStop(0, '#fff'); r.addColorStop(0.25, col); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, s, s); return c; }
+    function snowSprite(light) { var c = cv(32), g = c.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+        r.addColorStop(0, '#fff'); r.addColorStop(0.45, 'rgba(255,255,255,.97)'); r.addColorStop(0.68, light ? 'rgba(96,140,215,.7)' : 'rgba(200,220,255,.45)'); r.addColorStop(1, 'rgba(200,220,255,0)');
+        g.fillStyle = r; g.beginPath(); g.arc(16, 16, 16, 0, 7); g.fill(); return c; }
+    function flower(petal, center, n, s) { // hoa 5 cánh (mai / đào / anh đào)
+        var c = cv(s), g = c.getContext('2d'); g.translate(s / 2, s / 2);
+        for (var i = 0; i < n; i++) { g.save(); g.rotate(i * Math.PI * 2 / n); g.beginPath(); g.ellipse(0, -s * 0.24, s * 0.15, s * 0.24, 0, 0, 7);
+            var gr = g.createLinearGradient(0, -s * 0.48, 0, 0); gr.addColorStop(0, petal[0]); gr.addColorStop(1, petal[1]); g.fillStyle = gr; g.fill(); g.restore(); }
+        g.beginPath(); g.arc(0, 0, s * 0.08, 0, 7); g.fillStyle = center; g.fill(); return c; }
+    function petalSprite(c1, c2, s) { var c = cv(s), g = c.getContext('2d'); g.translate(s / 2, s / 2); g.beginPath();
+        g.moveTo(0, -s * 0.45); g.bezierCurveTo(s * 0.42, -s * 0.25, s * 0.32, s * 0.35, 0, s * 0.45); g.bezierCurveTo(-s * 0.32, s * 0.35, -s * 0.42, -s * 0.25, 0, -s * 0.45);
+        var gr = g.createLinearGradient(0, -s / 2, 0, s / 2); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fill(); return c; }
+    function heartSprite(col, s) { var c = cv(s), g = c.getContext('2d'); g.translate(s / 2, s / 2); g.shadowColor = col; g.shadowBlur = s * 0.22;
+        var k = s * 0.27; g.beginPath(); g.moveTo(0, k * 0.9); g.bezierCurveTo(-k * 1.6, -k * 0.2, -k * 0.7, -k * 1.5, 0, -k * 0.55); g.bezierCurveTo(k * 0.7, -k * 1.5, k * 1.6, -k * 0.2, 0, k * 0.9);
+        g.fillStyle = col; g.fill(); return c; }
+    function lanternSprite(col, s) { var c = cv(s, s * 1.5), g = c.getContext('2d'), w = s, h = s * 1.5;
+        var glow = g.createRadialGradient(w / 2, h * 0.52, 0, w / 2, h * 0.52, w * 0.62); glow.addColorStop(0, 'rgba(255,200,90,.55)'); glow.addColorStop(1, 'rgba(255,170,60,0)');
+        g.fillStyle = glow; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#7a3b12'; g.fillRect(w * 0.36, h * 0.18, w * 0.28, h * 0.05); g.fillRect(w * 0.36, h * 0.8, w * 0.28, h * 0.05);
+        var b = g.createRadialGradient(w * 0.45, h * 0.45, 2, w / 2, h * 0.52, w * 0.36); b.addColorStop(0, '#fff1b8'); b.addColorStop(0.5, col); b.addColorStop(1, '#9c1d0d');
+        g.beginPath(); g.ellipse(w / 2, h * 0.52, w * 0.3, h * 0.29, 0, 0, 7); g.fillStyle = b; g.fill();
+        g.strokeStyle = 'rgba(120,30,10,.35)'; g.lineWidth = 1; for (var i = -1; i <= 1; i++) { g.beginPath(); g.ellipse(w / 2, h * 0.52, w * 0.3 * Math.abs(i * 0.55 + (i ? 0 : 0.0001)), h * 0.29, 0, 0, 7); g.stroke(); }
+        g.strokeStyle = '#e8a33a'; g.beginPath(); g.moveTo(w / 2, h * 0.85); g.lineTo(w / 2, h * 0.97); g.stroke();
+        g.strokeStyle = 'rgba(90,50,20,.6)'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h * 0.18); g.stroke(); return c; }
+    function batSprite(s) { var c = cv(s, s * 0.55), g = c.getContext('2d'), w = s, h = s * 0.55; g.fillStyle = '#1b1426';
+        g.beginPath(); g.moveTo(w / 2, h * 0.35); g.quadraticCurveTo(w * 0.3, 0, 0, h * 0.25); g.quadraticCurveTo(w * 0.12, h * 0.45, w * 0.08, h * 0.7);
+        g.quadraticCurveTo(w * 0.22, h * 0.5, w * 0.3, h * 0.72); g.quadraticCurveTo(w * 0.38, h * 0.52, w / 2, h * 0.8); g.quadraticCurveTo(w * 0.62, h * 0.52, w * 0.7, h * 0.72);
+        g.quadraticCurveTo(w * 0.78, h * 0.5, w * 0.92, h * 0.7); g.quadraticCurveTo(w * 0.88, h * 0.45, w, h * 0.25); g.quadraticCurveTo(w * 0.7, 0, w / 2, h * 0.35); g.fill(); return c; }
+    function leafSprite(c1, s) { var c = cv(s), g = c.getContext('2d'); g.translate(s / 2, s / 2); g.rotate(0.6); g.beginPath(); g.ellipse(0, 0, s * 0.18, s * 0.42, 0, 0, 7);
+        g.fillStyle = c1; g.fill(); g.strokeStyle = 'rgba(80,40,10,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -s * 0.4); g.lineTo(0, s * 0.45); g.stroke(); return c; }
+    function fogSprite(s) { var c = cv(s, s / 2), g = c.getContext('2d'); g.translate(s / 2, s / 4); g.scale(2, 1); var r = g.createRadialGradient(0, 0, 0, 0, 0, s / 4);
+        r.addColorStop(0, 'rgba(175,165,200,.55)'); r.addColorStop(0.6, 'rgba(175,165,200,.25)'); r.addColorStop(1, 'rgba(175,165,200,0)'); g.fillStyle = r; g.beginPath(); g.arc(0, 0, s / 4, 0, 7); g.fill(); return c; }
+    var SP = null;
+    function sprites() {
+        if (SP) return SP;
+        SP = { snowD: snowSprite(false), snowL: snowSprite(true),
+            mai: flower(['#ffe27a', '#f5b400'], '#d97706', 5, 40), dao: flower(['#ffd1dc', '#f472a6'], '#be185d', 5, 40),
+            sakura: petalSprite('#ffe4ee', '#f9a8c9', 28), rose: petalSprite('#fb7185', '#be123c', 28),
+            heart: heartSprite('rgba(244,63,94,.9)', 40), heart2: heartSprite('rgba(236,72,153,.85)', 40),
+            lantR: lanternSprite('#f4511e', 44), lantO: lanternSprite('#ff9f1c', 44),
+            bat: batSprite(48), leafO: leafSprite('#d97706', 26), leafB: leafSprite('#92400e', 26), fog: fogSprite(420),
+            gold: glowDot('rgba(253,224,71,.9)', 16) };
+        return SP;
     }
-    function newFlake(top) {
-        var big = Math.random() < 0.12;
-        var r = big ? 7 + Math.random() * 6 : 1.4 + Math.random() * 3.2;
-        return { x: Math.random() * W, y: top ? -20 - Math.random() * H * 0.3 : Math.random() * H, r: r,
-            vy: (big ? 0.5 : 0.35) + r * 0.11 + Math.random() * 0.35, ph: Math.random() * 6.28, sw: 0.4 + Math.random() * 1.1,
-            sp: 0.008 + Math.random() * 0.012, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.02,
-            a: big ? 0.9 : 0.55 + Math.random() * 0.45, img: big ? 2 : (Math.random() < 0.5 ? 0 : 1) };
+
+    /* ---------- bộ máy ---------- */
+    var c = null, g = null, W = 0, H = 0, dpr = 1, raf = 0, last = 0, P = [], timers = [], scene = null, t0 = 0, mob = false;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function size() { dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; mob = W < 768;
+        c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    // pháo hoa
+    var FW = ['#ff4d4f', '#ffd23f', '#3ee6ff', '#b26bff', '#4ade80', '#ff8a3d', '#ff5fd2'];
+    function rocket() {
+        var x = rnd(W * 0.15, W * 0.85), ty = rnd(H * 0.14, H * 0.4);
+        P.push({ k: 'rk', x: x, y: H + 10, vx: rnd(-0.6, 0.6), vy: -(H - ty) / 38, ty: ty, col: FW[(Math.random() * FW.length) | 0] });
     }
-    function size() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        W = innerWidth; H = innerHeight;
-        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        var want = Math.round(Math.min(W < 768 ? 45 : 85, (W * H) / 15000));
-        while (flakes.length < want) flakes.push(newFlake(false));
-        flakes.length = want;
+    function burst(x, y, col) {
+        var n = mob ? 34 : 54, col2 = FW[(Math.random() * FW.length) | 0];
+        for (var i = 0; i < n; i++) { var a = (i / n) * Math.PI * 2 + rnd(-0.08, 0.08), sp = rnd(2.2, 4.6);
+            P.push({ k: 'sp', x: x, y: y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, dec: rnd(0.012, 0.02), col: i % 3 ? col : col2 }); }
     }
+    function fireworksShow(n, gap) { for (var i = 0; i < n; i++) later(400 + i * gap + rnd(0, gap * 0.5), rocket); }
+    // confetti / ruy băng
+    function confettiBurst(fromLeft) {
+        var n = mob ? 45 : 80, x = fromLeft ? -10 : W + 10, y = H * 0.85;
+        for (var i = 0; i < n; i++) { var a = fromLeft ? rnd(-1.35, -0.55) : rnd(-2.6, -1.8), sp = rnd(7, 14);
+            P.push({ k: 'cf', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rot: rnd(0, 6), vr: rnd(-0.25, 0.25), w: rnd(5, 9), h: rnd(9, 15),
+                col: Math.random() < 0.55 ? '#da251d' : '#ffcd00', life: 1, ph: rnd(0, 6) }); }
+        for (var j = 0; j < (mob ? 4 : 7); j++) P.push({ k: 'rb', x: x, y: y, vx: (fromLeft ? 1 : -1) * rnd(5, 9), vy: rnd(-13, -8), ph: rnd(0, 6), len: rnd(50, 90), col: j % 2 ? '#ffcd00' : '#da251d', life: 1 });
+    }
+    function spawnFall(kinds, top) { var k = kinds[(Math.random() * kinds.length) | 0], s = rnd(15, 27);
+        return { k: 'fall', img: k, x: rnd(-W * 0.1, W), y: top ? rnd(-H * 0.3, -20) : rnd(0, H), s: s, vy: rnd(0.55, 1.15), vx: rnd(0.25, 0.85), ph: rnd(0, 6), rot: rnd(0, 6), vr: rnd(-0.02, 0.02), a: rnd(0.7, 0.95) }; }
+
+    var SCENES = {
+        christmas: { init: function () { var n = mob ? 42 : 80; for (var i = 0; i < n; i++) P.push(snowF(false)); } },
+        newyear: { init: function () { fireworksShow(mob ? 5 : 7, 900); }, once: true },
+        tet: { init: function () { fireworksShow(mob ? 4 : 5, 1000); var n = mob ? 12 : 22; for (var i = 0; i < n; i++) P.push(spawnFall(['mai', 'mai', 'dao'], false)); }, refill: ['mai', 'mai', 'dao'] },
+        women: { init: function () { var n = mob ? 14 : 26; for (var i = 0; i < n; i++) P.push(spawnFall(['rose', 'sakura', 'sakura'], false)); this.gt = 900; }, refill: ['rose', 'sakura', 'sakura'] },
+        valentine: { init: function () { var n = mob ? 10 : 18; for (var i = 0; i < n; i++) P.push(heartP(false)); } },
+        midautumn: { init: function () { var n = mob ? 5 : 8; for (var i = 0; i < n; i++) P.push(lanternP(false)); moon(true); } },
+        halloween: { init: function () { for (var i = 0; i < (mob ? 4 : 7); i++) P.push({ k: 'fog', x: rnd(-300, W), y: H - rnd(90, 170), vx: rnd(0.15, 0.4) * (Math.random() < 0.5 ? -1 : 1), s: rnd(1.2, 2) });
+            root.classList.add('fx-halloween'); this.nb = 200; P.push(bat()); P.push(leaf()); } },
+        national: { init: function () { later(300, function () { confettiBurst(true); }); later(700, function () { confettiBurst(false); }); later(5200, function () { confettiBurst(Math.random() < 0.5); }); }, once: true }
+    };
+    function snowF(top) { var big = Math.random() < 0.1, r = big ? rnd(5, 8) : rnd(1.4, 4); return { k: 'snow', x: rnd(0, W), y: top ? rnd(-H * 0.3, -10) : rnd(0, H), r: r, vy: 0.35 + r * 0.11 + rnd(0, 0.35), ph: rnd(0, 6), sw: rnd(0.4, 1.4), sp: rnd(0.008, 0.02), a: rnd(0.55, 1) }; }
+    function heartP(bottom) { return { k: 'heart', x: rnd(0, W), y: bottom ? H + rnd(10, 120) : rnd(0, H), s: rnd(14, 30), vy: rnd(0.25, 0.55), ph: rnd(0, 6), a: rnd(0.35, 0.7), img: Math.random() < 0.5 ? 'heart' : 'heart2' }; }
+    function lanternP(bottom) { return { k: 'lant', x: rnd(W * 0.05, W * 0.95), y: bottom ? H + rnd(40, 200) : rnd(H * 0.15, H), s: rnd(30, 48), vy: rnd(0.18, 0.38), ph: rnd(0, 6), img: Math.random() < 0.5 ? 'lantR' : 'lantO', a: rnd(0.75, 0.95) }; }
+    function bat() { var l = Math.random() < 0.5; return { k: 'bat', x: l ? -60 : W + 60, y: rnd(H * 0.1, H * 0.55), vx: (l ? 1 : -1) * rnd(2.2, 3.6), ph: rnd(0, 6), s: rnd(34, 54) }; }
+    function leaf() { var l = Math.random() < 0.5; return { k: 'leaf', x: l ? -30 : W + 30, y: rnd(H * 0.45, H * 0.92), vx: (l ? 1 : -1) * rnd(1.5, 2.8), ph: rnd(0, 6), rot: rnd(0, 6), s: rnd(16, 24), img: Math.random() < 0.5 ? 'leafO' : 'leafB' }; }
+    function goldSweep() { var y0 = rnd(H * 0.1, H * 0.6); for (var i = 0; i < (mob ? 14 : 24); i++) P.push({ k: 'gold', x: -40 - i * 18 + rnd(-10, 10), y: y0 + i * 6 + rnd(-14, 14), vx: rnd(4, 5.5), vy: rnd(1.2, 2), life: 1, s: rnd(5, 11) }); }
+    function moon(on) {
+        var m = document.getElementById('fx-moon');
+        if (!on) { if (m) m.remove(); return; }
+        if (m) return; m = document.createElement('div'); m.id = 'fx-moon'; m.setAttribute('aria-hidden', 'true'); document.body.appendChild(m);
+    }
+
     function frame(t) {
         raf = requestAnimationFrame(frame);
-        if (t - last < 33) return; // ~30 khung hình/giây cho nhẹ máy
-        var dt = Math.min(3, (t - last) / 16.7); last = t;
-        ctx.clearRect(0, 0, W, H);
-        sprites = document.documentElement.classList.contains('dark') ? setDark : setLight;
-        for (var i = 0; i < flakes.length; i++) {
-            var f = flakes[i];
-            f.ph += f.sp * dt; f.y += f.vy * dt; f.x += Math.sin(f.ph) * f.sw * 0.5 * dt; f.rot += f.vr * dt;
-            if (f.y - f.r > H) { flakes[i] = newFlake(true); continue; }
-            if (f.x < -20) f.x = W + 10; else if (f.x > W + 20) f.x = -10;
-            var d = f.r * 2;
-            ctx.globalAlpha = f.a;
-            if (f.img === 2) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(sprites[2], -f.r, -f.r, d, d); ctx.restore(); }
-            else ctx.drawImage(sprites[f.img], f.x - f.r, f.y - f.r, d, d);
+        if (t - last < 33) return;
+        var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
+        var S = sprites(), dark = root.classList.contains('dark'), el = t - t0;
+        g.clearRect(0, 0, W, H);
+        // sinh thêm theo cảnh
+        if (scene === 'halloween') { var sc = SCENES.halloween; sc.nb -= 33; if (sc.nb <= 0) { P.push(Math.random() < 0.55 ? bat() : leaf()); sc.nb = rnd(1600, 3400); } }
+        if (scene === 'women') { var sw = SCENES.women; sw.gt -= 33; if (sw.gt <= 0) { goldSweep(); sw.gt = rnd(7000, 11000); } }
+        for (var i = P.length - 1; i >= 0; i--) {
+            var p = P[i], dead = false;
+            switch (p.k) {
+                case 'snow':
+                    p.ph += p.sp * dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sw * 0.5 * dt;
+                    if (p.y - p.r > H) { P[i] = snowF(true); break; }
+                    g.globalAlpha = p.a; g.drawImage(dark ? S.snowD : S.snowL, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); break;
+                case 'fall':
+                    p.ph += 0.02 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * 0.6) * dt; p.rot += p.vr * dt;
+                    if (p.y > H + 30 || p.x > W + 40) { P[i] = spawnFall(SCENES[scene].refill, true); break; }
+                    g.globalAlpha = p.a; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, 0.75 + Math.sin(p.ph * 2) * 0.25); g.drawImage(S[p.img], -p.s / 2, -p.s / 2, p.s, p.s); g.restore(); break;
+                case 'heart':
+                    p.ph += 0.015 * dt; p.y -= p.vy * dt; p.x += Math.sin(p.ph) * 0.35 * dt;
+                    if (p.y < -40) { P[i] = heartP(true); break; }
+                    g.globalAlpha = p.a * (0.75 + Math.sin(p.ph * 3) * 0.25); g.drawImage(S[p.img], p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); break;
+                case 'lant':
+                    p.ph += 0.012 * dt; p.y -= p.vy * dt; p.x += Math.sin(p.ph) * 0.3 * dt;
+                    if (p.y < -p.s * 1.6) { P[i] = lanternP(true); break; }
+                    g.globalAlpha = p.a * (0.85 + Math.sin(p.ph * 4) * 0.15); g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.ph) * 0.08); g.drawImage(S[p.img], -p.s / 2, -p.s * 0.75, p.s, p.s * 1.5); g.restore(); break;
+                case 'fog':
+                    p.x += p.vx * dt; if (p.x > W + 100) p.x = -420 * p.s; if (p.x < -420 * p.s - 100) p.x = W;
+                    g.globalAlpha = dark ? 0.9 : 0.75; g.drawImage(S.fog, p.x, p.y, 420 * p.s, 210 * p.s); break;
+                case 'bat':
+                    p.ph += 0.35 * dt; p.x += p.vx * dt; p.y += Math.sin(p.ph * 0.25) * 0.8 * dt;
+                    if (p.x < -80 || p.x > W + 80) { dead = true; break; }
+                    g.globalAlpha = dark ? 0.85 : 0.7; g.save(); g.translate(p.x, p.y); g.scale(p.vx < 0 ? -1 : 1, 0.55 + Math.abs(Math.sin(p.ph)) * 0.6); g.drawImage(S.bat, -p.s / 2, -p.s * 0.27, p.s, p.s * 0.55); g.restore(); break;
+                case 'leaf':
+                    p.ph += 0.05 * dt; p.x += p.vx * dt; p.y += Math.sin(p.ph) * 0.9 * dt + 0.25 * dt; p.rot += 0.04 * dt;
+                    if (p.x < -40 || p.x > W + 40 || p.y > H + 30) { dead = true; break; }
+                    g.globalAlpha = 0.85; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.drawImage(S[p.img], -p.s / 2, -p.s / 2, p.s, p.s); g.restore(); break;
+                case 'gold':
+                    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= 0.012 * dt;
+                    if (p.life <= 0 || p.x > W + 40) { dead = true; break; }
+                    g.globalAlpha = Math.max(0, p.life) * (0.6 + Math.random() * 0.4); g.drawImage(S.gold, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); break;
+                case 'rk':
+                    p.x += p.vx * dt; p.y += p.vy * dt; p.vy *= Math.pow(0.985, dt);
+                    g.globalAlpha = 1; g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(p.x, p.y, 2, 0, 7); g.fill();
+                    g.globalAlpha = 0.4; g.fillRect(p.x - 0.8, p.y, 1.6, 14);
+                    if (p.y <= p.ty || p.vy > -1.2) { burst(p.x, p.y, p.col); dead = true; } break;
+                case 'sp':
+                    p.px = p.x; p.py = p.y; p.vx *= Math.pow(0.975, dt); p.vy = p.vy * Math.pow(0.975, dt) + 0.045 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.dec * dt;
+                    if (p.life <= 0) { dead = true; break; }
+                    g.globalAlpha = Math.max(0, p.life); g.strokeStyle = p.col; g.lineWidth = 2; g.beginPath(); g.moveTo(p.px, p.py); g.lineTo(p.x, p.y); g.stroke();
+                    if (Math.random() < 0.15) { g.fillStyle = '#fff'; g.fillRect(p.x, p.y, 1.5, 1.5); } break;
+                case 'cf':
+                    p.vx *= Math.pow(0.97, dt); p.vy = p.vy * Math.pow(0.97, dt) + 0.22 * dt; p.x += (p.vx + Math.sin(p.ph += 0.1 * dt) * 0.6) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+                    if (p.y > H + 20) { dead = true; break; }
+                    g.globalAlpha = 0.95; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.ph * 2)); g.fillStyle = p.col; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); break;
+                case 'rb':
+                    p.vx *= Math.pow(0.97, dt); p.vy = p.vy * Math.pow(0.97, dt) + 0.2 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.ph += 0.15 * dt;
+                    if (p.y > H + p.len) { dead = true; break; }
+                    g.globalAlpha = 0.9; g.strokeStyle = p.col; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
+                    for (var s2 = 0; s2 <= 10; s2++) { var yy = p.y - s2 * p.len / 10, xx = p.x + Math.sin(p.ph + s2 * 0.9) * 7; s2 ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); break;
+            }
+            if (dead) P.splice(i, 1);
         }
-        ctx.globalAlpha = 1;
+        g.globalAlpha = 1;
+        // cảnh chỉ chạy một lần (pháo hoa, confetti): xong thì tự tắt cho nhẹ máy
+        if (SCENES[scene] && SCENES[scene].once && el > 2000 && !P.length && !pending()) stop(true);
     }
-    function start() {
-        if (cv) return;
-        cv = document.createElement('canvas'); cv.id = 'snow-layer'; cv.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(cv); ctx = cv.getContext('2d');
-        if (!sprites.length) makeSprites();
-        flakes = []; size(); last = 0; raf = requestAnimationFrame(frame);
+    function later(ms, fn) { var rec = { done: false }; rec.id = setTimeout(function () { rec.done = true; fn(); }, ms); timers.push(rec); }
+    function pending() { return timers.some(function (r) { return !r.done; }); }
+
+    function start(sc) {
+        stop();
+        if (!sc || !SCENES[sc]) return;
+        scene = sc;
+        c = document.createElement('canvas'); c.id = 'fx-layer'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); g = c.getContext('2d');
+        size(); P = []; timers = [];
+        t0 = performance.now(); last = 0;
+        SCENES[sc].init();
+        root.setAttribute('data-fx', sc);
+        raf = requestAnimationFrame(frame);
         window.addEventListener('resize', size);
     }
-    function stop() {
-        if (!cv) return;
+    function stop(keepFlags) {
         cancelAnimationFrame(raf); raf = 0; window.removeEventListener('resize', size);
-        cv.remove(); cv = null; ctx = null; flakes = [];
+        (timers || []).forEach(function (x) { clearTimeout(x.id); }); timers = [];
+        if (c) { c.remove(); c = null; g = null; } P = [];
+        if (!keepFlags) { moon(false); root.classList.remove('fx-halloween'); root.removeAttribute('data-fx'); scene = null; }
     }
-    window.toggleSnow = function () {
-        var on = !window.snowOn();
+    window.toggleFx = function () {
+        var on = !window.fxOn();
         try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
-        on ? start() : stop();
+        on ? start(eventToday()) : stop();
         return on;
     };
+    // xem thử một hiệu ứng: fxPreview('tet' | 'newyear' | 'christmas' | 'midautumn' | 'valentine' | 'women' | 'halloween' | 'national')
+    window.fxPreview = function (k) { start(k); };
     document.addEventListener('visibilitychange', function () {
-        if (!cv) return;
+        if (!c) return;
         if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
     });
-    function init() { if (window.snowOn()) start(); }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    function init() {
+        var q = (location.search.match(/[?&]fx=([a-z]+)/) || [])[1];
+        if (q) { start(q); return; }
+        if (window.fxOn()) start(eventToday());
+    }
+    if (document.readyState === 'complete') setTimeout(init, 300); else window.addEventListener('load', function () { setTimeout(init, 300); });
 })();
 </script>
 </body>
