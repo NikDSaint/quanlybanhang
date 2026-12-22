@@ -3774,6 +3774,11 @@ html.ui-simple body #mobile-nav button.mnav-btn.active *:not(i):not(#u0#u1#u2) {
 html.ui-simple body #mobile-nav button.mnav-btn.active:not(#u0#u1#u2) { -webkit-text-fill-color: var(--s-card) !important; }
 
 html body div#theme-menu#theme-menu { max-height: min(560px, calc(100vh - 24px)) !important; }
+
+/* Đơn giản: các nút nền nhạt đều có viền xám mảnh */
+html.ui-simple body :is(main, aside, header, .fixed.inset-0, .cf-box) button:is([class*="-50 "], [class$="-50"], [class*="-50/"], [class*="bg-slate-100"], [class*="bg-slate-200"], [class*="bg-white"], [class*="bg-gray-100"], .hold-btn, .ph-act, .side-quick, .ph-row-btn, .cf-no):not(.btn-hold):not(.btn-sell):not(.btn-grad):not([class*="bg-gradient"]):not(.seg-btn):not(.mg-sub):not(.ph-cell-copy):not(.ph-del):not(.gsel-opt):not(#u0#u1#u2) {
+    border: 1px solid var(--s-line2) !important; box-shadow: none !important; }
+html.ui-simple body :is(.seg, #side-nav, #mobile-nav, .mg-subtabs) button:not(#u0#u1#u2) { border: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
