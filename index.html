@@ -3649,6 +3649,15 @@ html body #ph-viewer > button.ph-v-x { position: absolute !important; top: 14px 
 @media (max-width: 639px) { #sponsor-body .sp-sum .text-sm { font-size: 12px; } #sponsor-body .sp-sum > div { padding: 8px; } #sponsor-body .sp-sum .text-\[10px\] { font-size: 9px; } }
 
 .ph-pending { position: absolute; left: 4px; bottom: 4px; width: 20px; height: 20px; border-radius: 6px; background: rgba(14,165,233,.9); color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+
+/* tuyết rơi */
+#snow-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 45; }
+html.dark #snow-layer { opacity: .9; }
+.snow-opt { justify-content: space-between !important; }
+.snow-sw { width: 34px; height: 20px; border-radius: 99px; background: #cbd5e1; position: relative; flex: none; transition: background .2s; }
+.snow-sw > span { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.snow-sw.on { background: #38bdf8; }
+.snow-sw.on > span { transform: translateX(14px); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -12435,12 +12444,17 @@ window.openThemeMenu = function (btn) {
         return '<button type="button" data-m="' + o[0] + '" class="gsel-opt' + (o[0] === m ? ' sel' : '') + '">' +
             '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid ' + o[1] + ' w-4 text-center tm-ic tm-' + o[0] + '"></i>' +
             '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
-    }).join('');
+    }).join('') + '<div class="gsel-group">Hiệu ứng</div>' +
+        '<button type="button" data-snow="1" class="gsel-opt snow-opt"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-regular fa-snowflake w-4 text-center tm-ic" style="color:#38bdf8"></i>' +
+        '<span class="min-w-0"><span class="block leading-tight">Tuyết rơi</span><span class="tm-sub block">Mừng Giáng sinh &amp; Năm mới</span></span></span>' +
+        '<span class="snow-sw' + (window.snowOn && window.snowOn() ? ' on' : '') + '"><span></span></span></button>';
     document.body.appendChild(menu);
     var r = btn.getBoundingClientRect(), w = Math.max(220, menu.offsetWidth);
     var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
     menu.style.left = left + 'px'; menu.style.top = (r.bottom + 8) + 'px'; menu.style.width = w + 'px';
     menu.addEventListener('click', function (e) {
+        var sb = e.target.closest('[data-snow]');
+        if (sb) { var on = window.toggleSnow ? window.toggleSnow() : false; var sw = sb.querySelector('.snow-sw'); if (sw) sw.classList.toggle('on', on); return; }
         var b = e.target.closest('[data-m]'); if (!b) return;
         setThemeMode(b.getAttribute('data-m')); menu.remove();
     });
@@ -12866,6 +12880,111 @@ window.toggleSideMini = function () {
     install();
     document.addEventListener('DOMContentLoaded', install);
     window.addEventListener('load', install);
+})();
+</script>
+
+<script>
+/* ===== Tuyết rơi mừng Giáng sinh & Năm mới (nhẹ: 1 canvas, ~30 khung hình/giây, tự dừng khi ẩn tab) ===== */
+(function () {
+    var KEY = 'aistore_snow';
+    function seasonDefault() { var d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return (m === 12) || (m === 1 && day <= 15); }
+    function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+    window.snowOn = function () { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === null ? (seasonDefault() && !reduced()) : v === '1'; };
+    var cv = null, ctx = null, flakes = [], raf = 0, last = 0, W = 0, H = 0, dpr = 1, sprites = [];
+    // 2 bộ hình: nền tối (tuyết trắng) và nền sáng (tuyết trắng viền xanh đậm hơn để nhìn rõ)
+    function makeSet(light) {
+        var set = [];
+        for (var k = 0; k < 2; k++) {
+            var c = document.createElement('canvas'), s = 32; c.width = c.height = s;
+            var g = c.getContext('2d'), gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+            if (light) {
+                gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.42, 'rgba(255,255,255,1)');
+                gr.addColorStop(0.62, k ? 'rgba(96,140,215,.75)' : 'rgba(120,160,225,.7)'); gr.addColorStop(1, 'rgba(120,160,225,0)');
+            } else {
+                gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.95)');
+                gr.addColorStop(0.75, k ? 'rgba(186,214,255,.55)' : 'rgba(210,225,255,.45)'); gr.addColorStop(1, 'rgba(200,220,255,0)');
+            }
+            g.fillStyle = gr; g.beginPath(); g.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2); g.fill();
+            set.push(c);
+        }
+        var c2 = document.createElement('canvas'), S = 48; c2.width = c2.height = S;
+        var g2 = c2.getContext('2d'); g2.translate(S / 2, S / 2); g2.lineCap = 'round';
+        g2.strokeStyle = light ? 'rgba(80,125,205,.8)' : 'rgba(160,195,245,.55)'; g2.lineWidth = light ? 6 : 5; drawFlake(g2, S);
+        g2.strokeStyle = '#ffffff'; g2.lineWidth = 2.4; drawFlake(g2, S);
+        set.push(c2);
+        return set;
+    }
+    var setDark = null, setLight = null;
+    function makeSprites() { setDark = makeSet(false); setLight = makeSet(true); sprites = setDark; }
+    function drawFlake(g, S) {
+        var R = S / 2 - 4;
+        for (var i = 0; i < 6; i++) {
+            g.save(); g.rotate(i * Math.PI / 3);
+            g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
+            g.moveTo(0, -R * 0.55); g.lineTo(-R * 0.22, -R * 0.75); g.moveTo(0, -R * 0.55); g.lineTo(R * 0.22, -R * 0.75);
+            g.stroke(); g.restore();
+        }
+    }
+    function newFlake(top) {
+        var big = Math.random() < 0.12;
+        var r = big ? 7 + Math.random() * 6 : 1.4 + Math.random() * 3.2;
+        return { x: Math.random() * W, y: top ? -20 - Math.random() * H * 0.3 : Math.random() * H, r: r,
+            vy: (big ? 0.5 : 0.35) + r * 0.11 + Math.random() * 0.35, ph: Math.random() * 6.28, sw: 0.4 + Math.random() * 1.1,
+            sp: 0.008 + Math.random() * 0.012, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.02,
+            a: big ? 0.9 : 0.55 + Math.random() * 0.45, img: big ? 2 : (Math.random() < 0.5 ? 0 : 1) };
+    }
+    function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = innerWidth; H = innerHeight;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var want = Math.round(Math.min(W < 768 ? 45 : 85, (W * H) / 15000));
+        while (flakes.length < want) flakes.push(newFlake(false));
+        flakes.length = want;
+    }
+    function frame(t) {
+        raf = requestAnimationFrame(frame);
+        if (t - last < 33) return; // ~30 khung hình/giây cho nhẹ máy
+        var dt = Math.min(3, (t - last) / 16.7); last = t;
+        ctx.clearRect(0, 0, W, H);
+        sprites = document.documentElement.classList.contains('dark') ? setDark : setLight;
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.ph += f.sp * dt; f.y += f.vy * dt; f.x += Math.sin(f.ph) * f.sw * 0.5 * dt; f.rot += f.vr * dt;
+            if (f.y - f.r > H) { flakes[i] = newFlake(true); continue; }
+            if (f.x < -20) f.x = W + 10; else if (f.x > W + 20) f.x = -10;
+            var d = f.r * 2;
+            ctx.globalAlpha = f.a;
+            if (f.img === 2) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(sprites[2], -f.r, -f.r, d, d); ctx.restore(); }
+            else ctx.drawImage(sprites[f.img], f.x - f.r, f.y - f.r, d, d);
+        }
+        ctx.globalAlpha = 1;
+    }
+    function start() {
+        if (cv) return;
+        cv = document.createElement('canvas'); cv.id = 'snow-layer'; cv.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(cv); ctx = cv.getContext('2d');
+        if (!sprites.length) makeSprites();
+        flakes = []; size(); last = 0; raf = requestAnimationFrame(frame);
+        window.addEventListener('resize', size);
+    }
+    function stop() {
+        if (!cv) return;
+        cancelAnimationFrame(raf); raf = 0; window.removeEventListener('resize', size);
+        cv.remove(); cv = null; ctx = null; flakes = [];
+    }
+    window.toggleSnow = function () {
+        var on = !window.snowOn();
+        try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+        on ? start() : stop();
+        return on;
+    };
+    document.addEventListener('visibilitychange', function () {
+        if (!cv) return;
+        if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+    });
+    function init() { if (window.snowOn()) start(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
