@@ -3702,7 +3702,7 @@ html.ui-simple body main :is(button, a)[class*="bg-white"]:not(#u0#u1#u2), html.
 html.ui-simple body main td button.w-7:not(#u0#u1#u2) { background: var(--s-bg) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; border-radius: 8px !important; }
 /* ô nhập */
 html.ui-simple body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea):not(#u0#u1#u2) {
-    background: var(--s-card) !important; border: 1px solid var(--s-line2) !important; box-shadow: none !important; border-radius: 9px !important; color: var(--s-t) !important; }
+    background-color: var(--s-card) !important; border: 1px solid var(--s-line2) !important; box-shadow: none !important; border-radius: 9px !important; color: var(--s-t) !important; }
 html.ui-simple body :is(input, select, textarea):focus:not(#u0#u1#u2) { border-color: var(--s-or) !important; box-shadow: 0 0 0 3px rgba(249,115,22,.15) !important; outline: none !important; }
 /* thanh chọn 2 tab (Điện Thoại / Linh Kiện, Máy đã bán / Khách hàng...) */
 html.ui-simple body .seg:not(#u0#u1#u2) { background: var(--s-bg) !important; border: 1px solid var(--s-line) !important; box-shadow: none !important; border-radius: 11px !important; }
@@ -3779,6 +3779,13 @@ html body div#theme-menu#theme-menu { max-height: min(560px, calc(100vh - 24px))
 html.ui-simple body :is(main, aside, header, .fixed.inset-0, .cf-box) button:is([class*="-50 "], [class$="-50"], [class*="-50/"], [class*="bg-slate-100"], [class*="bg-slate-200"], [class*="bg-white"], [class*="bg-gray-100"], .hold-btn, .ph-act, .side-quick, .ph-row-btn, .cf-no):not(.btn-hold):not(.btn-sell):not(.btn-grad):not([class*="bg-gradient"]):not(.seg-btn):not(.mg-sub):not(.ph-cell-copy):not(.ph-del):not(.gsel-opt):not(#u0#u1#u2) {
     border: 1px solid var(--s-line2) !important; box-shadow: none !important; }
 html.ui-simple body :is(.seg, #side-nav, #mobile-nav, .mg-subtabs) button:not(#u0#u1#u2) { border: none !important; }
+
+/* điện thoại: ô sắp xếp rộng hơn ô hãng để không mất chữ */
+@media (max-width: 767px) {
+    html body main .seg-cap .cap-filters select { font-size: 13px !important; padding-left: 10px !important; padding-right: 26px !important; text-overflow: ellipsis; background-position: right 8px center !important; }
+    html body main .seg-cap .cap-filters select[id$="sort"], html body main .seg-cap .cap-filters select:last-of-type { flex: 1.45 1 0 !important; }
+    html body main .seg-cap .cap-filters select:not(:last-of-type) { flex: 0.9 1 0 !important; }
+}
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -10780,36 +10787,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
-        // Tiếng thông báo: "nokia" (tin nhắn Nokia, mặc định) hoặc "ting" (ting ting ngắn)
+        // Tiếng thông báo: "nokia" = "Ting Ting" (mặc định, file notify.mp3), "ting" = "Leng keng" (file ring.mp3)
         const NOTIF_TONE_KEY = 'aistore_notif_tone';
         const getNotifTone = () => { try { return localStorage.getItem(NOTIF_TONE_KEY) || 'nokia'; } catch (e) { return 'nokia'; } };
-        let nokiaBuf = null, nokiaLoading = null;
-        function loadNokia() {
-            if (nokiaBuf || nokiaLoading || !audioCtx) return nokiaLoading;
-            nokiaLoading = fetch('/sounds/notify.mp3').then(r => r.arrayBuffer())
+        const TONE_FILES = { nokia: '/sounds/notify.mp3', ting: '/sounds/ring.mp3' };
+        const toneBuf = {}, toneLoading = {};
+        function loadTone(k) {
+            if (toneBuf[k] || toneLoading[k] || !audioCtx) return toneLoading[k];
+            toneLoading[k] = fetch(TONE_FILES[k]).then(r => r.arrayBuffer())
                 .then(ab => new Promise((res, rej) => audioCtx.decodeAudioData(ab, res, rej)))
-                .then(b => { nokiaBuf = b; return b; }).catch(() => { nokiaLoading = null; });
-            return nokiaLoading;
+                .then(b => { toneBuf[k] = b; return b; }).catch(() => { toneLoading[k] = null; });
+            return toneLoading[k];
         }
-        document.addEventListener('pointerdown', () => { unlockAudio(); loadNokia(); }, { passive: true, once: true });
-        function playNokia() {
+        document.addEventListener('pointerdown', () => { unlockAudio(); loadTone(getNotifTone()); }, { passive: true, once: true });
+        function playTone(k) {
             const go = (b) => { const src = audioCtx.createBufferSource(); src.buffer = b; const g = audioCtx.createGain(); g.gain.value = 0.9; src.connect(g).connect(audioCtx.destination); src.start(); };
-            if (nokiaBuf) go(nokiaBuf);
-            else { const pr = loadNokia(); if (pr) pr.then(b => { if (b) go(b); else playTing(); }); else playTing(); }
+            if (toneBuf[k]) go(toneBuf[k]);
+            else { const pr = loadTone(k); if (pr) pr.then(b => { if (b) go(b); else playTing(); }); else playTing(); }
         }
         function playNotifSound(force) {
             if (!force && !isSoundOn()) return;
             try {
                 unlockAudio();
                 if (!audioCtx || audioCtx.state !== 'running') return;
-                if (getNotifTone() === 'nokia') playNokia(); else playTing();
+                const k = getNotifTone();
+                playTone(TONE_FILES[k] ? k : 'nokia');
             } catch (e) {}
         }
         window.setNotifTone = function (t) {
             try { localStorage.setItem(NOTIF_TONE_KEY, t); } catch (e) {}
             playNotifSound(true); renderNotifSettings();
         };
-        // Tiếng "ting ting" ngắn
+        // Tiếng dự phòng (khi chưa tải được file âm thanh)
         function playTing() {
             try {
                 const t0 = audioCtx.currentTime;
@@ -10909,7 +10918,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 <div class="flex items-center justify-between gap-2 py-1.5">
                     <div class="text-xs"><div class="font-bold text-slate-800"><i class="fa-solid fa-music text-purple-600 mr-1.5"></i>Tiếng chuông</div><div class="text-[10px] text-slate-500">Bấm để chọn & nghe thử</div></div>
                     <div class="flex gap-1.5">
-                        ${[['nokia', 'Nokia SMS'], ['ting', 'Ting ting']].map(([k, l]) => `<button type="button" onclick="setNotifTone('${k}')" class="no-glass px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${getNotifTone() === k ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${getNotifTone() === k ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-solid fa-play mr-1 text-[9px]"></i>'}${l}</button>`).join('')}
+                        ${[['nokia', 'Ting Ting'], ['ting', 'Leng keng']].map(([k, l]) => `<button type="button" onclick="setNotifTone('${k}')" class="no-glass px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${getNotifTone() === k ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${getNotifTone() === k ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-solid fa-play mr-1 text-[9px]"></i>'}${l}</button>`).join('')}
                     </div>
                 </div>`;
         }
