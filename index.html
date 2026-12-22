@@ -10787,9 +10787,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
-        // Tiếng thông báo: "nokia" = "Ting Ting" (mặc định, file notify.mp3), "ting" = "Leng keng" (file ring.mp3)
+        // Tiếng thông báo: "ting" = "Ringlet" (mặc định, file ring.mp3), "nokia" = "Ting Ting" (file notify.mp3)
         const NOTIF_TONE_KEY = 'aistore_notif_tone';
-        const getNotifTone = () => { try { return localStorage.getItem(NOTIF_TONE_KEY) || 'nokia'; } catch (e) { return 'nokia'; } };
+        const getNotifTone = () => { try { return localStorage.getItem(NOTIF_TONE_KEY) || 'ting'; } catch (e) { return 'ting'; } };
         const TONE_FILES = { nokia: '/sounds/notify.mp3', ting: '/sounds/ring.mp3' };
         const toneBuf = {}, toneLoading = {};
         function loadTone(k) {
@@ -10811,7 +10811,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 unlockAudio();
                 if (!audioCtx || audioCtx.state !== 'running') return;
                 const k = getNotifTone();
-                playTone(TONE_FILES[k] ? k : 'nokia');
+                playTone(TONE_FILES[k] ? k : 'ting');
             } catch (e) {}
         }
         window.setNotifTone = function (t) {
@@ -10918,7 +10918,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 <div class="flex items-center justify-between gap-2 py-1.5">
                     <div class="text-xs"><div class="font-bold text-slate-800"><i class="fa-solid fa-music text-purple-600 mr-1.5"></i>Tiếng chuông</div><div class="text-[10px] text-slate-500">Bấm để chọn & nghe thử</div></div>
                     <div class="flex gap-1.5">
-                        ${[['nokia', 'Ting Ting'], ['ting', 'Leng keng']].map(([k, l]) => `<button type="button" onclick="setNotifTone('${k}')" class="no-glass px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${getNotifTone() === k ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${getNotifTone() === k ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-solid fa-play mr-1 text-[9px]"></i>'}${l}</button>`).join('')}
+                        ${[['ting', 'Ringlet'], ['nokia', 'Ting Ting']].map(([k, l]) => `<button type="button" onclick="setNotifTone('${k}')" class="no-glass px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${getNotifTone() === k ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${getNotifTone() === k ? '<i class="fa-solid fa-check mr-1"></i>' : '<i class="fa-solid fa-play mr-1 text-[9px]"></i>'}${l}</button>`).join('')}
                     </div>
                 </div>`;
         }
