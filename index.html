@@ -3798,6 +3798,25 @@ html.dark #fx-moon { background: radial-gradient(circle at 42% 42%, rgba(255,246
 html.fx-halloween .nav-count, html.fx-halloween .navc, html.fx-halloween [id^="navc-"], html.fx-halloween .badge-hot { animation: fxNeon 3.2s steps(1, end) infinite; }
 @keyframes fxNeon { 0%,100% { filter: none; } 4% { filter: brightness(1.6) drop-shadow(0 0 5px #a855f7); } 6% { filter: brightness(.7); } 8% { filter: brightness(1.5) drop-shadow(0 0 6px #f97316); } 12% { filter: none; } 61% { filter: brightness(1.4) drop-shadow(0 0 5px #22d3ee); } 63% { filter: none; } }
 @media (prefers-reduced-motion: reduce) { #fx-moon, html.fx-halloween [id^="navc-"] { animation: none !important; } }
+
+/* ===== Giao diện Đơn giản: ô đang chọn kiểu "thẻ trắng nổi" (giống Salex) thay cho ô đen ===== */
+html.ui-simple { --s-track:#f2f1ef; --s-pill:#fff; --s-pill-sh:0 1px 2px rgba(31,27,24,.08), 0 2px 8px -2px rgba(31,27,24,.12); }
+html.ui-simple.dark { --s-track:#141312; --s-pill:#2e2b29; --s-pill-sh:0 1px 2px rgba(0,0,0,.4), 0 2px 8px -2px rgba(0,0,0,.5); }
+html.ui-simple body .seg:not(#u0#u1#u2#u3), html.ui-simple body .mg-subtabs:not(#u0#u1#u2#u3) { background: var(--s-track) !important; border: 1px solid var(--s-line) !important; }
+html.ui-simple body .seg .seg-thumb:not(#u0#u1#u2#u3) { background: var(--s-pill) !important; box-shadow: var(--s-pill-sh) !important; border: none !important; }
+html.ui-simple body .seg button:is(.on, .active, [aria-selected="true"]):not(#u0#u1#u2#u3), html.ui-simple body .seg button:is(.on, .active, [aria-selected="true"]) *:not(#u0#u1#u2#u3) { color: var(--s-t) !important; font-weight: 700 !important; }
+html.ui-simple body .seg button.on i:not(#u0#u1#u2#u3) { color: var(--s-or) !important; }
+html.ui-simple body .mg-sub.on:not(#u0#u1#u2#u3) { background: var(--s-pill) !important; box-shadow: var(--s-pill-sh) !important; color: var(--s-t) !important; }
+html.ui-simple body .mg-sub.on *:not(#u0#u1#u2#u3) { color: var(--s-t) !important; }
+/* cột trái */
+html.ui-simple body #side-nav > button.pill-tab-active[id]:not(#u0#u1#u2#u3) { background: var(--s-pill) !important; box-shadow: var(--s-pill-sh) !important; border: 1px solid var(--s-line) !important; color: var(--s-t) !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-label:not(#u0#u1#u2#u3) { color: var(--s-t) !important; font-weight: 700 !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-count:not(#u0#u1#u2#u3) { background: var(--s-orbg) !important; color: var(--s-or) !important; border-color: transparent !important; }
+html.ui-simple body #side-nav > button[id]:not(.pill-tab-active):not(#u0#u1#u2#u3) { border: 1px solid transparent !important; }
+/* thanh dưới điện thoại */
+html.ui-simple body #mobile-nav button:is(.pill-tab-active, .mnav-active, .mnav-btn.active):not(#u0#u1#u2#u3) { background: var(--s-track) !important; box-shadow: inset 0 0 0 1px var(--s-line) !important; color: var(--s-t) !important; -webkit-text-fill-color: var(--s-t) !important; }
+html.ui-simple body #mobile-nav button:is(.pill-tab-active, .mnav-active, .mnav-btn.active) *:not(i):not(#u0#u1#u2#u3) { color: var(--s-t) !important; -webkit-text-fill-color: var(--s-t) !important; font-weight: 700 !important; }
+html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-ico :is(i, svg, img):not(#u0#u1#u2#u3) { color: var(--s-or) !important; -webkit-text-fill-color: var(--s-or) !important; filter: none !important; opacity: 1 !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
