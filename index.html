@@ -13169,7 +13169,7 @@ window.toggleSideMini = function () {
         return { k: 'fall', img: k, x: rnd(-W * 0.1, W), y: top ? rnd(-H * 0.3, -20) : rnd(0, H), s: s, vy: rnd(0.55, 1.15), vx: rnd(0.25, 0.85), ph: rnd(0, 6), rot: rnd(0, 6), vr: rnd(-0.02, 0.02), a: rnd(0.7, 0.95) }; }
 
     var SCENES = {
-        christmas: { init: function () { var n = mob ? 38 : 70; for (var i = 0; i < n; i++) P.push(snowF(false)); } },
+        christmas: { init: function () { var n = mob ? 8 : 14; for (var i = 0; i < n; i++) P.push(snowF(false)); } },
         newyear: { init: function () { fireworksShow(mob ? 5 : 7, 900); }, once: true },
         tet: { init: function () { fireworksShow(mob ? 4 : 5, 1000); var n = mob ? 12 : 22; for (var i = 0; i < n; i++) P.push(spawnFall(['mai', 'mai', 'dao'], false)); }, refill: ['mai', 'mai', 'dao'] },
         women: { init: function () { var n = mob ? 14 : 26; for (var i = 0; i < n; i++) P.push(spawnFall(['rose', 'sakura', 'sakura'], false)); this.gt = 900; }, refill: ['rose', 'sakura', 'sakura'] },
