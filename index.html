@@ -13078,9 +13078,26 @@ window.toggleSideMini = function () {
     function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h || w; return c; }
     function glowDot(col, s) { var c = cv(s), g = c.getContext('2d'), r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
         r.addColorStop(0, '#fff'); r.addColorStop(0.25, col); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, s, s); return c; }
-    function snowSprite(light) { var c = cv(32), g = c.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-        r.addColorStop(0, '#fff'); r.addColorStop(0.45, 'rgba(255,255,255,.97)'); r.addColorStop(0.68, light ? 'rgba(96,140,215,.7)' : 'rgba(200,220,255,.45)'); r.addColorStop(1, 'rgba(200,220,255,0)');
-        g.fillStyle = r; g.beginPath(); g.arc(16, 16, 16, 0, 7); g.fill(); return c; }
+    function snowSprite(light, kind) { // bông tuyết 6 cánh (3 kiểu), vẽ sẵn 1 lần
+        var S0 = 64, c = cv(S0), g = c.getContext('2d'), R = 27; g.translate(32, 32); g.lineCap = 'round'; g.lineJoin = 'round';
+        function arm() {
+            g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
+            if (kind === 0) { g.moveTo(0, -R * 0.55); g.lineTo(-R * 0.3, -R * 0.78); g.moveTo(0, -R * 0.55); g.lineTo(R * 0.3, -R * 0.78);
+                g.moveTo(0, -R * 0.3); g.lineTo(-R * 0.2, -R * 0.45); g.moveTo(0, -R * 0.3); g.lineTo(R * 0.2, -R * 0.45); }
+            else if (kind === 1) { g.moveTo(0, -R * 0.7); g.lineTo(-R * 0.22, -R * 0.88); g.moveTo(0, -R * 0.7); g.lineTo(R * 0.22, -R * 0.88);
+                g.moveTo(-R * 0.14, -R * 0.36); g.lineTo(0, -R * 0.5); g.lineTo(R * 0.14, -R * 0.36); }
+            else { g.moveTo(0, -R * 0.4); g.lineTo(-R * 0.34, -R * 0.62); g.moveTo(0, -R * 0.4); g.lineTo(R * 0.34, -R * 0.62);
+                g.moveTo(0, -R * 0.72); g.lineTo(-R * 0.18, -R * 0.86); g.moveTo(0, -R * 0.72); g.lineTo(R * 0.18, -R * 0.86); }
+            g.stroke();
+        }
+        function draw() { for (var i = 0; i < 6; i++) { g.save(); g.rotate(i * Math.PI / 3); arm(); g.restore(); } }
+        // viền / quầng
+        if (light) { g.strokeStyle = 'rgba(70,120,200,.75)'; g.lineWidth = 6.5; draw(); }
+        else { g.shadowColor = 'rgba(190,220,255,.9)'; g.shadowBlur = 6; }
+        g.strokeStyle = '#ffffff'; g.lineWidth = 3.6; draw(); g.shadowBlur = 0;
+        g.beginPath(); g.arc(0, 0, 3.6, 0, 7); g.fillStyle = '#fff'; g.fill();
+        return c;
+    }
     function flower(petal, center, n, s) { // hoa 5 cánh (mai / đào / anh đào)
         var c = cv(s), g = c.getContext('2d'); g.translate(s / 2, s / 2);
         for (var i = 0; i < n; i++) { g.save(); g.rotate(i * Math.PI * 2 / n); g.beginPath(); g.ellipse(0, -s * 0.24, s * 0.15, s * 0.24, 0, 0, 7);
@@ -13112,7 +13129,7 @@ window.toggleSideMini = function () {
     var SP = null;
     function sprites() {
         if (SP) return SP;
-        SP = { snowD: snowSprite(false), snowL: snowSprite(true),
+        SP = { snowD: [snowSprite(false, 0), snowSprite(false, 1), snowSprite(false, 2)], snowL: [snowSprite(true, 0), snowSprite(true, 1), snowSprite(true, 2)],
             mai: flower(['#ffe27a', '#f5b400'], '#d97706', 5, 40), dao: flower(['#ffd1dc', '#f472a6'], '#be185d', 5, 40),
             sakura: petalSprite('#ffe4ee', '#f9a8c9', 28), rose: petalSprite('#fb7185', '#be123c', 28),
             heart: heartSprite('rgba(244,63,94,.9)', 40), heart2: heartSprite('rgba(236,72,153,.85)', 40),
@@ -13152,7 +13169,7 @@ window.toggleSideMini = function () {
         return { k: 'fall', img: k, x: rnd(-W * 0.1, W), y: top ? rnd(-H * 0.3, -20) : rnd(0, H), s: s, vy: rnd(0.55, 1.15), vx: rnd(0.25, 0.85), ph: rnd(0, 6), rot: rnd(0, 6), vr: rnd(-0.02, 0.02), a: rnd(0.7, 0.95) }; }
 
     var SCENES = {
-        christmas: { init: function () { var n = mob ? 42 : 80; for (var i = 0; i < n; i++) P.push(snowF(false)); } },
+        christmas: { init: function () { var n = mob ? 38 : 70; for (var i = 0; i < n; i++) P.push(snowF(false)); } },
         newyear: { init: function () { fireworksShow(mob ? 5 : 7, 900); }, once: true },
         tet: { init: function () { fireworksShow(mob ? 4 : 5, 1000); var n = mob ? 12 : 22; for (var i = 0; i < n; i++) P.push(spawnFall(['mai', 'mai', 'dao'], false)); }, refill: ['mai', 'mai', 'dao'] },
         women: { init: function () { var n = mob ? 14 : 26; for (var i = 0; i < n; i++) P.push(spawnFall(['rose', 'sakura', 'sakura'], false)); this.gt = 900; }, refill: ['rose', 'sakura', 'sakura'] },
@@ -13162,7 +13179,17 @@ window.toggleSideMini = function () {
             root.classList.add('fx-halloween'); this.nb = 200; P.push(bat()); P.push(leaf()); } },
         national: { init: function () { later(300, function () { confettiBurst(true); }); later(700, function () { confettiBurst(false); }); later(5200, function () { confettiBurst(Math.random() < 0.5); }); }, once: true }
     };
-    function snowF(top) { var big = Math.random() < 0.1, r = big ? rnd(5, 8) : rnd(1.4, 4); return { k: 'snow', x: rnd(0, W), y: top ? rnd(-H * 0.3, -10) : rnd(0, H), r: r, vy: 0.35 + r * 0.11 + rnd(0, 0.35), ph: rnd(0, 6), sw: rnd(0.4, 1.4), sp: rnd(0.008, 0.02), a: rnd(0.55, 1) }; }
+    function snowF(top) { var u = Math.random(), r = u < 0.5 ? rnd(3, 5.5) : u < 0.85 ? rnd(5.5, 9) : rnd(9, 15);
+        var x = rnd(-W * 0.1, W * 1.1); if (top && Math.abs(wind) > 0.6) x = wind > 0 ? rnd(-W * 0.6, W * 0.8) : rnd(W * 0.2, W * 1.6);
+        return { k: 'snow', x: x, y: top ? rnd(-H * 0.25, -16) : rnd(0, H), r: r, vy: 0.35 + r * 0.07 + rnd(0, 0.3), ph: rnd(0, 6), sw: rnd(0.4, 1.3), sp: rnd(0.008, 0.02),
+            a: r > 9 ? rnd(0.75, 0.95) : rnd(0.6, 1), rot: rnd(0, 1.05), vr: rnd(-0.02, 0.02), v: (Math.random() * 3) | 0, gust: rnd(0.7, 1.3) }; }
+    // gió: thỉnh thoảng một cơn gió thổi chéo trái→phải hoặc phải→trái rồi lặng dần
+    var wind = 0, windT = 0, windNext = 0;
+    function windStep(el, dt) {
+        if (!windNext) windNext = el + rnd(5000, 9000);
+        if (el > windNext) { windT = (Math.random() < 0.5 ? -1 : 1) * rnd(1.6, 2.6); windNext = el + rnd(9000, 17000); later(rnd(3000, 5000), function () { windT = 0; }); }
+        wind += (windT - wind) * (windT ? 0.035 : 0.02) * dt;
+    }
     function heartP(bottom) { return { k: 'heart', x: rnd(0, W), y: bottom ? H + rnd(10, 120) : rnd(0, H), s: rnd(14, 30), vy: rnd(0.25, 0.55), ph: rnd(0, 6), a: rnd(0.35, 0.7), img: Math.random() < 0.5 ? 'heart' : 'heart2' }; }
     function lanternP(bottom) { return { k: 'lant', x: rnd(W * 0.05, W * 0.95), y: bottom ? H + rnd(40, 200) : rnd(H * 0.15, H), s: rnd(30, 48), vy: rnd(0.18, 0.38), ph: rnd(0, 6), img: Math.random() < 0.5 ? 'lantR' : 'lantO', a: rnd(0.75, 0.95) }; }
     function bat() { var l = Math.random() < 0.5; return { k: 'bat', x: l ? -60 : W + 60, y: rnd(H * 0.1, H * 0.55), vx: (l ? 1 : -1) * rnd(2.2, 3.6), ph: rnd(0, 6), s: rnd(34, 54) }; }
@@ -13181,15 +13208,18 @@ window.toggleSideMini = function () {
         var S = sprites(), dark = root.classList.contains('dark'), el = t - t0;
         g.clearRect(0, 0, W, H);
         // sinh thêm theo cảnh
+        if (scene === 'christmas') windStep(el, dt);
         if (scene === 'halloween') { var sc = SCENES.halloween; sc.nb -= 33; if (sc.nb <= 0) { P.push(Math.random() < 0.55 ? bat() : leaf()); sc.nb = rnd(1600, 3400); } }
         if (scene === 'women') { var sw = SCENES.women; sw.gt -= 33; if (sw.gt <= 0) { goldSweep(); sw.gt = rnd(7000, 11000); } }
         for (var i = P.length - 1; i >= 0; i--) {
             var p = P[i], dead = false;
             switch (p.k) {
                 case 'snow':
-                    p.ph += p.sp * dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sw * 0.5 * dt;
-                    if (p.y - p.r > H) { P[i] = snowF(true); break; }
-                    g.globalAlpha = p.a; g.drawImage(dark ? S.snowD : S.snowL, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); break;
+                    p.ph += p.sp * dt; p.y += p.vy * (1 + Math.abs(wind) * 0.25) * dt; p.x += (Math.sin(p.ph) * p.sw * 0.5 + wind * p.gust * (0.6 + p.r * 0.05)) * dt;
+                    p.rot += (p.vr + wind * 0.006) * dt;
+                    if (p.y - p.r > H || p.x < -W * 0.7 || p.x > W * 1.7) { P[i] = snowF(true); break; }
+                    if (p.x < -20 && wind <= 0.2) p.x += W + 40; else if (p.x > W + 20 && wind >= -0.2) p.x -= W + 40;
+                    g.globalAlpha = p.a; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.drawImage((dark ? S.snowD : S.snowL)[p.v], -p.r, -p.r, p.r * 2, p.r * 2); g.restore(); break;
                 case 'fall':
                     p.ph += 0.02 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * 0.6) * dt; p.rot += p.vr * dt;
                     if (p.y > H + 30 || p.x > W + 40) { P[i] = spawnFall(SCENES[scene].refill, true); break; }
@@ -13252,7 +13282,7 @@ window.toggleSideMini = function () {
         scene = sc;
         c = document.createElement('canvas'); c.id = 'fx-layer'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); g = c.getContext('2d');
         size(); P = []; timers = [];
-        t0 = performance.now(); last = 0;
+        t0 = performance.now(); last = 0; wind = 0; windT = 0; windNext = 0;
         SCENES[sc].init();
         root.setAttribute('data-fx', sc);
         raf = requestAnimationFrame(frame);
@@ -13272,6 +13302,7 @@ window.toggleSideMini = function () {
     };
     // xem thử một hiệu ứng: fxPreview('tet' | 'newyear' | 'christmas' | 'midautumn' | 'valentine' | 'women' | 'halloween' | 'national')
     window.fxPreview = function (k) { start(k); };
+    window.fxGust = function () { windNext = 1; };
     document.addEventListener('visibilitychange', function () {
         if (!c) return;
         if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
