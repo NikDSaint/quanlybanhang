@@ -3879,6 +3879,21 @@ html body .act-btn.act-sell span { color: inherit; }
 html body .act-btn .ph-n { top: -6px; right: -6px; min-width: 15px; height: 15px; font-size: 9px; }
 html.ui-simple body .act-btn.act-sell:not(#u0#u1#u2#u3#u4) { background: var(--s-or) !important; border: 1px solid var(--s-or) !important; }
 html.ui-simple body .act-btn.act-sell:not(#u0#u1#u2#u3#u4) :is(i, span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+/* Icon menu giao diện: ô bo góc kiểu icon ứng dụng iOS (nền chuyển màu, biểu tượng trắng) */
+html body .theme-menu i.tm-ic:not(#u0#u1#u2#u3) { width: 30px !important; height: 30px; flex: 0 0 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff !important; -webkit-text-fill-color: #fff !important; position: relative; overflow: hidden;
+  box-shadow: 0 2px 6px -2px rgba(15,23,42,.35), inset 0 0 0 .5px rgba(255,255,255,.25); }
+html body .theme-menu i.tm-ic:not(#u0#u1#u2#u3)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 55%); pointer-events: none; }
+html body .theme-menu i.tm-ic:not(#u0#u1#u2#u3)::before { position: relative; z-index: 1; }
+html body .theme-menu i.tm-auto:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #22d3ee, #6366f1) !important; }
+html body .theme-menu i.tm-light:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #fcd34d, #f97316) !important; }
+html body .theme-menu i.tm-dark:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #6366f1, #1e1b4b) !important; }
+html body .theme-menu i.tm-glass:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #e879f9, #8b5cf6 55%, #6366f1) !important; }
+html body .theme-menu i.tm-simple:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #fdba74, #f97316 60%, #ea580c) !important; }
+html body .theme-menu i.tm-fx:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #fde047, #f59e0b 50%, #ef4444) !important; }
+html body .theme-menu i.tm-ic:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #94a3b8, #475569); }
+html body .theme-menu i.tm-solidic:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #5eead4, #0ea5e9 55%, #0369a1) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -12724,14 +12739,14 @@ window.openThemeMenu = function (btn) {
             '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid ' + o[1] + ' w-4 text-center tm-ic tm-' + o[0] + '"></i>' +
             '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
     }).join('') + '<div class="gsel-group">Kiểu giao diện</div>' +
-        [['glass', 'fa-wand-magic-sparkles', 'Liquid Glass', 'Kính mờ, nhiều màu sắc'], ['simple', 'fa-square', 'Đơn giản', 'Nền trắng, viền mảnh, nhẹ máy']].map(function (o) {
+        [['glass', 'fa-wand-magic-sparkles', 'Liquid Glass', 'Kính mờ, nhiều màu sắc'], ['simple', 'fa-feather-pointed', 'Đơn giản', 'Nền trắng, viền mảnh, nhẹ máy']].map(function (o) {
             var cur = document.documentElement.classList.contains('ui-simple') ? 'simple' : 'glass';
             return '<button type="button" data-style="' + o[0] + '" class="gsel-opt' + (o[0] === cur ? ' sel' : '') + '">' +
-                '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-' + (o[0] === 'simple' ? 'regular' : 'solid') + ' ' + o[1] + ' w-4 text-center tm-ic" style="color:' + (o[0] === 'simple' ? '#f97316' : '#8b5cf6') + '"></i>' +
+                '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid ' + o[1] + ' w-4 text-center tm-ic tm-' + o[0] + '"></i>' +
                 '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
         }).join('') + '<div class="gsel-group">Hiệu ứng</div>' +
         (function () { var ev = window.fxEventToday ? window.fxEventToday() : null, nm = ev ? window.fxEventName(ev) : '';
-        return '<button type="button" data-fx="1" class="gsel-opt snow-opt"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-wand-sparkles w-4 text-center tm-ic" style="color:#f59e0b"></i>' +
+        return '<button type="button" data-fx="1" class="gsel-opt snow-opt"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-wand-sparkles w-4 text-center tm-ic tm-fx"></i>' +
         '<span class="min-w-0"><span class="block leading-tight">Hiệu ứng sự kiện</span><span class="tm-sub block">' + (nm ? 'Đang diễn ra: ' + nm : 'Tự bật theo ngày lễ, Tết') + '</span></span></span>' +
         '<span class="snow-sw' + (window.fxOn && window.fxOn() ? ' on' : '') + '"><span></span></span></button>'; })();
     document.body.appendChild(menu);
@@ -12923,7 +12938,7 @@ window.openThemeMenu = function (btn) {
         var wrap = document.createElement('div');
         wrap.innerHTML = '<div class="gsel-group tm-glass-grp">Hiệu ứng kính</div>' +
             '<button type="button" class="gsel-opt tm-solid' + (on ? ' on' : '') + '">' +
-            '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-droplet-slash w-4 text-center"></i>' +
+            '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-droplet-slash w-4 text-center tm-ic tm-solidic"></i>' +
             '<span class="min-w-0"><span class="block leading-tight">Giảm trong suốt</span><span class="tm-sub block">Kính thành nền đặc, dễ đọc hơn</span></span></span>' +
             '<span class="tm-sw"></span></button>';
         while (wrap.firstChild) menu.appendChild(wrap.firstChild);
