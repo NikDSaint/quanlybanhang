@@ -3869,6 +3869,16 @@ html.dark body .act-photo, html.dark body .act-photo-card { background: rgba(22,
 html.ui-simple body .act-photo:not(#u0#u1#u2#u3) i, html.ui-simple body .act-photo-card:not(#u0#u1#u2#u3) i { color: #15803d !important; }
 html.ui-simple.dark body .act-photo:not(#u0#u1#u2#u3) i, html.ui-simple.dark body .act-photo-card:not(#u0#u1#u2#u3) i { color: #4ade80 !important; }
 html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
+
+/* 4 nút Thao tác bằng nhau, nhỏ gọn */
+html body .act-row { gap: 4px; }
+html body .act-btn, html body .act-btn.act-sell { width: 34px; height: 32px; padding: 0; border-radius: 9px; font-size: 12.5px; gap: 2px; flex-direction: column; box-shadow: none; }
+html body .act-btn span { font-size: 8px; font-weight: 800; }
+html body .act-btn.act-sell i { font-size: 12.5px; }
+html body .act-btn.act-sell span { color: inherit; }
+html body .act-btn .ph-n { top: -6px; right: -6px; min-width: 15px; height: 15px; font-size: 9px; }
+html.ui-simple body .act-btn.act-sell:not(#u0#u1#u2#u3#u4) { background: var(--s-or) !important; border: 1px solid var(--s-or) !important; }
+html.ui-simple body .act-btn.act-sell:not(#u0#u1#u2#u3#u4) :is(i, span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4191,7 +4201,6 @@ html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-[200px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="toggleSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
@@ -4218,6 +4227,7 @@ html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
+                                    <th class="py-3.5 px-3 text-center w-[170px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="product-table-body" class="divide-y divide-slate-100 font-medium">
@@ -4282,7 +4292,6 @@ html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-[200px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="togglePartsSort('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
@@ -4300,6 +4309,7 @@ html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
+                                    <th class="py-3.5 px-3 text-center w-[170px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="parts-table-body" class="divide-y divide-slate-100 font-medium"></tbody>
@@ -4373,7 +4383,6 @@ html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-[200px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-sky-600 transition whitespace-nowrap" onclick="togglePartnerSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
@@ -4400,6 +4409,7 @@ html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
+                                    <th class="py-3.5 px-3 text-center w-[170px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="partner-product-table-body" class="divide-y divide-slate-100 font-medium">
@@ -11886,15 +11896,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 </div>`;
             const rowOf = (p, i) => `
                 <tr class="hover:bg-slate-50 transition${hl(p)}">
-                    <td class="td-first py-3 px-3 text-center">
-                        <div class="act-row">
-                            <button onclick="openDetailModal('${p.id}')" class="act-btn act-view" title="Xem chi tiết máy"><i class="fa-solid fa-eye"></i><span>Xem</span></button>
-                            ${photoAct(p)}
-                            <button onclick="copyProductPost('${p.id}', this)" class="act-btn act-copy" title="Sao chép bài đăng"><i class="fa-regular fa-copy"></i><span>Copy</span></button>
-                            <button onclick="openSellModal('${p.id}')" class="btn-sell act-sell" title="Xuất bán / nhận cọc / ship"><i class="fa-solid fa-cart-shopping"></i>Bán</button>
-                        </div>
-                    </td>
-                    <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
+                    <td class="td-first py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
                     <td class="py-3 px-4">
                         <div class="text-sm font-bold text-slate-900">${escapeHtml(fullName(p))}</div>
                         <div class="flex items-center gap-2 mt-0.5">
@@ -11907,6 +11909,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${perm.canViewCosts ? `<td class="py-3 px-4 text-right font-medium text-slate-600 whitespace-nowrap">${formatVND(p.importPrice)}</td>` : ''}
                     <td class="py-3 px-4 text-right font-black text-rose-600 whitespace-nowrap">${formatVND(p.sellingPrice)}</td>
                     <td class="py-3 px-4 text-right font-bold text-purple-600 whitespace-nowrap">${formatVND(p.commission)}</td>
+                    <td class="py-3 px-3 text-center">
+                        <div class="act-row">
+                            <button onclick="openDetailModal('${p.id}')" class="act-btn act-view" title="Xem chi tiết máy"><i class="fa-solid fa-eye"></i><span>Xem</span></button>
+                            ${photoAct(p)}
+                            <button onclick="copyProductPost('${p.id}', this)" class="act-btn act-copy" title="Sao chép bài đăng"><i class="fa-regular fa-copy"></i><span>Copy</span></button>
+                            <button onclick="openSellModal('${p.id}')" class="btn-sell act-btn act-sell" title="Xuất bán / nhận cọc / ship"><i class="fa-solid fa-cart-shopping"></i><span>Bán</span></button>
+                        </div>
+                    </td>
                 </tr>`;
             renderHoldPanel(cfg, heldList, isPartner);
             if (cfg.onlyParts) {
