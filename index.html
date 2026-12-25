@@ -3913,6 +3913,10 @@ html body #ph-gallery > div:not(.ph-cell):not(#u0#u1#u2#u3#u4) { grid-column: 1 
   html body #photo-modal .border-t:has(#ph-add-more.hidden) > button[onclick^="downloadAll"]:not(#u0#u1#u2#u3#u4) { grid-column: 1 / -1; }
 }
 html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.dark body .act-photo-card:not(#u0#u1#u2) i { color: #4ade80 !important; }
+
+.prod-open { cursor: pointer; }
+.copied-tick { color: #10b981 !important; -webkit-text-fill-color: #10b981 !important; font-size: 1.25em; }
+@media (hover: hover) { tr.prod-open:hover td { background-color: rgba(99,102,241,.04); } }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4261,7 +4265,7 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
-                                    <th class="py-3.5 px-3 text-center w-[170px]">Thao Tác</th>
+                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="product-table-body" class="divide-y divide-slate-100 font-medium">
@@ -4343,7 +4347,7 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
-                                    <th class="py-3.5 px-3 text-center w-[170px]">Thao Tác</th>
+                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="parts-table-body" class="divide-y divide-slate-100 font-medium"></tbody>
@@ -4443,7 +4447,7 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
-                                    <th class="py-3.5 px-3 text-center w-[170px]">Thao Tác</th>
+                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="partner-product-table-body" class="divide-y divide-slate-100 font-medium">
@@ -9198,9 +9202,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (btnElement) {
                 // Đổi tạm biểu tượng thành dấu tích (giữ nguyên kích thước nút trên máy tính lẫn điện thoại)
                 const originalHtml = btnElement.innerHTML;
-                btnElement.innerHTML = btnElement.innerText.trim()
-                    ? '<i class="fa-solid fa-check"></i> Đã copy'
-                    : '<i class="fa-solid fa-check text-xs text-emerald-600"></i>';
+                btnElement.innerHTML = '<i class="fa-solid fa-check copied-tick"></i>';
                 setTimeout(() => { btnElement.innerHTML = originalHtml; }, 1800);
             }
 
@@ -11943,7 +11945,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const cards = document.getElementById(cfg.tbodyId + '-cards');
             const hl = p => p.id === justAddedId ? ' new-item-flash' : '';
             const cardOf = (p, i) => `
-                <div class="card-numbered p-3.5 flex gap-3${hl(p)}">
+                <div class="card-numbered p-3.5 flex gap-3 prod-open${hl(p)}" data-pid="${p.id}">
                     <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
@@ -11963,7 +11965,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             </div>
                         </div>
                         <div class="flex items-center gap-2 mt-2.5">
-                            <button onclick="openDetailModal('${p.id}')" class="flex-1 py-2 rounded-xl bg-${accent}-50 text-${accent}-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-eye"></i> Xem</button>
                             <button onclick="copyProductPost('${p.id}', this)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy</button>
                             ${photoAct(p, true)}
                             <button onclick="openSellModal('${p.id}')" class="btn-sell flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-cart-shopping"></i> Bán</button>
@@ -11971,7 +11972,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     </div>
                 </div>`;
             const rowOf = (p, i) => `
-                <tr class="hover:bg-slate-50 transition${hl(p)}">
+                <tr class="hover:bg-slate-50 transition prod-open${hl(p)}" data-pid="${p.id}" title="Bấm để xem chi tiết máy">
                     <td class="td-first py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
                     <td class="py-3 px-4">
                         <div class="text-sm font-bold text-slate-900">${escapeHtml(fullName(p))}</div>
@@ -11987,7 +11988,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <td class="py-3 px-4 text-right font-bold text-purple-600 whitespace-nowrap">${formatVND(p.commission)}</td>
                     <td class="py-3 px-3 text-center">
                         <div class="act-row">
-                            <button onclick="openDetailModal('${p.id}')" class="act-btn act-view" title="Xem chi tiết máy"><i class="fa-solid fa-eye"></i><span>Xem</span></button>
                             ${photoAct(p)}
                             <button onclick="copyProductPost('${p.id}', this)" class="act-btn act-copy" title="Sao chép bài đăng"><i class="fa-regular fa-copy"></i><span>Copy</span></button>
                             <button onclick="openSellModal('${p.id}')" class="btn-sell act-btn act-sell" title="Xuất bán / nhận cọc / ship"><i class="fa-solid fa-cart-shopping"></i><span>Bán</span></button>
@@ -13525,6 +13525,16 @@ window.toggleSideMini = function () {
     }
     if (document.readyState === 'complete') setTimeout(init, 300); else window.addEventListener('load', function () { setTimeout(init, 300); });
 })();
+</script>
+
+<script>
+/* Bấm vào máy (dòng bảng / thẻ máy) để xem chi tiết — bỏ qua khi bấm nút, link, ô nhập */
+document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('.prod-open[data-pid]');
+    if (!el || e.target.closest('button, a, input, select, textarea, label, [onclick]')) return;
+    var sel = window.getSelection && String(window.getSelection()); if (sel && sel.length > 1) return;
+    if (typeof window.openDetailModal === 'function') window.openDetailModal(el.dataset.pid);
+});
 </script>
 </body>
 </html>
