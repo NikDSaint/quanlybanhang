@@ -3917,6 +3917,11 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
 .prod-open { cursor: pointer; }
 .copied-tick { color: #10b981 !important; -webkit-text-fill-color: #10b981 !important; font-size: 1.25em; }
 @media (hover: hover) { tr.prod-open:hover td { background-color: rgba(99,102,241,.04); } }
+
+/* nút Bán: nền vàng, icon + chữ đen (cả Co-Glass và Pu-Desk) */
+html body .act-btn.act-sell:not(#u0#u1#u2#u3#u4#u5), html body .act-row .act-sell:not(#u0#u1#u2#u3#u4#u5) { background: linear-gradient(180deg, #fde047, #facc15) !important; border: 1px solid #eab308 !important; box-shadow: 0 4px 10px -6px rgba(202,138,4,.8) !important; }
+html body .act-btn.act-sell:not(#u0#u1#u2#u3#u4#u5) :is(i, span) { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+html.ui-simple body .act-btn.act-sell:not(#u0#u1#u2#u3#u4#u5) { background: #facc15 !important; box-shadow: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4255,6 +4260,7 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                             </span>
                                         </div>
                                     </th>
+                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 text-right col-import-price whitespace-nowrap">Giá Nhập</th>
                                     <th class="py-3.5 px-4 text-right cursor-pointer hover:bg-slate-100 hover:text-orange-600 transition whitespace-nowrap" onclick="toggleSortColumn('price')" title="Bấm để sắp xếp theo giá bán">
                                         <div class="flex items-center justify-end space-x-1.5">
@@ -4265,7 +4271,6 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
-                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="product-table-body" class="divide-y divide-slate-100 font-medium">
@@ -4340,6 +4345,7 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                             <span>Tên Sản Phẩm</span>
                                         </div>
                                     </th>
+                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 text-right col-import-price whitespace-nowrap">Giá Nhập</th>
                                     <th class="py-3.5 px-4 text-right cursor-pointer hover:bg-slate-100 hover:text-orange-600 transition whitespace-nowrap" onclick="togglePartsSort('price')" title="Bấm để sắp xếp theo giá bán">
                                         <div class="flex items-center justify-end space-x-1.5">
@@ -4347,7 +4353,6 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
-                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="parts-table-body" class="divide-y divide-slate-100 font-medium"></tbody>
@@ -4437,6 +4442,7 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                             </span>
                                         </div>
                                     </th>
+                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 text-right col-import-price whitespace-nowrap">Giá Nhập</th>
                                     <th class="py-3.5 px-4 text-right cursor-pointer hover:bg-slate-100 hover:text-orange-600 transition whitespace-nowrap" onclick="togglePartnerSortColumn('price')" title="Bấm để sắp xếp theo giá bán">
                                         <div class="flex items-center justify-end space-x-1.5">
@@ -4447,7 +4453,6 @@ html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.d
                                         </div>
                                     </th>
                                     <th class="py-3.5 px-4 text-right whitespace-nowrap">Hoa Hồng</th>
-                                    <th class="py-3.5 px-3 text-center w-[130px]">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody id="partner-product-table-body" class="divide-y divide-slate-100 font-medium">
@@ -11983,9 +11988,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             ${p.appearance || p.condition ? `<span class="text-[11px] text-slate-500 truncate max-w-[160px]" title="${escapeHtml(p.appearance || p.condition)}">${escapeHtml(p.appearance || p.condition)}</span>` : ''}
                         </div>
                     </td>
-                    ${perm.canViewCosts ? `<td class="py-3 px-4 text-right font-medium text-slate-600 whitespace-nowrap">${formatVND(p.importPrice)}</td>` : ''}
-                    <td class="py-3 px-4 text-right font-black text-rose-600 whitespace-nowrap">${formatVND(p.sellingPrice)}</td>
-                    <td class="py-3 px-4 text-right font-bold text-purple-600 whitespace-nowrap">${formatVND(p.commission)}</td>
                     <td class="py-3 px-3 text-center">
                         <div class="act-row">
                             ${photoAct(p)}
@@ -11993,6 +11995,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <button onclick="openSellModal('${p.id}')" class="btn-sell act-btn act-sell" title="Xuất bán / nhận cọc / ship"><i class="fa-solid fa-cart-shopping"></i><span>Bán</span></button>
                         </div>
                     </td>
+                    ${perm.canViewCosts ? `<td class="py-3 px-4 text-right font-medium text-slate-600 whitespace-nowrap">${formatVND(p.importPrice)}</td>` : ''}
+                    <td class="py-3 px-4 text-right font-black text-rose-600 whitespace-nowrap">${formatVND(p.sellingPrice)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-purple-600 whitespace-nowrap">${formatVND(p.commission)}</td>
                 </tr>`;
             renderHoldPanel(cfg, heldList, isPartner);
             if (cfg.onlyParts) {
