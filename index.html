@@ -7841,7 +7841,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <div class="p-3.5">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="text-[15px] font-extrabold text-slate-900 leading-tight">${escapeHtml(p.brand)} ${escapeHtml(p.name)}</div>
+                                <div class="text-[15px] font-extrabold text-slate-900 leading-tight">${escapeHtml(p.brand)} ${escapeHtml(p.name)}${prodColor(p) ? ' ' + escapeHtml(prodColor(p)) : ''}</div>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
                                     <span class="font-semibold text-emerald-700"><i class="fa-regular fa-calendar-check mr-0.5"></i>${formatDateVN(p.soldAt)}</span>
                                     ${p.imei ? `<span class="bg-slate-100 text-slate-600 px-1.5 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
@@ -7885,7 +7885,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <td class="py-3 px-4">
                                 <div class="flex items-center gap-1.5 text-sm font-bold text-slate-900">
                                     <span class="font-bold text-slate-900">${escapeHtml(p.brand)}</span>
-                                    <span>${escapeHtml(p.name)}</span>
+                                    <span>${escapeHtml(p.name)}${prodColor(p) ? ' ' + escapeHtml(prodColor(p)) : ''}</span>
                                 </div>
                                 <div class="flex items-center gap-2 mt-0.5">
                                     ${p.imei ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
@@ -8195,7 +8195,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             ${formatDateVN(p.soldAt)}
                         </td>
                         <td class="py-2.5 px-3">
-                            <div class="font-bold text-slate-900">${escapeHtml(p.brand)} ${escapeHtml(p.name)}</div>
+                            <div class="font-bold text-slate-900">${escapeHtml(p.brand)} ${escapeHtml(p.name)}${prodColor(p) ? ' ' + escapeHtml(prodColor(p)) : ''}</div>
                             <div class="text-[10px] text-slate-400 truncate max-w-[150px]">${escapeHtml(p.appearance || p.condition || '')}</div>
                         </td>
                         <td class="py-2.5 px-3 text-right font-black text-orange-600 whitespace-nowrap">
@@ -11391,6 +11391,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return parts.join(' ').replace(/\s+/g, ' ').trim();
         }
         window.prodTitle = prodTitle;
+        // Màu máy viết hoa chữ đầu, chỉ thêm khi tên chưa có màu đó (dùng cho tên hiển thị trong danh sách)
+        function prodColor(p) {
+            const c = String((p && p.color) || '').trim(); if (!c || /^(-+|không|khong|n\/a)$/i.test(c)) return '';
+            const t = c.charAt(0).toLocaleUpperCase('vi') + c.slice(1);
+            return (String(p.name || '').toLowerCase().includes(c.toLowerCase())) ? '' : t;
+        }
+        function prodTitleColor(p) { const c = prodColor(p); return prodTitle(p) + (c ? ' ' + c : ''); }
+        window.prodColor = prodColor; window.prodTitleColor = prodTitleColor;
         // Tóm tắt những gì đã đổi giữa 2 bản ghi (dùng cho thông báo "Sửa đơn" / "Sửa thông tin máy")
         function changeSummary(a, b) {
             if (!a || !b) return '';
@@ -11513,7 +11521,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return `<div class="hold-row">
                     <span class="hold-tag ${ship ? 'is-ship' : 'is-dep'}"><i class="fa-solid ${ship ? 'fa-truck-fast' : (Number(h.amount) > 0 ? 'fa-hand-holding-dollar' : 'fa-clock')}"></i>${ship ? 'Đang ship' : (Number(h.amount) > 0 ? 'Đã cọc' : 'Chờ lấy')}</span>
                     <div class="min-w-0 flex-1">
-                        <div class="hold-name">${escapeHtml(prodTitle(p))}${p.ram || p.storage ? ` <span class="hold-sub">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}${p.imei ? ` <span class="hold-imei">${escapeHtml(p.imei)}</span>` : ''}</div>
+                        <div class="hold-name">${escapeHtml(prodTitleColor(p))}${p.ram || p.storage ? ` <span class="hold-sub">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}${p.imei ? ` <span class="hold-imei">${escapeHtml(p.imei)}</span>` : ''}</div>
                         <div class="hold-meta">${[h.name || h.phone ? escapeHtml([h.name, h.phone].filter(Boolean).join(' · ')) : '', Number(h.amount) > 0 ? 'Cọc <b>' + formatVND(h.amount) + '</b>' : '', h.note ? escapeHtml(h.note) : '', [h.by, holdAgo(h.at)].filter(Boolean).join(', ')].filter(Boolean).join(' <span class="hold-dot">•</span> ')}</div>
                     </div>
                     <div class="hold-price">${formatVND(p.sellingPrice)}</div>
@@ -11856,7 +11864,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return text.includes(searchVal) && matchBrand;
             });
 
-            const fullName = p => prodTitle(p);
+            const fullName = p => prodTitleColor(p);
             const sorters = {
                 // Mới nhất = máy vừa thêm vào kho lên đầu (theo thời điểm thêm, ghi trong mã máy),
                 // máy không có thời điểm thêm thì xếp theo ngày nhập
