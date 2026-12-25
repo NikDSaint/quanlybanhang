@@ -5243,7 +5243,9 @@ html body .theme-menu i.tm-solidic:not(#u0#u1#u2#u3) { background: linear-gradie
                 <button type="button" onclick="closePhotoModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="ph-gallery" class="p-4 overflow-y-auto custom-scrollbar ph-gallery"></div>
+            <input type="file" id="ph-quick-input" accept="image/*" multiple class="hidden" onchange="quickAddPhotos(this.files); this.value=''">
             <div class="px-4 py-3 border-t border-slate-100 flex flex-wrap gap-2 justify-end">
+                <button type="button" id="ph-add-more" onclick="document.getElementById('ph-quick-input').click()" class="ph-act mr-auto"><i class="fa-solid fa-plus text-emerald-600"></i>Thêm ảnh</button>
                 <button type="button" onclick="downloadAllPhotos()" class="ph-act"><i class="fa-solid fa-download text-indigo-500"></i>Tải tất cả</button>
                 <button type="button" id="ph-copy-all" onclick="copyAllPhotos(this)" class="ph-act ph-act-main"><i class="fa-solid fa-copy"></i>Copy ảnh</button>
             </div>
@@ -11773,8 +11775,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             gal.innerHTML = data.length ? data.map((d, i) => `<div class="ph-cell"><img src="${d}" alt="" referrerpolicy="no-referrer" onclick="openPhotoViewer(${i})">
                     <button type="button" class="ph-cell-copy" onclick="copyOnePhoto(${i}, this)" title="Copy ảnh này"><i class="fa-regular fa-copy"></i></button></div>`).join('')
                 : (n ? '<p class="text-center text-sm text-slate-400 py-8 col-span-full">Không tải được ảnh</p>'
-                    : `<div class="text-center py-8 col-span-full"><div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-camera"></i></div><p class="text-sm font-bold text-slate-600">Máy này chưa có ảnh</p><p class="text-xs text-slate-400 mt-1">Thêm ảnh trong phần sửa thông tin máy</p>${typeof window.editProduct === 'function' ? `<button type="button" onclick="closePhotoModal(); editProduct('${id}')" class="mt-3 px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i>Thêm ảnh</button>` : ''}</div>`);
+                    : `<div class="text-center py-8 col-span-full"><div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-camera"></i></div><p class="text-sm font-bold text-slate-600">Máy này chưa có ảnh</p><p class="text-xs text-slate-400 mt-1">Chụp hoặc chọn ảnh máy (tối đa ${PHOTO_MAX} ảnh)</p><button type="button" id="ph-empty-add" onclick="document.getElementById('ph-quick-input').click()" class="mt-3 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-camera mr-1.5"></i>Thêm ảnh</button></div>`);
             const acts = document.querySelector('#photo-modal .border-t'); if (acts) acts.classList.toggle('hidden', !data.length);
+            const more = document.getElementById('ph-add-more'); if (more) more.classList.toggle('hidden', n >= PHOTO_MAX);
+        };
+        // Chỉ thêm ảnh cho máy (không mở form sửa máy) — ai đăng nhập cũng thêm được, chỉ ghi trường ảnh
+        window.quickAddPhotos = async function (files) {
+            const id = photoView.id; const p = products.find(x => x.id === id); if (!p) return;
+            if (!imgbbKey()) { showToast(getPermissions().isOwner ? 'Chưa cài key ImgBB — vào Quản Lý → Cài đặt để cài' : 'Chưa cài key lưu ảnh — báo Chủ cửa hàng cài trong Quản Lý → Cài đặt', 'error'); return; }
+            const have = imagesOf(p).length + legacyOf(p).length;
+            const list = [...(files || [])].filter(f => /^image\//.test(f.type)).slice(0, Math.max(0, PHOTO_MAX - have));
+            if (!list.length) { if ((files || []).length) showToast(`Mỗi máy tối đa ${PHOTO_MAX} ảnh`, 'error'); return; }
+            const gal = document.getElementById('ph-gallery');
+            const prog = document.createElement('div'); prog.className = 'col-span-full text-center text-xs font-bold text-emerald-700 py-3';
+            const setProg = (i) => { prog.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang tải ảnh lên ${i}/${list.length}...`; };
+            if (!have) gal.innerHTML = ''; gal.appendChild(prog); setProg(0);
+            ['ph-add-more', 'ph-empty-add'].forEach(k => { const b = document.getElementById(k); if (b) b.disabled = true; });
+            const base = prodTitle(p).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 40);
+            const urls = []; let fail = 0;
+            for (let i = 0; i < list.length; i++) {
+                setProg(i + 1);
+                try { urls.push(await uploadImgbb(await compressImage(list[i]), `${base}-${have + i + 1}`)); } catch (e) { fail++; }
+            }
+            ['ph-add-more', 'ph-empty-add'].forEach(k => { const b = document.getElementById(k); if (b) b.disabled = false; });
+            if (urls.length) {
+                const images = [...imagesOf(products.find(x => x.id === id) || p), ...urls];
+                try {
+                    await setDoc(doc(db, 'products', id), { images }, { merge: true });
+                    const q = products.find(x => x.id === id); if (q) q.images = images;
+                    showToast(`Đã thêm ${urls.length} ảnh cho ${prodTitle(p)}`);
+                } catch (e) { showToast('Chưa lưu được ảnh, thử lại sau', 'error'); }
+            }
+            if (fail) showToast(`${fail} ảnh chưa tải lên được (kiểm tra mạng)`, 'error');
+            if (photoView.id === id) window.openPhotoModal(id);
+            if (typeof renderProducts === 'function') try { renderProducts(); } catch (e) {}
         };
         window.closePhotoModal = function () { document.getElementById('photo-modal').classList.add('hidden'); photoView.id = null; };
         window.openPhotoViewer = function (i) { const v = document.getElementById('ph-viewer'); document.getElementById('ph-viewer-img').src = photoView.list[i]; v.classList.remove('hidden'); };
