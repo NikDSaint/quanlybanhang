@@ -3831,9 +3831,8 @@ html.ui-simple body #side-nav > button.pill-tab-active[id] .nav-ico :is(i, svg, 
 .act-sell { height: 42px; padding: 0 14px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(90deg, #10b981, #14b8a6); box-shadow: 0 6px 14px -8px rgba(16,185,129,.9); white-space: nowrap; }
 .act-sell i { font-size: 15px; }
 .act-sell:hover { filter: brightness(1.08); }
-.act-photo-card { background: #e0f2fe; color: #0369a1; }
 html.dark .act-view { background: rgba(99,102,241,.16); color: #a5b4fc; border-color: rgba(99,102,241,.25); }
-html.dark .act-photo, html.dark .act-photo-card { background: rgba(14,165,233,.15); color: #7dd3fc; border-color: rgba(14,165,233,.25); }
+html.dark .act-photo { background: rgba(14,165,233,.15); color: #7dd3fc; border-color: rgba(14,165,233,.25); }
 html.dark .act-copy { background: rgba(139,92,246,.16); color: #c4b5fd; border-color: rgba(139,92,246,.25); }
 html.dark .act-btn .ph-n, html.dark .act-photo-card .ph-n { border-color: #1e1b2e; }
 html.ui-simple body .act-btn:not(#u0#u1#u2#u3), html.ui-simple body .act-photo-card:not(#u0#u1#u2#u3) { background: var(--s-card) !important; border: 1px solid var(--s-line2) !important; box-shadow: none !important; }
@@ -3863,9 +3862,9 @@ html body .act-btn { width: 38px; height: 36px; border-radius: 10px; font-size: 
 html body .act-btn span { font-size: 8.5px; }
 html body .act-sell { height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12px; gap: 6px; }
 html body .act-sell i { font-size: 13px; }
-html body .act-photo, html body .act-photo-card { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+html body .act-photo { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
 html body .act-btn .ph-n, html body .act-photo-card .ph-n { background: #15803d; }
-html.dark body .act-photo, html.dark body .act-photo-card { background: rgba(22,163,74,.16); color: #4ade80; border-color: rgba(22,163,74,.3); }
+html.dark body .act-photo { background: rgba(22,163,74,.16); color: #4ade80; border-color: rgba(22,163,74,.3); }
 html.ui-simple body .act-photo:not(#u0#u1#u2#u3) i, html.ui-simple body .act-photo-card:not(#u0#u1#u2#u3) i { color: #15803d !important; }
 html.ui-simple.dark body .act-photo:not(#u0#u1#u2#u3) i, html.ui-simple.dark body .act-photo-card:not(#u0#u1#u2#u3) i { color: #4ade80 !important; }
 html body .act-btn.is-empty, html body .act-photo-card.is-empty { opacity: .6; }
@@ -3894,6 +3893,26 @@ html body .theme-menu i.tm-simple:not(#u0#u1#u2#u3) { background: linear-gradien
 html body .theme-menu i.tm-fx:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #fde047, #f59e0b 50%, #ef4444) !important; }
 html body .theme-menu i.tm-ic:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #94a3b8, #475569); }
 html body .theme-menu i.tm-solidic:not(#u0#u1#u2#u3) { background: linear-gradient(160deg, #5eead4, #0ea5e9 55%, #0369a1) !important; }
+
+/* Popup ảnh: nút Copy ảnh không bị trắng ở kiểu Đơn giản + ô ảnh không chồng lên nhau */
+html.ui-simple body #photo-modal .ph-act.ph-act-main:not(#u0#u1#u2#u3#u4) { background: var(--s-or) !important; border: 1px solid var(--s-or) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.ui-simple body #photo-modal .ph-act.ph-act-main:not(#u0#u1#u2#u3#u4) i { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body #ph-gallery:not(#u0#u1#u2#u3#u4) { align-content: start; }
+html body #ph-gallery .ph-cell:not(#u0#u1#u2#u3#u4) { aspect-ratio: auto; height: auto; display: block; }
+html body #ph-gallery .ph-cell:not(#u0#u1#u2#u3#u4)::before { content: ""; display: block; padding-top: 133.33%; }
+html body #ph-gallery .ph-cell:not(#u0#u1#u2#u3#u4) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html body #ph-gallery .ph-cell.ph-loading:not(#u0#u1#u2#u3#u4) > i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+html body #ph-gallery > div:not(.ph-cell):not(#u0#u1#u2#u3#u4) { grid-column: 1 / -1; }
+/* thanh nút dưới popup ảnh trên điện thoại: 2 nút nhỏ một hàng, Copy ảnh to bên dưới */
+@media (max-width: 640px) {
+  html body #photo-modal .border-t:not(#u0#u1#u2#u3#u4) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  html body #photo-modal .border-t.hidden:not(#u0#u1#u2#u3#u4) { display: none; }
+  html body #photo-modal .border-t > .ph-act:not(#u0#u1#u2#u3#u4) { justify-content: center; margin: 0 !important; width: 100%; padding: 11px 10px; }
+  html body #photo-modal .border-t > #ph-copy-all:not(#u0#u1#u2#u3#u4) { grid-column: 1 / -1; padding: 13px; font-size: 14px; }
+  html body #photo-modal .border-t > #ph-add-more.hidden:not(#u0#u1#u2#u3#u4) { display: none; }
+  html body #photo-modal .border-t:has(#ph-add-more.hidden) > button[onclick^="downloadAll"]:not(#u0#u1#u2#u3#u4) { grid-column: 1 / -1; }
+}
+html body .act-photo-card:not(#u0#u1#u2) i { color: #15803d !important; } html.dark body .act-photo-card:not(#u0#u1#u2) i { color: #4ade80 !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -11624,7 +11643,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function photoAct(p, card) {
             const n = photoCount(p);
             const badge = n ? `<span class="ph-n">${n}</span>` : '';
-            if (card) return `<button onclick="openPhotoModal('${p.id}')" class="act-photo-card flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 relative${n ? '' : ' is-empty'}" title="${n ? 'Xem / copy ' + n + ' ảnh' : 'Chưa có ảnh'}"><i class="fa-solid fa-camera"></i> Ảnh${badge}</button>`;
+            if (card) return `<button onclick="openPhotoModal('${p.id}')" class="act-photo-card flex-1 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center justify-center gap-1.5 relative${n ? '' : ' is-empty'}" title="${n ? 'Xem / copy ' + n + ' ảnh' : 'Chưa có ảnh'}"><i class="fa-solid fa-camera"></i> Ảnh${badge}</button>`;
             return `<button onclick="openPhotoModal('${p.id}')" class="act-btn act-photo${n ? '' : ' is-empty'}" title="${n ? 'Xem / copy ' + n + ' ảnh máy' : 'Máy chưa có ảnh'}"><i class="fa-solid fa-camera"></i><span>Ảnh</span>${badge}</button>`;
         }
         function photoChip(p) {
@@ -12781,7 +12800,7 @@ window.openThemeMenu = function (btn) {
             '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid ' + o[1] + ' w-4 text-center tm-ic tm-' + o[0] + '"></i>' +
             '<span class="min-w-0"><span class="block leading-tight">' + o[2] + '</span><span class="tm-sub block">' + o[3] + '</span></span></span></button>';
     }).join('') + '<div class="gsel-group">Kiểu giao diện</div>' +
-        [['glass', 'fa-wand-magic-sparkles', 'Liquid Glass', 'Kính mờ, nhiều màu sắc'], ['simple', 'fa-feather-pointed', 'Đơn giản', 'Nền trắng, viền mảnh, nhẹ máy']].map(function (o) {
+        [['glass', 'fa-wand-magic-sparkles', 'Co-Glass', 'Kính mờ, nhiều màu sắc'], ['simple', 'fa-feather-pointed', 'Pu-Desk', 'Nền trắng, viền mảnh, nhẹ máy']].map(function (o) {
             var cur = document.documentElement.classList.contains('ui-simple') ? 'simple' : 'glass';
             return '<button type="button" data-style="' + o[0] + '" class="gsel-opt' + (o[0] === cur ? ' sel' : '') + '">' +
                 '<span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid ' + o[1] + ' w-4 text-center tm-ic tm-' + o[0] + '"></i>' +
