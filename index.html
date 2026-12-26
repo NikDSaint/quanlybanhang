@@ -5694,7 +5694,7 @@ html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-produc
 
                 <div class="pt-3 flex justify-end space-x-2 border-t border-slate-100">
                     <button type="button" onclick="closeProductModal()" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-xl hover:bg-slate-50 font-bold text-xs transition">Hủy</button>
-                    <button type="submit" class="px-5 py-2 btn-grad text-white rounded-xl font-bold text-xs shadow-md transition">Lưu Thông Tin</button>
+                    <button type="submit" id="product-submit" class="px-5 py-2 btn-grad text-white rounded-xl font-bold text-xs shadow-md transition">Lưu Thông Tin</button>
                 </div>
             </form>
         </div>
@@ -9522,9 +9522,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (modal) modal.classList.add('hidden');
         };
 
+        // Chống bấm Lưu 2 lần (lúc đang tải ảnh lên) làm máy mới bị tạo đúp
+        let productSaving = false;
         window.handleProductSubmit = async function(e) {
             e.preventDefault();
-            const id = document.getElementById('form-product-id')?.value || ('prod-' + Date.now());
+            if (productSaving) return;
+            productSaving = true;
+            const btn = document.getElementById('product-submit');
+            const btnHtml = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang lưu...'; }
+            try { await saveProductForm(); }
+            finally {
+                productSaving = false;
+                if (btn) { btn.disabled = false; btn.innerHTML = btnHtml || 'Lưu Thông Tin'; }
+            }
+        };
+        async function saveProductForm() {
+            const idInput = document.getElementById('form-product-id');
+            const id = idInput?.value || ('prod-' + Date.now());
+            if (idInput && !idInput.value) idInput.value = id; // giữ cùng mã máy nếu có lần lưu lại
             const brandSelVal = document.getElementById('form-brand')?.value || 'Khác';
             const brandVal = brandSelVal === 'CUSTOM'
                 ? (document.getElementById('form-brand-custom')?.value.trim() || 'Khác')
@@ -9660,6 +9676,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 }, { merge: true });
             } catch (e) {}
             {
+                const sb = document.getElementById('product-submit');
+                if (sb && photoDraft.some(x => !x.url && x.data)) sb.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang tải ảnh lên...';
                 const ph = await savePhotoDraft(id);
                 const pp = products.find(q => q.id === id);
                 if (pp && ph) { pp.images = ph.images; pp.photoIds = ph.photoIds; localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(products)); }
@@ -9684,7 +9702,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 (tb?.closest('.overflow-x-auto') || tb)?.scrollTo?.({ top: 0, behavior: 'smooth' });
             }
             showToast(existingProd ? 'Đã lưu thông tin thành công!' : (brandVal === 'Linh kiện' ? 'Đã thêm linh kiện vào kho!' : 'Đã thêm máy mới lên đầu danh sách!'));
-        };
+        }
 
         window.openSellModal = function(id, mode) {
             const p = products.find(prod => prod.id === id);
