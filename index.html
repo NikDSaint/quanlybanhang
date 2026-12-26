@@ -3954,6 +3954,12 @@ html body table th.act-col + th + th:not(#u0#u1#u2#u3#u4#u5), html body table td
 html.dark .prod-meta { color: #8b93a7; } html.dark .prod-meta .pm-strong { color: #a8b0c2; } html.dark .prod-meta .pm-imei { background: rgba(255,255,255,.08); color: #cbd5e1; }
 html.ui-simple body .prod-meta:not(#u0#u1#u2#u3#u4#u5) { color: var(--s-t3, #9a928c); }
 html.ui-simple body .prod-meta .pm-imei:not(#u0#u1#u2#u3#u4#u5) { background: var(--s-track); color: var(--s-t2, #6b635d); }
+
+/* Nút Thêm máy mới / Thêm linh kiện / Bán: nền vàng, chữ + icon đen (Co-Glass & Pu-Desk, sáng & tối) */
+html body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6) { background: linear-gradient(180deg, #fde047, #facc15) !important; border: 1px solid #eab308 !important; color: #111 !important; -webkit-text-fill-color: #111 !important; text-shadow: none !important; box-shadow: 0 4px 12px -6px rgba(202,138,4,.75) !important; }
+html body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6) :is(i, span, svg) { color: #111 !important; -webkit-text-fill-color: #111 !important; fill: #111; text-shadow: none !important; }
+html body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6):hover { filter: brightness(1.04); }
+html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6) { background: #facc15 !important; box-shadow: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
