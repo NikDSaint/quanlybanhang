@@ -11566,9 +11566,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const name = prodTitle(p) + (spec ? ` ${spec}` : '');
                 return `✧ ${name}\n👉 ${maskPrice(p.sellingPrice)}`;
             });
-            const text = lines.join('\n') +
+            const text = `📱📱📱👇👇Sẵn các mã👇👇📱📱📱\n` +
+                         lines.join('\n') +
                          `\n===========================\n` +
-                         `✅ Máy test kỹ, bảo hành 03-06 tháng\n` +
+                         `✅ Máy đã test, lỗi 01 đổi 01 trong 01 tuần, bảo hành 03-06 tháng\n` +
+                         `♻️ Hỗ trợ thu cũ đổi mới điện thoại\n` +
+                         `🚀 Cod toàn quốc\n` +
                          (window.phoneLine() || `📞`);
 
             const done = () => {
