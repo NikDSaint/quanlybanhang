@@ -3942,6 +3942,18 @@ html.ui-simple body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: va
 
 /* cột Ngày nhập lùi sang phải, cách xa cột Thao tác */
 html body table th.act-col + th:not(#u0#u1#u2#u3#u4), html body table td.act-col + td:not(#u0#u1#u2#u3#u4) { padding-left: 40px !important; }
+
+/* Ngày nhập sát tên máy hơn; dòng thông tin máy đầy đủ hơn */
+html body table th.act-col + th:not(#u0#u1#u2#u3#u4#u5), html body table td.act-col + td:not(#u0#u1#u2#u3#u4#u5) { padding-left: 28px !important; padding-right: 8px !important; width: 1%; white-space: nowrap; }
+html body table th.act-col + th + th:not(#u0#u1#u2#u3#u4#u5), html body table td.act-col + td + td:not(#u0#u1#u2#u3#u4#u5) { padding-left: 14px !important; }
+.prod-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; margin-top: 2px; font-size: 11.5px; color: #94a3b8; line-height: 1.45; max-width: 640px; }
+.prod-meta > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.prod-meta i { font-size: 10px; opacity: .8; }
+.prod-meta .pm-strong { color: #64748b; font-weight: 600; }
+.prod-meta .pm-imei { background: #f1f5f9; color: #475569; font-weight: 700; font-size: 10.5px; padding: 0 6px; border-radius: 5px; }
+html.dark .prod-meta { color: #8b93a7; } html.dark .prod-meta .pm-strong { color: #a8b0c2; } html.dark .prod-meta .pm-imei { background: rgba(255,255,255,.08); color: #cbd5e1; }
+html.ui-simple body .prod-meta:not(#u0#u1#u2#u3#u4#u5) { color: var(--s-t3, #9a928c); }
+html.ui-simple body .prod-meta .pm-imei:not(#u0#u1#u2#u3#u4#u5) { background: var(--s-track); color: var(--s-t2, #6b635d); }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -11667,6 +11679,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return n ? `<button onclick="openPhotoModal('${p.id}')" class="ph-row-btn w-7 h-7 rounded-lg flex items-center justify-center transition relative" title="Xem / copy ${n} ảnh máy"><i class="fa-solid fa-camera text-xs"></i><span class="ph-n">${n}</span></button>` : '';
         }
         // nút Ảnh trong cột Thao tác (máy tính) và thẻ máy (điện thoại)
+        // Dòng thông tin máy (chữ xám) trong bảng kho: cấu hình · IMEI · pin · ngoại hình · tình trạng · phụ kiện
+        function prodMetaHtml(p) {
+            const e = escapeHtml, out = [];
+            const cfg = [p.ram, p.storage].filter(Boolean).join(' / ');
+            if (p.partType || p.partBrand) out.push(`<span class="pm-strong">${e([p.partType, p.partBrand].filter(Boolean).join(' · '))}</span>`);
+            if (cfg) out.push(`<span class="pm-strong">${e(cfg)}</span>`);
+            if (p.imei) out.push(`<span class="pm-imei">${e(p.imei)}</span>`);
+            const bat = String(p.battery || '').trim();
+            if (bat) out.push(`<span><i class="fa-solid fa-battery-three-quarters"></i>Pin ${e(/^\d+$/.test(bat) ? bat + '%' : bat)}</span>`);
+            const ap = String(p.appearance || '').trim(), cd = String(p.condition || '').trim();
+            if (ap) out.push(`<span>${e(ap)}</span>`);
+            if (cd && cd.toLowerCase() !== ap.toLowerCase()) out.push(`<span>${e(cd)}</span>`);
+            const acc = String(p.accessories || '').trim();
+            if (acc) out.push(`<span><i class="fa-solid fa-box-open"></i>${e(acc)}</span>`);
+            return out.join('');
+        }
         function photoAct(p, card) {
             const n = photoCount(p);
             const badge = n ? `<span class="ph-n">${n}</span>` : '';
@@ -12008,12 +12036,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <td class="py-3 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateVN(p.importedAt)}</td>
                     <td class="py-3 px-4">
                         <div class="text-sm font-bold text-slate-900">${escapeHtml(fullName(p))}</div>
-                        <div class="flex items-center gap-2 mt-0.5">
-                            
-                            ${p.ram || p.storage ? `<span class="text-xs text-slate-400">${escapeHtml([p.ram, p.storage].filter(Boolean).join(' / '))}</span>` : ''}
-                            ${p.imei ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 rounded font-bold">${escapeHtml(p.imei)}</span>` : ''}
-                            ${p.appearance || p.condition ? `<span class="text-[11px] text-slate-500 truncate max-w-[160px]" title="${escapeHtml(p.appearance || p.condition)}">${escapeHtml(p.appearance || p.condition)}</span>` : ''}
-                        </div>
+                        <div class="prod-meta">${prodMetaHtml(p)}</div>
                     </td>
                     ${perm.canViewCosts ? `<td class="py-3 px-4 text-right font-medium text-slate-600 whitespace-nowrap">${formatVND(p.importPrice)}</td>` : ''}
                     <td class="py-3 px-4 text-right font-black text-rose-600 whitespace-nowrap">${formatVND(p.sellingPrice)}</td>
