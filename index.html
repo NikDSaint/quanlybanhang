@@ -3939,6 +3939,9 @@ html body table .act-col:not(#u0#u1#u2#u3#u4) { border-right: 1px solid #e7e5e4 
 html.dark body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: rgba(255,255,255,.10) !important; }
 html:not(.ui-simple) body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: rgba(148,163,184,.30) !important; }
 html.ui-simple body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: var(--s-line2) !important; }
+
+/* cột Ngày nhập lùi sang phải, cách xa cột Thao tác */
+html body table th.act-col + th:not(#u0#u1#u2#u3#u4), html body table td.act-col + td:not(#u0#u1#u2#u3#u4) { padding-left: 40px !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
