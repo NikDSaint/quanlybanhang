@@ -5150,6 +5150,11 @@ html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-produc
                     </div>
 
                     <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Số Điện Thoại <span class="font-semibold text-slate-400">(tự thêm vào cuối bài khi Copy / Copy List)</span></label>
+                        <input type="tel" inputmode="tel" id="prof-input-phone" placeholder="Nhập số điện thoại..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                    </div>
+
+                    <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Email Đăng Nhập (Cố định)</label>
                         <input type="email" id="prof-input-email" readonly disabled class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-100 text-slate-500 cursor-not-allowed">
                     </div>
@@ -7622,6 +7627,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const inputEmail = document.getElementById('prof-input-email');
             if (inputName) inputName.value = name;
             if (inputEmail) inputEmail.value = email;
+            const inputPhone = document.getElementById('prof-input-phone');
+            if (inputPhone) inputPhone.value = window.myPhone ? window.myPhone() : '';
 
             window.switchProfileTab('info');
             if (modal) modal.classList.remove('hidden');
@@ -7659,11 +7666,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 showToast(`Đã có tài khoản khác tên "${newName}"`, 'error');
                 return;
             }
-            const res = await saveAccount(currentUserProfile.id, { full_name: newName });
+            const newPhone = (document.getElementById('prof-input-phone')?.value || '').trim();
+            const meId = currentUserProfile.id, meEmail = (currentUserProfile.email || '').toLowerCase();
+            const acc = getStaffAccounts().find(a => a.id === meId || (meEmail && (a.email || '').toLowerCase() === meEmail));
+            let res = acc ? await saveAccount(acc.id, { full_name: newName, phone: newPhone }) : null;
+            currentUserProfile.phone = newPhone;
+            try { localStorage.setItem('aistore_my_phone_' + (meId || meEmail), newPhone); } catch (e) {}
+            if (!res) {
+                currentUserProfile.full_name = newName;
+                try { await setDoc(doc(db, 'profiles', meId), { id: meId, full_name: newName, phone: newPhone }, { merge: true }); res = { cloudOk: true }; }
+                catch (e) { res = { cloudOk: false }; }
+            } else {
+                try { await setDoc(doc(db, 'profiles', acc.id), { phone: newPhone }, { merge: true }); } catch (e) {}
+            }
             updateUserUI();
             renderApp();
             window.closeProfileModal();
-            if (res) showToast(res.cloudOk ? `Đã đổi tên thành: ${newName}` : 'Đã đổi trên máy, chưa lưu được lên Firebase', res.cloudOk ? 'success' : 'error');
+            if (res) showToast(res.cloudOk ? 'Đã lưu thông tin cá nhân' : 'Đã đổi trên máy, chưa lưu được lên Firebase', res.cloudOk ? 'success' : 'error');
         };
 
         window.handleUpdatePasswordSubmit = async function(e) {
@@ -9208,6 +9227,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             // #[Tên máy] - Ram/Rom
             // ✨ Hình thức [Hình thức]
             // 🔋 Pin [Pin]
+            // 📝 Tình trạng: [Tình trạng]
             // ✅ Đã test mọi chức năng hoàn hảo
             // 🧑‍🔧 Bảo hành 03-06 tháng
             // 🔖 Giá chỉ [Giá đã che hàng trăm nghìn, cùng quy tắc với Copy list]
@@ -9216,14 +9236,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const battery = String(p.battery || '').trim();
             // Chỉ là con số (VD 99, 98,9) thì thêm dấu %
             const withPercent = v => { const t = String(v).trim(); return /^\d+([.,]\d+)?$/.test(t) ? t + '%' : t; };
+            // Tình trạng máy (bỏ qua nếu trùng y hệt hình thức)
+            const cond = (() => { const c = String(p.condition || '').trim(); return c && c.toLowerCase() !== String(p.appearance || '').trim().toLowerCase() ? c : ''; })();
             const lines = [
                 `#${prodTitle(p)}${ramRom ? ` - ${ramRom}` : ''}`,
                 p.appearance ? `✨ Hình thức ${withPercent(p.appearance)}` : '',
                 battery ? `🔋 Pin ${withPercent(battery)}` : '',
+                cond ? `📝 Tình trạng: ${cond}` : '',
                 `✅ Đã test mọi chức năng hoàn hảo`,
                 `🧑‍🔧 Bảo hành 03-06 tháng`,
                 `🔖 Giá chỉ ${maskPrice(p.sellingPrice)}`,
-                `===========================`
+                `===========================`,
+                window.phoneLine ? window.phoneLine() : ''
             ];
             const postContent = lines.filter(Boolean).join('\n');
 
@@ -9249,7 +9273,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 setTimeout(() => { btnElement.innerHTML = originalHtml; }, 1800);
             }
 
-            showToast(`Đã copy bài đăng cho "${p.name}"!`, 'success');
+            showToast(`Đã copy bài đăng ${prodTitle(p)}`, 'success');
         };
 
         window.openAddModal = function(warehouseType = 'STORE') {
@@ -11514,6 +11538,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return new Intl.NumberFormat('vi-VN').format(million) + '.x00.000đ';
         }
 
+        // Số điện thoại của tài khoản đang đăng nhập (Quản lý tài khoản cá nhân)
+        window.myPhone = function () {
+            const me = currentUserProfile || {}, em = (me.email || '').toLowerCase();
+            const acc = (getStaffAccounts() || []).find(a => a.id === me.id || (em && (a.email || '').toLowerCase() === em));
+            let ls = ''; try { ls = localStorage.getItem('aistore_my_phone_' + (me.id || em)) || ''; } catch (e) {}
+            return String((acc && acc.phone) || me.phone || ls || '').trim();
+        };
+        // 0979581890 -> 𝟎𝟗𝟕𝟗.𝟓𝟖𝟏.𝟖𝟗𝟎 (chữ số in đậm kiểu Unicode, dán lên Facebook/Zalo vẫn đậm)
+        function boldPhone(raw) {
+            const d = String(raw || '').replace(/\D/g, '');
+            if (!d) return '';
+            let f = d;
+            if (d.length === 10) f = `${d.slice(0, 4)}.${d.slice(4, 7)}.${d.slice(7)}`;
+            else if (d.length === 11) f = `${d.slice(0, 4)}.${d.slice(4, 7)}.${d.slice(7)}`;
+            return f.replace(/\d/g, c => String.fromCodePoint(0x1D7CE + Number(c)));
+        }
+        window.phoneLine = function () { const b = boldPhone(window.myPhone()); return b ? `📞 ${b}` : ''; };
         window.copyStockList = function(warehouse, btn) {
             const list = lastStockLists[warehouse] || [];
             if (list.length === 0) {
@@ -11523,12 +11564,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const lines = list.map(p => {
                 const spec = [p.ram, p.storage].filter(Boolean).join('/');
                 const name = prodTitle(p) + (spec ? ` ${spec}` : '');
-                return `📱 ${name} 👉 💰 ${maskPrice(p.sellingPrice)}`;
+                return `✧ ${name}\n👉 ${maskPrice(p.sellingPrice)}`;
             });
             const text = lines.join('\n') +
                          `\n===========================\n` +
                          `✅ Máy test kỹ, bảo hành 03-06 tháng\n` +
-                         `📞`;
+                         (window.phoneLine() || `📞`);
 
             const done = () => {
                 showToast(`Đã copy danh sách ${list.length} máy`, 'success');
