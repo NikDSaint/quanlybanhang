@@ -3933,6 +3933,12 @@ html.ui-simple body .act-row .act-photo:not(#u0#u1#u2#u3#u4#u5) { background: #d
 html.ui-simple body .act-row .act-copy:not(#u0#u1#u2#u3#u4#u5) { background: #f3e8ff !important; border-color: #f3e8ff !important; }
 html.ui-simple.dark body .act-row .act-photo:not(#u0#u1#u2#u3#u4#u5) { background: rgba(34,197,94,.16) !important; border-color: transparent !important; }
 html.ui-simple.dark body .act-row .act-copy:not(#u0#u1#u2#u3#u4#u5) { background: rgba(168,85,247,.18) !important; border-color: transparent !important; }
+
+/* đường chia giữa cột Thao tác và phần còn lại */
+html body table .act-col:not(#u0#u1#u2#u3#u4) { border-right: 1px solid #e7e5e4 !important; }
+html.dark body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: rgba(255,255,255,.10) !important; }
+html:not(.ui-simple) body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: rgba(148,163,184,.30) !important; }
+html.ui-simple body table .act-col:not(#u0#u1#u2#u3#u4) { border-right-color: var(--s-line2) !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -4255,7 +4261,7 @@ html.ui-simple.dark body .act-row .act-copy:not(#u0#u1#u2#u3#u4#u5) { background
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-[110px]">Thao Tác</th>
+                                    <th class="act-col py-3.5 px-3 text-center w-[110px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="toggleSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
@@ -4346,7 +4352,7 @@ html.ui-simple.dark body .act-row .act-copy:not(#u0#u1#u2#u3#u4#u5) { background
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-[110px]">Thao Tác</th>
+                                    <th class="act-col py-3.5 px-3 text-center w-[110px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition whitespace-nowrap" onclick="togglePartsSort('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
@@ -4437,7 +4443,7 @@ html.ui-simple.dark body .act-row .act-copy:not(#u0#u1#u2#u3#u4#u5) { background
                         <table class="w-full text-left text-sm border-collapse">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider select-none">
                                 <tr>
-                                    <th class="py-3.5 px-3 text-center w-[110px]">Thao Tác</th>
+                                    <th class="act-col py-3.5 px-3 text-center w-[110px]">Thao Tác</th>
                                     <th class="py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-sky-600 transition whitespace-nowrap" onclick="togglePartnerSortColumn('date')" title="Bấm để sắp xếp theo ngày nhập">
                                         <div class="flex items-center space-x-1.5">
                                             <span>Ngày Nhập</span>
@@ -11989,7 +11995,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 </div>`;
             const rowOf = (p, i) => `
                 <tr class="hover:bg-slate-50 transition prod-open${hl(p)}" data-pid="${p.id}" title="Bấm để xem chi tiết máy">
-                    <td class="td-first py-3 px-3 text-center">
+                    <td class="td-first act-col py-3 px-3 text-center">
                         <div class="act-row">
                             ${photoAct(p)}
                             <button onclick="copyProductPost('${p.id}', this)" class="act-btn act-copy" title="Sao chép bài đăng"><i class="fa-regular fa-copy"></i><span>Copy</span></button>
