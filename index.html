@@ -3972,6 +3972,12 @@ html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-produc
 .ph-ghost { position: fixed !important; z-index: 9999; pointer-events: none; border-radius: 12px; overflow: hidden; transform: scale(1.06) rotate(-2deg); box-shadow: 0 14px 30px -10px rgba(0,0,0,.45); opacity: .95; }
 .ph-ghost img { width: 100%; height: 100%; object-fit: cover; }
 .ph-ghost .ph-del, .ph-ghost .ph-pending { display: none !important; }
+
+.wr-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.wr-chips button { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; border: 1px solid #e2e8f0; background: #fff; color: #64748b; line-height: 1.2; }
+.wr-chips button.on { background: #facc15; border-color: #eab308; color: #111; }
+html.dark .wr-chips button { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: #cbd5e1; }
+html.dark .wr-chips button.on { background: #facc15; color: #111; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -5663,7 +5669,7 @@ html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-produc
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Vốn Nhập (VNĐ)</label>
                         <input type="text" id="form-import-price" oninput="formatPriceInput(this); autoFillCommission()" placeholder="Nhập giá nhập..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
@@ -5671,6 +5677,14 @@ html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-produc
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Giá Bán Niêm Yết (VNĐ) <span class="text-rose-500">*</span></label>
                         <input type="text" id="form-selling-price" oninput="formatPriceInput(this); autoFillCommission()" required placeholder="Nhập giá bán..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Bảo Hành</label>
+                        <input type="text" id="form-warranty" list="warranty-options" autocomplete="off" placeholder="Chọn hoặc tự điền..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none font-medium">
+                        <datalist id="warranty-options">
+                            <option value="1 tháng"></option><option value="3 tháng"></option><option value="6 tháng"></option><option value="9 tháng"></option><option value="1 năm"></option>
+                        </datalist>
+                        <div class="wr-chips"><button type="button" onclick="setWarranty(this)">1 tháng</button><button type="button" onclick="setWarranty(this)">3 tháng</button><button type="button" onclick="setWarranty(this)">6 tháng</button><button type="button" onclick="setWarranty(this)">9 tháng</button><button type="button" onclick="setWarranty(this)">1 năm</button></div>
                     </div>
                     <!-- Hoa hồng NV không nhập tay: tự tính theo bảng ở Quản Lý → Hoa hồng -->
                     <input type="hidden" id="form-commission" value="0">
@@ -7277,6 +7291,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                                 appearance: item.appearance || '',
                                 condition: item.condition || '',
                                 accessories: item.accessories || '',
+                                warranty: item.warranty || '',
                                 partType: item.part_type || item.partType || '',
                                 partBrand: item.part_brand || item.partBrand || '',
                                 listedPrice: Number(item.listed_price || item.listedPrice) || 0,
@@ -9009,6 +9024,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (p.color) condParts.push(`Màu: ${p.color}`);
             if (p.battery) condParts.push(`Pin: ${p.battery}`);
             if (p.accessories) condParts.push(`Phụ kiện: ${p.accessories}`);
+            if (p.warranty) condParts.push(`Bảo hành: ${p.warranty}`);
             const dtCond = document.getElementById('dt-condition');
             if (dtCond) dtCond.innerText = condParts.join(' | ') || 'Zin nguyên bản 100%';
 
@@ -9256,7 +9272,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 battery ? `🔋 Pin ${withPercent(battery)}` : '',
                 cond ? `📝 ${cond}` : '',
                 `✅ Đã test mọi chức năng hoàn hảo`,
-                `🧑‍🔧 Bảo hành 03-06 tháng`,
+                `🧑‍🔧 Bảo hành ${String(p.warranty || '').trim() || '03-06 tháng'}`,
                 `🔖 Giá chỉ ${maskPrice(p.sellingPrice)}`,
                 `===========================`,
                 window.phoneLine ? window.phoneLine() : ''
@@ -9315,6 +9331,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (condInput) condInput.value = '';
             const accInput = document.getElementById('form-accessories');
             if (accInput) accInput.value = '';
+            const wrInput = document.getElementById('form-warranty');
+            if (wrInput) wrInput.value = '';
+            window.syncWarrantyChips && window.syncWarrantyChips();
             const dateInput = document.getElementById('form-import-date');
             if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
 
@@ -9513,6 +9532,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (condInput) condInput.value = p.condition || '';
             const accInput = document.getElementById('form-accessories');
             if (accInput) accInput.value = p.accessories || '';
+            const wrInput = document.getElementById('form-warranty');
+            if (wrInput) wrInput.value = p.warranty || '';
+            window.syncWarrantyChips && window.syncWarrantyChips();
 
             const whInput = document.getElementById('form-warehouse');
             if (whInput) whInput.value = p.warehouse || 'STORE';
@@ -9613,6 +9635,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 imei: document.getElementById('form-imei')?.value.trim() || '',
                 condition: document.getElementById('form-condition')?.value.trim() || '',
                 accessories: document.getElementById('form-accessories')?.value.trim() || '',
+                warranty: document.getElementById('form-warranty')?.value.trim() || '',
                 partType: brandVal === 'Linh kiện' ? readPartType() : '',
                 partBrand: brandVal === 'Linh kiện' ? (document.getElementById('form-part-brand')?.value.trim() || '') : '',
                 importedAt: importDateVal,
@@ -9700,6 +9723,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     imei: newProd.imei,
                     condition: newProd.condition,
                     accessories: newProd.accessories,
+                    warranty: newProd.warranty || '',
                     part_type: newProd.partType || '',
                     part_brand: newProd.partBrand || '',
                     imported_at: newProd.importedAt,
@@ -9926,6 +9950,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             imei: soldRecord.imei,
                             condition: soldRecord.condition,
                             accessories: soldRecord.accessories || '',
+                            warranty: soldRecord.warranty || '',
                             imported_at: soldRecord.importedAt,
                             is_partner_sale_clone: true,
                             listed_price: soldRecord.listedPrice,
@@ -10664,6 +10689,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 appearance: p.appearance || '',
                 condition: p.condition || '',
                 accessories: p.accessories || '',
+                warranty: p.warranty || '',
                 part_type: p.partType || '',
                 part_brand: p.partBrand || '',
                 listed_price: Number(p.listedPrice) || 0,
@@ -10842,6 +10868,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             ['Hình Thức', p => p.appearance],
             ['Tình Trạng', p => p.condition],
             ['Phụ Kiện', p => p.accessories],
+            ['Bảo Hành', p => p.warranty],
             ['IMEI', p => p.imei],
             ['Giá Vốn', p => p.importPrice, 'cost'],
             ['Giá Bán', p => p.sellingPrice],
@@ -10943,6 +10970,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         appearance: get(r, 'Hình Thức'),
                         condition: get(r, 'Tình Trạng'),
                         accessories: get(r, 'Phụ Kiện'),
+                        warranty: get(r, 'Bảo Hành'),
                         imei: get(r, 'IMEI'),
                         importPrice: parseNumberInput(get(r, 'Giá Vốn')),
                         sellingPrice: parseNumberInput(get(r, 'Giá Bán')),
@@ -11773,6 +11801,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (cd && cd.toLowerCase() !== ap.toLowerCase()) out.push(`<span>${e(cd)}</span>`);
             const acc = String(p.accessories || '').trim();
             if (acc) out.push(`<span><i class="fa-solid fa-box-open"></i>${e(acc)}</span>`);
+            const wr = String(p.warranty || '').trim();
+            if (wr) out.push(`<span><i class="fa-solid fa-shield-halved"></i>BH ${e(wr)}</span>`);
             return out.join('');
         }
         function photoAct(p, card) {
@@ -11865,6 +11895,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 ? `<div class="mt-2 text-[10.5px] text-slate-400"><i class="fa-solid fa-cloud text-sky-400 mr-1"></i>Ảnh lưu trên ImgBB, dùng chung với app Đăng Bán</div>`
                 : `<div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-center justify-between gap-2"><span><b>Chưa cài key ImgBB</b> nên chưa lưu được ảnh. ${owner ? 'Vào Quản Lý → Cài đặt để dán key.' : 'Nhờ Chủ cửa hàng vào Quản Lý → Cài đặt để dán key.'}</span>${owner ? '<button type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 text-white font-bold" onclick="goImgbbSetup()">Mở Cài đặt</button>' : ''}</div>`;
         }
+        window.setWarranty = function (b) { const i = document.getElementById('form-warranty'); if (!i) return; i.value = b.textContent; window.syncWarrantyChips(); };
+        window.syncWarrantyChips = function () {
+            const v = (document.getElementById('form-warranty')?.value || '').trim().toLowerCase();
+            document.querySelectorAll('.wr-chips button').forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === v));
+        };
+        document.addEventListener('input', e => { if (e.target && e.target.id === 'form-warranty') window.syncWarrantyChips(); });
         window.photoRemove = function (i) { photoDraft.splice(i, 1); renderPhotoDraft(); };
         // Kéo thả đổi vị trí ảnh (chuột: kéo luôn; cảm ứng: giữ ~0,25s rồi kéo)
         function bindPhotoDrag(g) {
