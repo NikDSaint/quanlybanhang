@@ -3960,6 +3960,18 @@ html body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-se
 html body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6) :is(i, span, svg) { color: #111 !important; -webkit-text-fill-color: #111 !important; fill: #111; text-shadow: none !important; }
 html body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6):hover { filter: brightness(1.04); }
 html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-product, .btn-sell:not(.sm-hold-btn)):not(#u0#u1#u2#u3#u4#u5#u6) { background: #facc15 !important; box-shadow: none !important; }
+
+/* kéo thả đổi vị trí ảnh */
+#ph-grid .ph-thumb { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#ph-grid .ph-thumb img { pointer-events: none; -webkit-user-drag: none; }
+#ph-grid .ph-thumb .ph-no, #ph-grid .ph-thumb .ph-cover { position: absolute; left: 5px; bottom: 5px; z-index: 2; font-size: 10px; font-weight: 800; line-height: 1; padding: 3px 6px; border-radius: 99px; background: rgba(15,23,42,.62); color: #fff; pointer-events: none; }
+#ph-grid .ph-thumb .ph-cover { background: #facc15; color: #111; }
+#ph-grid .ph-thumb.ph-dragging { opacity: .3; }
+#ph-grid .ph-thumb.ph-over { outline: 2.5px solid #f59e0b; outline-offset: 2px; }
+#ph-grid.ph-sorting, #ph-grid.ph-sorting * { cursor: grabbing !important; }
+.ph-ghost { position: fixed !important; z-index: 9999; pointer-events: none; border-radius: 12px; overflow: hidden; transform: scale(1.06) rotate(-2deg); box-shadow: 0 14px 30px -10px rgba(0,0,0,.45); opacity: .95; }
+.ph-ghost img { width: 100%; height: 100%; object-fit: cover; }
+.ph-ghost .ph-del, .ph-ghost .ph-pending { display: none !important; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -9227,7 +9239,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             // #[Tên máy] - Ram/Rom
             // ✨ Hình thức [Hình thức]
             // 🔋 Pin [Pin]
-            // 📝 Tình trạng: [Tình trạng]
+            // 📝 [Tình trạng khác]
             // ✅ Đã test mọi chức năng hoàn hảo
             // 🧑‍🔧 Bảo hành 03-06 tháng
             // 🔖 Giá chỉ [Giá đã che hàng trăm nghìn, cùng quy tắc với Copy list]
@@ -9242,7 +9254,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 `#${prodTitle(p)}${ramRom ? ` - ${ramRom}` : ''}`,
                 p.appearance ? `✨ Hình thức ${withPercent(p.appearance)}` : '',
                 battery ? `🔋 Pin ${withPercent(battery)}` : '',
-                cond ? `📝 Tình trạng: ${cond}` : '',
+                cond ? `📝 ${cond}` : '',
                 `✅ Đã test mọi chức năng hoàn hảo`,
                 `🧑‍🔧 Bảo hành 03-06 tháng`,
                 `🔖 Giá chỉ ${maskPrice(p.sellingPrice)}`,
@@ -11841,11 +11853,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function renderPhotoDraft() {
             const g = document.getElementById('ph-grid'); if (!g) return;
             const src = ph => ph.url || ph.data;
-            g.innerHTML = photoDraft.map((ph, i) => `<div class="ph-thumb">${src(ph) ? `<img src="${src(ph)}" alt="" referrerpolicy="no-referrer">` : '<i class="fa-solid fa-spinner fa-spin text-slate-300"></i>'}
+            g.innerHTML = photoDraft.map((ph, i) => `<div class="ph-thumb" data-i="${i}" title="Giữ và kéo để đổi vị trí">${i === 0 ? '<span class="ph-cover">Ảnh bìa</span>' : `<span class="ph-no">${i + 1}</span>`}${src(ph) ? `<img src="${src(ph)}" alt="" referrerpolicy="no-referrer">` : '<i class="fa-solid fa-spinner fa-spin text-slate-300"></i>'}
                     ${ph.url ? '' : '<span class="ph-pending" title="Sẽ tải lên ImgBB khi bấm Lưu"><i class="fa-solid fa-cloud-arrow-up"></i></span>'}
                     <button type="button" class="ph-del" onclick="photoRemove(${i})" title="Xoá ảnh này"><i class="fa-solid fa-xmark"></i></button></div>`).join('')
                 + (photoDraft.length < PHOTO_MAX ? `<button type="button" class="ph-add" onclick="document.getElementById('ph-input').click()"><i class="fa-solid fa-camera"></i><span>Thêm ảnh</span></button>` : '');
-            const st = document.getElementById('ph-status'); if (st) st.textContent = photoDraft.length ? `${photoDraft.length}/${PHOTO_MAX} ảnh` : '';
+            const st = document.getElementById('ph-status'); if (st) st.textContent = photoDraft.length ? `${photoDraft.length}/${PHOTO_MAX} ảnh${photoDraft.length > 1 ? ' · giữ & kéo để đổi chỗ' : ''}` : '';
+            bindPhotoDrag(g);
             const owner = getPermissions().isOwner, has = !!imgbbKey();
             const kb = document.getElementById('ph-key-area');
             if (kb) kb.innerHTML = has
@@ -11853,6 +11866,58 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 : `<div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-center justify-between gap-2"><span><b>Chưa cài key ImgBB</b> nên chưa lưu được ảnh. ${owner ? 'Vào Quản Lý → Cài đặt để dán key.' : 'Nhờ Chủ cửa hàng vào Quản Lý → Cài đặt để dán key.'}</span>${owner ? '<button type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 text-white font-bold" onclick="goImgbbSetup()">Mở Cài đặt</button>' : ''}</div>`;
         }
         window.photoRemove = function (i) { photoDraft.splice(i, 1); renderPhotoDraft(); };
+        // Kéo thả đổi vị trí ảnh (chuột: kéo luôn; cảm ứng: giữ ~0,25s rồi kéo)
+        function bindPhotoDrag(g) {
+            if (g.__drag) return; g.__drag = true;
+            let st = null;
+            const thumbAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest && el.closest('#ph-grid .ph-thumb'); };
+            const begin = () => {
+                if (!st || st.on) return;
+                st.on = true;
+                const r = st.el.getBoundingClientRect();
+                const gh = st.el.cloneNode(true); gh.classList.add('ph-ghost'); gh.querySelectorAll('.ph-no, .ph-cover, .ph-del, .ph-pending').forEach(x => x.remove());
+                Object.assign(gh.style, { width: r.width + 'px', height: r.height + 'px', left: (st.x - st.dx) + 'px', top: (st.y - st.dy) + 'px' });
+                document.body.appendChild(gh); st.gh = gh;
+                st.el.classList.add('ph-dragging'); g.classList.add('ph-sorting');
+                if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+            };
+            const end = (drop) => {
+                if (!st) return;
+                clearTimeout(st.t);
+                const s0 = st; st = null;
+                if (!s0.on) return;
+                s0.gh && s0.gh.remove(); g.classList.remove('ph-sorting');
+                g.querySelectorAll('.ph-over').forEach(x => x.classList.remove('ph-over'));
+                const to = drop ? s0.to : s0.from;
+                if (to != null && to !== s0.from) { const [m] = photoDraft.splice(s0.from, 1); photoDraft.splice(to, 0, m); }
+                renderPhotoDraft();
+            };
+            g.addEventListener('pointerdown', e => {
+                if (e.button > 0 || e.target.closest('.ph-del, .ph-add')) return;
+                const el = e.target.closest('.ph-thumb'); if (!el || photoDraft.length < 2) return;
+                const r = el.getBoundingClientRect();
+                st = { el, from: +el.dataset.i, to: +el.dataset.i, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, on: false, touch: e.pointerType !== 'mouse' };
+                if (st.touch) st.t = setTimeout(begin, 250);
+            });
+            window.addEventListener('pointermove', e => {
+                if (!st) return;
+                st.x = e.clientX; st.y = e.clientY;
+                if (!st.on) {
+                    const moved = Math.hypot(e.clientX - st.sx, e.clientY - st.sy);
+                    if (st.touch) { if (moved > 8) { clearTimeout(st.t); st = null; } return; }
+                    if (moved > 5) begin(); else return;
+                }
+                st.gh.style.left = (e.clientX - st.dx) + 'px'; st.gh.style.top = (e.clientY - st.dy) + 'px';
+                const over = thumbAt(e.clientX, e.clientY);
+                g.querySelectorAll('.ph-over').forEach(x => x !== over && x.classList.remove('ph-over'));
+                if (over && over !== st.el) { over.classList.add('ph-over'); st.to = +over.dataset.i; } else if (!over) st.to = st.from; else st.to = st.from;
+            });
+            window.addEventListener('pointerup', () => end(true));
+            window.addEventListener('pointercancel', () => end(false));
+            // đang kéo trên điện thoại thì không cuộn trang
+            g.addEventListener('touchmove', e => { if (st && st.on) e.preventDefault(); }, { passive: false });
+            g.addEventListener('contextmenu', e => { if (st) e.preventDefault(); });
+        }
         window.photoAddFiles = async function (files) {
             const list = [...(files || [])].filter(f => /^image\//.test(f.type)).slice(0, PHOTO_MAX - photoDraft.length);
             if (!list.length) { if ((files || []).length) showToast(`Tối đa ${PHOTO_MAX} ảnh mỗi máy`, 'error'); return; }
