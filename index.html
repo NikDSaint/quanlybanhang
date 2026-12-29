@@ -3978,6 +3978,8 @@ html.ui-simple body :is(#btn-add-product, #btn-add-part, #btn-add-partner-produc
 .wr-chips button.on { background: #facc15; border-color: #eab308; color: #111; }
 html.dark .wr-chips button { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: #cbd5e1; }
 html.dark .wr-chips button.on { background: #facc15; color: #111; }
+
+html.dark .auth-remember { color: #cbd5e1; }
 </style>
 <script>
 /* Đo phần cuối cửa sổ bị Taskbar Windows che (khi mở toàn màn hình / cửa sổ tràn xuống dưới Taskbar) */
@@ -5237,7 +5239,7 @@ html.dark .wr-chips button.on { background: #facc15; color: #111; }
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Tên Đăng Nhập / Email</label>
                     <div class="relative flex items-center">
                         <span class="absolute left-3.5 text-slate-400 text-xs"><i class="fa-solid fa-user"></i></span>
-                        <input type="text" id="auth-email" required placeholder="Nhập tài khoản" class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium">
+                        <input type="text" id="auth-email" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Nhập tài khoản" class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium">
                     </div>
                 </div>
 
@@ -5245,12 +5247,17 @@ html.dark .wr-chips button.on { background: #facc15; color: #111; }
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Mật Khẩu</label>
                     <div class="relative flex items-center">
                         <span class="absolute left-3.5 text-slate-400 text-xs"><i class="fa-solid fa-lock"></i></span>
-                        <input type="password" id="auth-password" required minlength="6" placeholder="Nhập mật khẩu..." class="w-full pl-9 pr-10 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium">
+                        <input type="password" id="auth-password" name="password" autocomplete="current-password" required minlength="6" placeholder="Nhập mật khẩu..." class="w-full pl-9 pr-10 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium">
                         <button type="button" onclick="togglePasswordVisibility('auth-password', this)" class="absolute right-3.5 text-slate-400 hover:text-slate-600 text-xs transition">
                             <i class="fa-solid fa-eye"></i>
                         </button>
                     </div>
                 </div>
+
+                <label class="auth-remember flex items-center gap-2 text-xs text-slate-600 font-medium cursor-pointer select-none">
+                    <input type="checkbox" id="auth-remember-me" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
+                    <span>Ghi nhớ đăng nhập trên máy này</span>
+                </label>
 
                 <div id="auth-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold leading-relaxed"></div>
 
@@ -6743,7 +6750,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
 
             // Kiểm tra phiên đăng nhập đã lưu riêng trên thiết bị này
-            const savedSessionRaw = localStorage.getItem(LOCAL_AUTH_SESSION_KEY);
+            let savedSessionRaw = localStorage.getItem(LOCAL_AUTH_SESSION_KEY);
+            try { if (!savedSessionRaw) savedSessionRaw = sessionStorage.getItem(LOCAL_AUTH_SESSION_KEY); } catch (e) {}
             let hasValidSession = false;
 
             if (savedSessionRaw) {
@@ -6760,6 +6768,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             currentUserProfile = { ...found };
                             userRole = found.role || 'staff';
                             currentUser = { uid: found.id, email: found.email };
+                            hasValidSession = true;
+                        } else if (!currentAccounts.length) {
+                            // Danh sách tài khoản chưa tải xong (mạng chậm / vừa cài lại app): tạm dùng phiên đã nhớ, không bắt đăng nhập lại
+                            currentUserProfile = { ...savedSession };
+                            userRole = savedSession.role || 'staff';
+                            currentUser = { uid: savedSession.id, email: savedSession.email };
                             hasValidSession = true;
                         }
                     }
@@ -7525,6 +7539,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
         };
 
+        // Điền sẵn tên đăng nhập lần trước + trạng thái ô "Ghi nhớ"
+        function prefillLogin() {
+            try {
+                const em = document.getElementById('auth-email'), rm = document.getElementById('auth-remember-me');
+                const last = localStorage.getItem('aistore_last_login_account') || '';
+                if (em && !em.value && last) em.value = last;
+                if (rm) rm.checked = localStorage.getItem('aistore_remember_pref') !== '0';
+                if (em && em.value) setTimeout(() => { const pw = document.getElementById('auth-password'); if (pw && !pw.value && !(window.isTouchUI && window.isTouchUI())) pw.focus(); }, 60);
+            } catch (e) {}
+        }
+        document.addEventListener('DOMContentLoaded', prefillLogin);
+        setTimeout(prefillLogin, 0);
+        new MutationObserver(() => { const m = document.getElementById('auth-modal'); if (m && !m.classList.contains('hidden')) prefillLogin(); })
+            .observe(document.getElementById('auth-modal') || document.body, { attributes: true, attributeFilter: ['class'] });
         window.handleAuthSubmit = async function(e) {
             e.preventDefault();
             const inputLogin = document.getElementById('auth-email')?.value.trim();
@@ -7586,13 +7614,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             userRole = found.role || 'staff';
             currentUser = { uid: found.id, email: found.email };
 
-            // Ghi nhớ phiên duy nhất của tài khoản này trên thiết bị hiện tại
-            localStorage.setItem(LOCAL_AUTH_SESSION_KEY, JSON.stringify({
-                id: found.id,
-                email: found.email,
-                full_name: found.full_name,
-                role: found.role
-            }));
+            // Ghi nhớ phiên: tích "Ghi nhớ" -> lưu lâu dài trên máy; bỏ tích -> chỉ giữ đến khi đóng app
+            const remember = document.getElementById('auth-remember-me')?.checked !== false;
+            const sessData = JSON.stringify({ id: found.id, email: found.email, full_name: found.full_name, role: found.role });
+            try {
+                if (remember) {
+                    localStorage.setItem(LOCAL_AUTH_SESSION_KEY, sessData);
+                    localStorage.setItem('aistore_last_login_account', inputLogin);
+                    sessionStorage.removeItem(LOCAL_AUTH_SESSION_KEY);
+                } else {
+                    localStorage.removeItem(LOCAL_AUTH_SESSION_KEY);
+                    localStorage.removeItem('aistore_last_login_account');
+                    sessionStorage.setItem(LOCAL_AUTH_SESSION_KEY, sessData);
+                }
+                localStorage.setItem('aistore_remember_pref', remember ? '1' : '0');
+            } catch (e) {}
+            // Cho trình duyệt / điện thoại lưu tài khoản + mật khẩu (Google Password Manager, iCloud Keychain)
+            if (remember && window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+                try { navigator.credentials.store(new PasswordCredential({ id: inputLogin, password: inputPwd, name: found.full_name || inputLogin })).catch(() => {}); } catch (e) {}
+            }
 
             window.showAuthModal(false);
             updateUserUI();
@@ -7602,8 +7642,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
         window.handleAuthActionClick = async function() {
             try { await signOut(auth); } catch (e) {}
-            // Xóa phiên ghi nhớ trên thiết bị này
+            // Xóa phiên ghi nhớ trên thiết bị này (vẫn giữ tên đăng nhập để lần sau điền sẵn)
             localStorage.removeItem(LOCAL_AUTH_SESSION_KEY);
+            try { sessionStorage.removeItem(LOCAL_AUTH_SESSION_KEY); } catch (e) {}
             currentUser = null;
             currentUserProfile = null;
             userRole = 'staff';
