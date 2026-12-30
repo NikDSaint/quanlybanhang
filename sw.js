@@ -1,9 +1,9 @@
-// Service worker của A.I Center (ApeX Infinity)
+// Service worker của A.I Center (Apex Infinity)
 // - Luôn ưu tiên lấy bản mới nhất từ mạng (để sửa trang trên Vercel là mọi máy cập nhật ngay)
 // - Chỉ dùng bản lưu sẵn khi mất mạng, để app vẫn mở được
 // - Không đụng tới dữ liệu Firebase (Firebase tự đồng bộ)
 // Khi sửa tệp này, tăng số phiên bản để máy người dùng nhận bản mới.
-const CACHE = 'aistore-v6-171';
+const CACHE = 'aistore-v6-172';
 const CORE = [
   '/',
   '/manifest.webmanifest',
