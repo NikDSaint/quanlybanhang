@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Core · ApeX Infinity - Quản Lý Kho Điện Thoại & Doanh Thu</title>
+    <title>A.I Center · ApeX Infinity - Quản Lý Kho Điện Thoại & Doanh Thu</title>
     <!-- Cài như ứng dụng (PWA) trên Android / Windows -->
     <link rel="manifest" href="/manifest.webmanifest?v=12">
     <meta name="theme-color" content="#eef7f1">
@@ -43,10 +43,10 @@
 </script>
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="icon" type="image/png" href="/icons/favicon.png?v=13">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=17">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=18">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Core">
+    <meta name="apple-mobile-web-app-title" content="A.I Center">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons CDN -->
@@ -4025,8 +4025,8 @@ html.dark .auth-remember { color: #cbd5e1; }
             <!-- 1. Logo + 4 nút tròn (chuông, giao diện / ảnh đại diện, đăng xuất) -->
             <div class="side-brand flex items-center gap-2 pb-2.5 border-b border-slate-100 shrink-0">
                 <div class="brand-logo relative flex-1 min-w-0 flex items-center">
-                    <img src="/icons/logo-wide.png?v=11" alt="ApeX Infinity - Core" class="logo-full block dark:hidden h-[72px] w-auto max-w-full object-contain">
-                    <img src="/icons/logo-wide-dark.png?v=11" alt="ApeX Infinity - Core" class="logo-full hidden dark:block h-[72px] w-auto max-w-full object-contain">
+                    <img src="/icons/logo-wide.png?v=12" alt="ApeX Infinity - Center" class="logo-full block dark:hidden h-[72px] w-auto max-w-full object-contain">
+                    <img src="/icons/logo-wide-dark.png?v=12" alt="ApeX Infinity - Center" class="logo-full hidden dark:block h-[72px] w-auto max-w-full object-contain">
                     <img src="/icons/favicon.png?v=13" alt="ApeX Infinity" class="logo-mini hidden w-9 h-9 object-contain">
                 </div>
                 <div class="side-tools side-quad shrink-0">
@@ -4163,7 +4163,7 @@ html.dark .auth-remember { color: #cbd5e1; }
     <!-- THANH TRÊN (điện thoại) -->
     <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-3 py-2 flex items-center gap-2.5">
         <div class="brand-logo relative flex items-center flex-1 min-w-0 pl-6">
-                        <img src="/icons/logo-ngang.png?v=6" alt="ApeX Infinity - Core" class="h-[46px] w-auto object-contain">
+                        <img src="/icons/logo-ngang.png?v=7" alt="ApeX Infinity - Center" class="h-[46px] w-auto object-contain">
         </div>
         <button id="m-btn-install" onclick="installApp()" class="hidden w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-500 text-white items-center justify-center" title="Cài ứng dụng"><i class="fa-solid fa-download text-sm"></i></button>
         <button type="button" onclick="openThemeMenu(this)" class="theme-btn m-tool-theme relative w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" title="Giao diện"><i class="fa-solid fa-circle-half-stroke"></i></button>
@@ -5229,8 +5229,8 @@ html.dark .auth-remember { color: #cbd5e1; }
     <div id="auth-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-[28px] shadow-2xl shadow-indigo-950/15 w-full max-w-md overflow-hidden border border-slate-100/90 relative">
             <div class="pt-8 pb-4 px-8 text-center relative z-10">
-                <img src="/icons/logo-wide.png?v=11" alt="ApeX Infinity - Core" class="auth-logo block dark:hidden mx-auto h-[120px] w-auto object-contain">
-                <img src="/icons/logo-wide-dark.png?v=11" alt="ApeX Infinity - Core" class="auth-logo hidden dark:block mx-auto h-[120px] w-auto object-contain">
+                <img src="/icons/logo-wide.png?v=12" alt="ApeX Infinity - Center" class="auth-logo block dark:hidden mx-auto h-[120px] w-auto object-contain">
+                <img src="/icons/logo-wide-dark.png?v=12" alt="ApeX Infinity - Center" class="auth-logo hidden dark:block mx-auto h-[120px] w-auto object-contain">
                 <p class="text-xs text-slate-500 font-medium mt-1">Đăng nhập tài khoản nội bộ để truy cập</p>
             </div>
 
@@ -6334,14 +6334,14 @@ html.dark .auth-remember { color: #cbd5e1; }
                         <input type="text" id="payroll-bonus" oninput="formatPriceInput(this); updatePayrollTotal()" placeholder="Nhập số tiền..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-bold">
                     </div>
                 </div>
-                <!-- Thu nhập sửa chữa: mỗi lần sửa 1 dòng (ngày, tiền, ghi chú) -->
+                <!-- Hoa hồng khác: mỗi khoản 1 dòng (ngày, tiền, ghi chú) -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-bold text-slate-700">Thu nhập sửa chữa</label>
-                        <button type="button" onclick="addPayrollRepair()" class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-emerald-700 font-bold text-[11px]"><i class="fa-solid fa-plus mr-1"></i>Thêm lần sửa</button>
+                        <label class="block text-xs font-bold text-slate-700">Hoa hồng khác</label>
+                        <button type="button" onclick="addPayrollRepair()" class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-emerald-700 font-bold text-[11px]"><i class="fa-solid fa-plus mr-1"></i>Thêm khoản</button>
                     </div>
                     <div id="payroll-repairs" class="space-y-1.5"></div>
-                    <p id="payroll-rep-empty" class="text-[11px] text-slate-400 italic">Chưa có thu nhập sửa chữa trong tháng này.</p>
+                    <p id="payroll-rep-empty" class="text-[11px] text-slate-400 italic">Chưa có hoa hồng khác trong tháng này.</p>
                 </div>
                 <!-- Tiền đã nhận trước (ứng lương) -->
                 <div>
@@ -6964,7 +6964,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             modal.classList.add('flex');
         };
 
-        // Xem các lần nhận tiền + thu nhập sửa chữa (theo kỳ đang lọc)
+        // Xem các lần nhận tiền + hoa hồng khác (theo kỳ đang lọc)
         let commMonthsByAcc = {};
         const fmtDMY = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : '—'; };
         window.openPayInfoModal = function(accId) {
@@ -7000,9 +7000,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${kv('Hoa hồng bán', formatVND(hh), 'text-purple-600')}
                     ${kv('Lương tháng', r.month ? formatVND(sal) : (at ? formatVND(sal) : '<span class="text-slate-300 font-medium">chưa đạt mức</span>'))}
                     ${kv('Thưởng', formatVND(bon), 'text-amber-600')}
-                    ${kv('Thu nhập sửa chữa', formatVND(oth))}
+                    ${kv('Hoa hồng khác', formatVND(oth))}
                     <div class="border-t border-slate-200 mt-1 pt-1">${kv('Tổng thu nhập', formatVND(income), 'text-emerald-600', true)}</div>
-                    ${section('Thu nhập sửa chữa', 'fa-screwdriver-wrench', 'text-slate-600', reps, 'text-emerald-600', '+')}
+                    ${section('Hoa hồng khác', 'fa-screwdriver-wrench', 'text-slate-600', reps, 'text-emerald-600', '+')}
                     ${section('Đã nhận', 'fa-hand-holding-dollar', 'text-rose-600', advs, 'text-rose-600', '−')}
                     <div class="mt-2 pt-1.5 border-t border-slate-200 flex justify-between text-xs"><span class="font-bold text-rose-600">Đã nhận ${formatVND(got)}</span>
                     <span class="font-black text-slate-900">Còn lại ${formatVND(income - got)}</span></div></div>`;
@@ -7212,7 +7212,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             document.getElementById('payroll-summary').innerHTML =
                 row('Hoa hồng bán (tự tính)', formatVND(st.comm), 'text-purple-600') +
                 row('Lương cứng + thưởng', formatVND(salary + bonus)) +
-                (other ? row('Thu nhập sửa chữa', formatVND(other)) : '') +
+                (other ? row('Hoa hồng khác', formatVND(other)) : '') +
                 row('Tổng lương', formatVND(total), 'text-slate-900') +
                 (adv ? row('Đã nhận', '−' + formatVND(adv), 'text-rose-600') : '') +
                 `<div class="flex justify-between pt-1 mt-1 border-t border-slate-200"><span class="font-black text-slate-800">Còn lại</span><span class="font-black text-emerald-600">${formatVND(total - adv)}</span></div>`;
@@ -8732,7 +8732,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                        <div class="text-[10px] text-purple-600">HH ${formatVND(d.earn)}</div>
                        ${d.salary ? `<div class="text-[10px] text-slate-500">Lương ${formatVND(d.salary)}</div>` : ''}
                        ${d.bonus ? `<div class="text-[10px] text-amber-600">Thưởng ${formatVND(d.bonus)}</div>` : ''}
-                       ${d.other ? `<div class="text-[10px] text-slate-500">Sửa chữa ${formatVND(d.other)}</div>` : ''}`;
+                       ${d.other ? `<div class="text-[10px] text-slate-500">HH khác ${formatVND(d.other)}</div>` : ''}`;
                 const rows = months.map(([ym, d]) => {
                     t.count += d.count; t.sales += d.sales; t.earn += d.earn; t.sponsor += d.sponsor; t.salary += d.salary; t.bonus += d.bonus;
                     const [y, m] = ym.split('-');
@@ -8801,7 +8801,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${!lead ? `
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Lương tháng:</span><span class="font-bold text-slate-700">${pp.salary ? '+' + formatVND(pp.salary) : '<span class="text-slate-300 font-medium">chưa đạt mức</span>'}</span></div>
                         <div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Thưởng:</span><span class="font-bold text-amber-600">${pp.bonus ? '+' + formatVND(pp.bonus) : '<span class="text-slate-300 font-medium">0 ₫</span>'}</span></div>
-                        ${pp.other ? `<div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Thu nhập sửa chữa:</span><span class="font-bold text-slate-700">+${formatVND(pp.other)}</span></div>` : ''}
+                        ${pp.other ? `<div class="mt-1 flex justify-between text-xs"><span class="text-slate-500 font-bold">Hoa hồng khác:</span><span class="font-bold text-slate-700">+${formatVND(pp.other)}</span></div>` : ''}
                     ` : ''}
                     ${!lead || pp.sponsorGross > 0 || pp.staffPay > 0 ? `<div class="mt-1 pt-1.5 border-t border-slate-100 flex justify-between text-xs"><span class="text-slate-800 font-black">Tổng thu nhập:</span><span class="font-black text-emerald-600 text-sm">${formatVND(totalIncome(pp))}</span></div>` : ''}
                     ${!lead && pp.advance ? `<div class="mt-1 flex justify-between text-xs"><span class="text-rose-600 font-bold">Đã nhận:</span><span class="font-bold text-rose-600">−${formatVND(pp.advance)}</span></div>
@@ -11067,7 +11067,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (notifs.length === 0) {
                 notifs = [{
                     id: String(Date.now()),
-                    title: "Chào mừng đến với Core",
+                    title: "Chào mừng đến với A.I Center",
                     message: "Hệ thống quản trị kho và doanh thu tự động đã sẵn sàng hoạt động.",
                     type: "system",
                     time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' hôm nay'
@@ -11188,7 +11188,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Hiện thông báo của hệ điều hành (có tiếng + chấm/số trên biểu tượng app Android)
         function showSystemNotification(title, body, tag) {
             if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-            const opts = { body, tag, renotify: true, icon: '/icons/icon-192.png?v=17', badge: '/icons/icon-192.png?v=17', vibrate: [150, 80, 150], silent: !isSoundOn() };
+            const opts = { body, tag, renotify: true, icon: '/icons/icon-192.png?v=18', badge: '/icons/icon-192.png?v=18', vibrate: [150, 80, 150], silent: !isSoundOn() };
             if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
                 navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => {});
             } else {
@@ -11223,7 +11223,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             const result = await Notification.requestPermission();
             if (result === 'granted') {
-                showSystemNotification('Core', 'Đã bật thông báo. Bạn sẽ nhận tin khi có đơn mới hoặc máy mới.', 'aistore-test');
+                showSystemNotification('A.I Center', 'Đã bật thông báo. Bạn sẽ nhận tin khi có đơn mới hoặc máy mới.', 'aistore-test');
                 playNotifSound();
                 showToast('Đã bật thông báo trên máy này');
             } else {
